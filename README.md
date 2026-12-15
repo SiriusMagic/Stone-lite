@@ -1,67 +1,52 @@
-# Stone para Android — migración a Kotlin
+# Stone-lite
 
-Kotlin + Jetpack Compose + el motor propio en Rust (`motor/`), sin Media3. No necesita Node, Expo ni un servidor.
+Reproductor de música y video para Android, hecho con Kotlin y Jetpack Compose. Reproduce los archivos que ya están en tu teléfono con **ExoPlayer (Media3)** y los formatos normales que Android decodifica, tal como son, sin convertir nada.
+
+Stone-lite es una versión separada de Stone: no tiene MCP, ni conexión con asistentes, ni motor propio, ni formatos propios, ni conversor. Su identificador es `com.zirakusa.stonelite` y se instala junto a Stone sin tocar sus datos.
+
+## Formatos
+
+- **Audio:** MP3, M4A/AAC, FLAC, OGG/Opus, WAV.
+- **Video:** MP4, M4V, MKV, WebM, MOV, 3GP.
+
+Lo que Android no decodifica no se reproduce.
 
 ## Abrir y compilar
 
-Abre **esta carpeta `android-native`** en Android Studio. Instala Android SDK 35,
-Build Tools 35.0.0 y usa JDK 21 para Gradle. No necesita Node, Expo ni un servidor.
+Abre esta carpeta en Android Studio con JDK 21 y Android SDK 35 (Build Tools 35.0.0). No necesita Node, Rust ni un servidor.
 
 ```sh
-./gradlew :core:test :app:assembleDebug :app:lintDebug
+./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
 
 En Windows usa `gradlew.bat`. El APK queda en `app/build/outputs/apk/debug/app-debug.apk`.
-Para el APK descargable optimizado: `./gradlew :app:assemblePreview`.
-Sale en `app/build/outputs/apk/preview/app-preview.apk`, con firma de desarrollo,
-sin depuración y con reducción de código y recursos. No es una publicación estable.
-La prueba usa `com.zirakusa.stone.kotlin.preview` y el nombre **Stone Kotlin · Prueba**.
-La última versión generada es `1.8.32` (versionCode 105). Stone reproduce solo `.mmpt2` y `.mmpt5` con su propio
-motor; Ajustes › Convertidor pasa audio a `.mmpt2` y videos MP4 a `.mmpt5` (códec de video propio); ver [`../CHANGELOG.md`](../CHANGELOG.md). `lintDebug` debe terminar con 0 avisos nuevos.
-El contexto de continuidad y las decisiones de la entrega están en
-[`../docs/STONE-CONTEXTO-ACTUAL.md`](../docs/STONE-CONTEXTO-ACTUAL.md).
-En Git se conservan `Stone-1.8.32-optimized.apk` y `Stone-1.8.30-optimized.apk` (las versiones anteriores quedan en el historial): es la misma app con R8 y recursos
-reducidos (aprox. 9,6 MB). `app-debug.apk` es el paquete de diagnóstico sin reducción
-(aprox. 21,6 MB), preferible para comprobar una instalación cuando se sospecha de un APK
-demasiado pequeño.
-Pruebas de interfaz y capturas: `./gradlew :app:testDebugUnitTest`.
-Las imágenes se escriben en `app/build/screenshots/`.
-Se instala junto a Stone. El APK debug incluye el código Kotlin compilado y no necesita Metro.
-No cambiar al identificador original antes de completar equivalencia y migración de datos.
+
+Las pruebas no usan internet. `lintDebug` debe terminar sin avisos nuevos (hoy solo queda el aviso `SelectedPhotoAccess` del manifiesto, que ya existía).
 
 ## Organización
 
 ```text
-android-native/
-├── core/                           Modelos y reglas Kotlin sin Android; pruebas JVM
-└── app/src/main/
-    ├── java/com/zirakusa/stone/nativeapp/
-    │   ├── MainActivity.kt         Entrada de Android
-    │   ├── data/library/           Carpeta SAF, metadatos e índice local
-    │   ├── feature/library/        Estado y pantalla de biblioteca
-    │   ├── feature/player/         Pantalla, controles, cola y mini reproductor
-    │   ├── playback/               Servicio, motor, sesión de Android y conexión de la interfaz
-    │   └── ui/                    Composición de pantallas y tema de Stone
-    └── res/                       Textos, estilos e icono original de Stone
+core/                 Modelos y reglas en Kotlin puro, sin Android; pruebas JVM
+app/src/main/java/com/zirakusa/stone/nativeapp/
+├── MainActivity.kt   Entrada de Android
+├── data/             Carpetas, metadatos, carátulas, letras, ajustes
+├── feature/          Pantallas: biblioteca, reproductor, ajustes
+├── playback/         Servicio de reproducción, ExoPlayer y sesión de Android
+└── ui/               Armazón de la app y tema
 ```
 
-Cada archivo tiene una responsabilidad. Las pantallas usan ViewModels; solo el servicio posee
-el reproductor. Nuevas funciones se añadirán bajo `feature/<función>`; las reglas reutilizables
-van en `core` y el acceso a Android en `data` o `playback`. No crear carpetas vacías para simular funciones.
+Más detalle en [`ARQUITECTURA.md`](ARQUITECTURA.md). Las reglas para trabajar en el código están en [`AGENTS.md`](AGENTS.md).
 
-## Primer recorrido implementado
+## Estado
 
-Elegir carpeta → conservar permiso → cargar índice → buscar/agrupar canciones → reproducir →
-mini reproductor → pantalla completa → cola, anterior/siguiente, avance, aleatorio y repetición.
-El motor de Stone reproduce; la sesión y la notificación son las de Android (`StoneMediaSession`).
+Stone-lite es una primera versión. Está comprobado con pruebas unitarias y compilación, pero **aún no se ha probado la reproducción en un teléfono real**. Pendiente de verificar en dispositivo:
 
-La biblioteca se revisa al iniciar y al volver a primer plano (mínimo 15 minutos entre
-escaneos automáticos dentro del mismo proceso), o manualmente. No hay sondeo periódico.
-Se reutilizan metadatos si tamaño y fecha siguen iguales. Ante errores de lectura no se
-reemplaza el índice anterior. Al pasar a segundo plano se solicita cancelar el escaneo;
-una lectura del proveedor ya iniciada puede terminar antes de observar la cancelación.
-Solo la barra de progreso del reproductor visible se actualiza cada segundo durante reproducción.
+- reproducción de cada formato listado;
+- ecualizador y refuerzo de volumen sobre la sesión de ExoPlayer;
+- consumo de memoria.
 
-**Esta es una primera versión de prueba, no la migración completa.** Consulta el contexto de
-continuidad y [`DISENO-HORIZONTAL.md`](DISENO-HORIZONTAL.md) para el estado, equivalencia,
-pruebas y pendientes.
+Funciones que Stone tenía y Stone-lite no tiene: editar etiquetas dentro del archivo (Android no escribe etiquetas de MP3 o FLAC), leer letras embebidas, cortar tonos, avisos de música nueva por el catálogo, conversión a formatos propios y todo lo relacionado con MCP o asistentes.
+
+## Licencia
+
+Pendiente de definir para este repositorio.
