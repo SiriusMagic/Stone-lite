@@ -1,0 +1,119 @@
+package com.zirakusa.stone.nativeapp.data.library.scan
+
+import android.content.Context
+import android.net.Uri
+import android.os.SystemClock
+import androidx.core.content.edit
+import androidx.core.net.toUri
+import com.zirakusa.stone.core.RefreshPolicy
+import com.zirakusa.stone.core.Song
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+import com.zirakusa.stone.nativeapp.data.library.tags.VideoMetadataStore
+import com.zirakusa.stone.nativeapp.data.library.user.SongDispositionStore
+import com.zirakusa.stone.nativeapp.data.library.user.SongFileDeleter
+
+/** [unreadable]: carpetas elegidas que esta vez no se pudieron leer (permiso perdido, carpeta borrada…). */
+data class CachedLibrary(val songs: List<Song>, val deletedSongs: List<Song>, val unreadable: List<String> = emptyList())
+
+class LibraryRepository(context: Context) {
+    private val appContext = context.applicationContext
+    private val videoMetadata = VideoMetadataStore(context)
+    private val preferences = context.getSharedPreferences("stone-native-library", Context.MODE_PRIVATE)
+    private val cache = LibraryCache(context)
+    private val scanner = FolderScanner(context)
+    private val disposition = SongDispositionStore(context)
+    private val policy = RefreshPolicy()
+    private val device = DeviceMediaScanner(appContext)
+    private val settings = com.zirakusa.stone.nativeapp.data.persistence.StoneSettingsStore(appContext)
+
+    /** Whole-device scanning is on and Android granted the media permission. */
+    fun deviceScanActive(): Boolean = settings.read().deviceScan && DeviceMediaAccess.audioGranted(appContext)
+    val hasSource: Boolean get() = folders.isNotEmpty() || deviceScanActive()
+
+    /**
+     * Folder songs win over MediaStore copies of the same file (they keep SAF write access). Other apps'
+     * backups that Android indexes as audio are left out ([NotMusic]).
+     */
+    private fun merge(folderSongs: List<Song>, deviceSongs: List<Song>): List<Song> {
+        val known = folderSongs.mapTo(HashSet()) { it.size to it.durationMs / 1000 }
+        return (folderSongs + deviceSongs.filterNot { (it.size to it.durationMs / 1000) in known }).filterNot(NotMusic::matches)
+    }
+    val folders: List<String> get() = preferences.getStringSet("folders", null)
+        ?.toList().orEmpty().ifEmpty { listOfNotNull(preferences.getString("folder", null)) }
+    val folder: String? get() = folders.firstOrNull()
+
+    /** Añade [uri]; las carpetas de [replacing] (las que ya no se pueden leer) se quitan, porque la nueva las sustituye. */
+    fun selectFolder(uri: Uri, replacing: Collection<String> = emptyList()) {
+        val selected = (folders.filterNot { it in replacing && it != uri.toString() } + uri.toString()).distinct()
+        preferences.edit {
+            putStringSet("folders", selected.toSet())
+            putString("folder", selected.firstOrNull())
+        }
+    }
+    /** Lo último que se supo de la biblioteca, sin recorrer ninguna carpeta: es lo que se ve al abrir Stone. */
+    suspend fun cached(): CachedLibrary = withContext(Dispatchers.IO) {
+        val deviceSongs = if (deviceScanActive()) cache.read(DEVICE_KEY) else emptyList()
+        entries((merge(folders.flatMap(cache::read), deviceSongs)).distinctBy { it.id })
+    }
+
+    suspend fun refresh(manual: Boolean): CachedLibrary? {
+        val trees = folders
+        val scanDevice = deviceScanActive()
+        if (trees.isEmpty() && !scanDevice) return null
+        if (!policy.tryStart(manual, SystemClock.elapsedRealtime())) return null
+        var success = false
+        return try {
+            val unreadable = mutableListOf<String>()
+            val songs = withContext(Dispatchers.IO) {
+                // Una carpeta que falla no tumba a las demás: se conserva lo que ya se sabía de ella y se avisa.
+                val merged = trees.flatMap { tree ->
+                    currentCoroutineContext().ensureActive()
+                    val previous = cache.read(tree)
+                    try {
+                        if (!canRead(tree)) throw SecurityException("Stone ya no tiene permiso para esta carpeta")
+                        scanner.scan(tree.toUri(), previous).also { cache.write(tree, it) }
+                    } catch (cancelled: CancellationException) { throw cancelled }
+                    catch (_: Exception) {
+                        unreadable += tree
+                        previous
+                    }
+                }.distinctBy { it.id }.sortedBy { it.title.lowercase() }
+                val deviceSongs = if (scanDevice) device.scan().also { cache.write(DEVICE_KEY, it) } else emptyList()
+                (merge(merged, deviceSongs).sortedBy { it.title.lowercase() }).distinctBy { it.id }
+            }
+            success = true
+            entries(songs).copy(unreadable = unreadable)
+        } finally { policy.finish(success, SystemClock.elapsedRealtime()) }
+    }
+
+    /** Android recuerda el permiso de la carpeta (también tras reiniciar o actualizar Stone). */
+    private fun canRead(tree: String): Boolean =
+        appContext.contentResolver.persistedUriPermissions.any { it.isReadPermission && it.uri.toString() == tree }
+
+    fun delete(song: Song) = disposition.delete(song.id)
+    fun restoreDeleted(song: Song) = disposition.restoreDeleted(song.id)
+
+    /** Deletes the file from the device. Blocking I/O: call from a background dispatcher. */
+    fun deletePermanently(song: Song): Boolean {
+        if (!SongFileDeleter.delete(appContext, song.uri)) return false
+        markPurged(song)
+        return true
+    }
+
+    fun markPurged(song: Song) {
+        disposition.purge(song.id)
+    }
+
+    private fun entries(songs: List<Song>): CachedLibrary {
+        val deleted = disposition.deletedIds()
+        val purged = disposition.purgedIds()
+        val visible = songs.filterNot { it.id in purged }.map(videoMetadata::applyToSong)
+        return CachedLibrary(visible.filterNot { it.id in deleted }, visible.filter { it.id in deleted })
+    }
+
+    private companion object { const val DEVICE_KEY = "device://mediastore" }
+}

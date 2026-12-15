@@ -1,0 +1,200 @@
+package com.zirakusa.stone.nativeapp.feature.library
+
+import android.app.Application
+import android.content.Intent
+import android.net.Uri
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.zirakusa.stone.core.Song
+import com.zirakusa.stone.nativeapp.data.library.notifications.NewFilesNotifier
+import com.zirakusa.stone.nativeapp.data.library.scan.LibraryRepository
+import com.zirakusa.stone.nativeapp.data.library.user.LibraryUserStore
+import com.zirakusa.stone.nativeapp.data.library.user.PlaylistCoverStore
+import com.zirakusa.stone.nativeapp.data.library.user.StonePlaylist
+import com.zirakusa.stone.nativeapp.data.persistence.StoneSettingsStore
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+data class LibraryState(val songs: List<Song> = emptyList(), val scanning: Boolean = false,
+    /** Leyendo el índice guardado al abrir Stone: la lista muestra su silueta en vez de «No hay canciones». */
+    val loading: Boolean = false,
+    val hasFolder: Boolean = false, val failed: Boolean = false,
+    val playlists: List<StonePlaylist> = emptyList(), val favoriteIds: Set<String> = emptySet(),
+    val recentIds: List<String> = emptyList(), val playCounts: Map<String, Int> = emptyMap(),
+    val deletedSongs: List<Song> = emptyList(),
+    val playlistCovers: Map<String, String> = emptyMap(),
+    val unreadableFolders: List<String> = emptyList())
+
+class LibraryViewModel(application: Application) : AndroidViewModel(application) {
+    private data class UserSnapshot(val playlists: List<StonePlaylist>, val favorites: Set<String>,
+        val recent: List<String>, val counts: Map<String, Int>,
+        val playlistCovers: Map<String, String>)
+    private val repository = LibraryRepository(application)
+    private val userStore = LibraryUserStore(application)
+    private val playlistCoverStore = PlaylistCoverStore(application)
+    private val settings = StoneSettingsStore(application)
+    private val mutable = MutableStateFlow(LibraryState(hasFolder = repository.hasSource, loading = true))
+    val state = mutable.asStateFlow()
+    private var active = false
+    private var scanJob: Job? = null
+    private val loadJob = viewModelScope.launch {
+        val cached = repository.cached()
+        val songs = cached.songs
+        val user = readUserSnapshot(songs)
+        mutable.update { it.copy(songs = songs, playlists = user.playlists,
+            favoriteIds = user.favorites, recentIds = user.recent,
+            playCounts = user.counts,
+            deletedSongs = cached.deletedSongs, playlistCovers = user.playlistCovers, loading = false) }
+    }
+
+    private var lyricsJob: Job? = null
+
+    /** Vuelve a pintar lo guardado (rápido: no recorre carpetas). */
+    private suspend fun showSaved() {
+        val saved = repository.cached()
+        mutable.update { it.copy(songs = saved.songs, deletedSongs = saved.deletedSongs) }
+    }
+
+    /** Refreshes which songs have lyrics (background, cached per file). */
+    private fun indexLyrics() {
+        lyricsJob?.cancel()
+        lyricsJob = viewModelScope.launch {
+        }
+    }
+
+    init {
+        com.zirakusa.stone.nativeapp.data.library.lyrics.LyricsIndex.ensureLoaded(getApplication())
+        runCatching { com.zirakusa.stone.nativeapp.data.library.notifications.NotificationScheduler.schedule(getApplication()) }
+        viewModelScope.launch { loadJob.join(); indexLyrics() }
+        viewModelScope.launch {
+            com.zirakusa.stone.nativeapp.data.library.scan.DeviceMediaAccess.rescanRequests.collect {
+                mutable.update { it.copy(hasFolder = repository.hasSource) }
+                if (active) refresh(true)
+            }
+        }
+    }
+
+    fun onForeground() { active = true; if (settings.read().autoRescan) refresh(false) }
+    fun onBackground() { active = false; scanJob?.cancel() }
+
+    fun selectFolder(uri: Uri) {
+        try {
+            val resolver = getApplication<Application>().contentResolver
+            runCatching { resolver.takePersistableUriPermission(uri,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
+                .getOrElse { resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+        } catch (_: SecurityException) { mutable.update { it.copy(failed = true) }; return }
+        val previous = scanJob
+        previous?.cancel()
+        scanJob = viewModelScope.launch {
+            previous?.join()
+            loadJob.join()
+            repository.selectFolder(uri, mutable.value.unreadableFolders)
+            mutable.update { it.copy(hasFolder = true, failed = false, unreadableFolders = emptyList()) }
+            if (active) scan(true)
+        }
+    }
+
+    fun refresh(manual: Boolean = true) {
+        if (!active || scanJob?.isActive == true) return
+        val previous = scanJob
+        scanJob = viewModelScope.launch { previous?.join(); loadJob.join(); scan(manual) }
+    }
+
+    fun delete(song: Song) {
+        repository.delete(song)
+        mutable.update { it.copy(songs = it.songs.filterNot { item -> item.id == song.id },
+            deletedSongs = listOf(song) + it.deletedSongs) }
+    }
+
+    fun restoreDeleted(song: Song) { repository.restoreDeleted(song); mutable.update {
+        it.copy(songs = (it.songs + song).distinctBy { item -> item.id }, deletedSongs = it.deletedSongs - song) } }
+    /** Called after Android's own delete confirmation removed MediaStore files. */
+    fun markPurged(songs: List<Song>) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { songs.forEach(repository::markPurged) }
+            val ids = songs.mapTo(mutableSetOf()) { it.id }
+            mutable.update { it.copy(deletedSongs = it.deletedSongs.filterNot { song -> song.id in ids }) }
+        }
+    }
+
+    /** Deletes files for good; [done] receives the songs that could not be removed. */
+    fun deletePermanently(songs: List<Song>, done: (List<Song>) -> Unit = {}) {
+        viewModelScope.launch {
+            val removed = withContext(Dispatchers.IO) {
+                songs.filter { song -> runCatching { repository.deletePermanently(song) }.getOrDefault(false) }
+            }
+            val ids = removed.mapTo(mutableSetOf()) { it.id }
+            mutable.update { it.copy(deletedSongs = it.deletedSongs.filterNot { song -> song.id in ids }) }
+            done(songs.filterNot { it.id in ids })
+        }
+    }
+    fun recordPlay(song: Song) { userStore.recordPlay(song.id); mutable.update { it.copy(
+        recentIds = userStore.recentIds(), playCounts = it.playCounts + (song.id to userStore.playCount(song.id))) } }
+    fun syncFavorites() { mutable.update { it.copy(favoriteIds = userStore.favoriteIds()) } }
+    fun createPlaylist(name: String) { if (name.isNotBlank()) { userStore.createPlaylist(name)
+        mutable.update { it.copy(playlists = userStore.playlists()) } } }
+    /** Creates a playlist and returns its id (null when the name is blank). */
+    fun newPlaylist(name: String): String? = name.takeIf { it.isNotBlank() }?.let { userStore.createPlaylist(it).id }
+        ?.also { mutable.update { state -> state.copy(playlists = userStore.playlists()) } }
+    fun addSongsToPlaylist(playlistId: String, songs: List<Song>) { songs.forEach { userStore.add(playlistId, it.id) }
+        mutable.update { it.copy(playlists = userStore.playlists()) } }
+    fun addToPlaylist(playlistId: String, song: Song) { userStore.add(playlistId, song.id)
+        mutable.update { it.copy(playlists = userStore.playlists()) } }
+    fun removeFromPlaylist(playlistId: String, song: Song) { userStore.remove(playlistId, song.id)
+        mutable.update { it.copy(playlists = userStore.playlists()) } }
+    fun renamePlaylist(playlistId: String, name: String) { if (name.isNotBlank()) { userStore.rename(playlistId, name)
+        mutable.update { it.copy(playlists = userStore.playlists()) } } }
+    fun deletePlaylist(playlistId: String) { userStore.delete(playlistId)
+        mutable.update { it.copy(playlists = userStore.playlists()) } }
+
+    fun setPlaylistCoverFromUri(playlistId: String, source: Uri) {
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching {
+                val copied = playlistCoverStore.copyFrom(getApplication(), playlistId, source)
+                userStore.setPlaylistCover(playlistId, copied)
+                mutable.update { it.copy(playlistCovers = it.playlistCovers + (playlistId to copied)) }
+            }
+        }
+    }
+
+    fun restorePlaylistCover(playlistId: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            playlistCoverStore.clear(playlistId)
+            userStore.setPlaylistCover(playlistId, null)
+            mutable.update { it.copy(playlistCovers = it.playlistCovers - playlistId) }
+        }
+    }
+
+    private suspend fun readUserSnapshot(songs: List<Song>): UserSnapshot = withContext(Dispatchers.IO) {
+        UserSnapshot(userStore.playlists(), userStore.favoriteIds(), userStore.recentIds(),
+            userStore.playCounts(songs), userStore.playlistCovers())
+    }
+
+    private suspend fun scan(manual: Boolean) {
+        mutable.update { it.copy(scanning = true, failed = false) }
+        try {
+            val known = mutable.value.songs.mapTo(HashSet()) { it.id }
+            repository.refresh(manual)?.let { refreshed ->
+                val songs = refreshed.songs
+                // Only after a first index exists, so a fresh install does not announce the whole library.
+                if (known.isNotEmpty() && settings.read().notifyNewFiles)
+                    runCatching { NewFilesNotifier.notify(getApplication(), songs.filter { it.id !in known }) }
+                val (favorites, counts) = withContext(Dispatchers.IO) {
+                    userStore.favoriteIds() to userStore.playCounts(songs)
+                }
+                mutable.update { it.copy(songs = songs, deletedSongs = refreshed.deletedSongs,
+                    favoriteIds = favorites, playCounts = counts, unreadableFolders = refreshed.unreadable) }
+                indexLyrics()
+            }
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) { mutable.update { it.copy(failed = true) } }
+        finally { mutable.update { it.copy(scanning = false) } }
+    }
+}
