@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Oxutmaq üçün mahnı seçin</string>
     <string name="open_player">Pleyeri aç</string>
     <string name="open_video">Videonu aç</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Oxutma</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Qovluq əlavə et</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Əlavə olunma sırası</string>
     <string name="rename">Adını dəyiş</string>
     <string name="playlist_remove_selected">Sil (%1$d)</string>
+    <string name="hide">Gizlət</string>
+    <string name="hidden_done">Gizlədildi. Ayarlar › Gizli fayllar bölməsində yenidən göstərə bilərsiniz.</string>
+    <string name="hidden_files">Gizli fayllar</string>
+    <string name="hidden_files_hint">Səs və zəng yazıları, həmçinin gizlətdikləriniz. Cihazda qalırlar.</string>
+    <string name="hidden_files_empty">Gizli fayl yoxdur.</string>
+    <string name="show_hidden">Göstər</string>
 </resources>

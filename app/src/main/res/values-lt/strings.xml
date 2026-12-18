@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Pasirinkite dainą, kurią norite leisti</string>
     <string name="open_player">Atidaryti grotuvą</string>
     <string name="open_video">Atidaryti vaizdo įrašą</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Atkūrimas</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Pridėti aplanką</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Pridėjimo tvarka</string>
     <string name="rename">Pervadinti</string>
     <string name="playlist_remove_selected">Pašalinti (%1$d)</string>
+    <string name="hide">Slėpti</string>
+    <string name="hidden_done">Paslėpta. Vėl parodyti galite Nustatymai › Paslėpti failai.</string>
+    <string name="hidden_files">Paslėpti failai</string>
+    <string name="hidden_files_hint">Balso ir skambučių įrašai bei tai, ką paslėpėte. Jie lieka įrenginyje.</string>
+    <string name="hidden_files_empty">Paslėptų failų nėra.</string>
+    <string name="show_hidden">Rodyti</string>
 </resources>

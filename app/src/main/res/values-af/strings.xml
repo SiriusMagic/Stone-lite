@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Kies \'n liedjie om te speel</string>
     <string name="open_player">Maak speler oop</string>
     <string name="open_video">Maak video oop</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Terugspeel</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Voeg vouer by</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Volgorde bygevoeg</string>
     <string name="rename">Hernoem</string>
     <string name="playlist_remove_selected">Verwyder (%1$d)</string>
+    <string name="hide">Versteek</string>
+    <string name="hidden_done">Versteek. Jy kan dit weer wys in Instellings › Versteekte lêers.</string>
+    <string name="hidden_files">Versteekte lêers</string>
+    <string name="hidden_files_hint">Stem- en oproepopnames, en wat jy versteek het. Hulle bly op die toestel.</string>
+    <string name="hidden_files_empty">Geen versteekte lêers nie.</string>
+    <string name="show_hidden">Wys</string>
 </resources>

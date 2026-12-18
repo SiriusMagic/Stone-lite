@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Wybierz utwór do odtworzenia</string>
     <string name="open_player">Otwórz odtwarzacz</string>
     <string name="open_video">Otwórz wideo</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Odtwarzanie</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Dodaj folder</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Kolejność dodania</string>
     <string name="rename">Zmień nazwę</string>
     <string name="playlist_remove_selected">Usuń (%1$d)</string>
+    <string name="hide">Ukryj</string>
+    <string name="hidden_done">Ukryto. Możesz to ponownie pokazać w Ustawienia › Ukryte pliki.</string>
+    <string name="hidden_files">Ukryte pliki</string>
+    <string name="hidden_files_hint">Nagrania głosowe i rozmów oraz to, co ukryłeś. Pozostają na urządzeniu.</string>
+    <string name="hidden_files_empty">Brak ukrytych plików.</string>
+    <string name="show_hidden">Pokaż</string>
 </resources>

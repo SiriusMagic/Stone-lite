@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">चलाने के लिए कोई गाना चुनें</string>
     <string name="open_player">प्लेयर खोलें</string>
     <string name="open_video">वीडियो खोलें</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">प्लेबैक</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">फ़ोल्डर जोड़ें</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">जोड़ने का क्रम</string>
     <string name="rename">नाम बदलें</string>
     <string name="playlist_remove_selected">हटाएँ (%1$d)</string>
+    <string name="hide">छिपाएं</string>
+    <string name="hidden_done">छिपा दिया गया। सेटिंग › छिपी फ़ाइलें में फिर से दिखा सकते हैं।</string>
+    <string name="hidden_files">छिपी फ़ाइलें</string>
+    <string name="hidden_files_hint">वॉइस और कॉल रिकॉर्डिंग, और जो आपने छिपाया। ये डिवाइस पर ही रहती हैं।</string>
+    <string name="hidden_files_empty">कोई छिपी फ़ाइल नहीं।</string>
+    <string name="show_hidden">दिखाएं</string>
 </resources>

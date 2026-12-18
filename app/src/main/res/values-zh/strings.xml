@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">选择一首歌曲播放</string>
     <string name="open_player">打开播放器</string>
     <string name="open_video">打开视频</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">播放</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">添加文件夹</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">添加顺序</string>
     <string name="rename">重命名</string>
     <string name="playlist_remove_selected">移除 (%1$d)</string>
+    <string name="hide">隐藏</string>
+    <string name="hidden_done">已隐藏。可在 设置 › 隐藏的文件 中重新显示。</string>
+    <string name="hidden_files">隐藏的文件</string>
+    <string name="hidden_files_hint">语音录音、通话录音以及你隐藏的内容。文件仍保留在设备上。</string>
+    <string name="hidden_files_empty">没有隐藏的文件。</string>
+    <string name="show_hidden">显示</string>
 </resources>

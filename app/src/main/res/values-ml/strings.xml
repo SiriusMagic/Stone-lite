@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">പ്ലേ ചെയ്യാൻ ഒരു ഗാനം തിരഞ്ഞെടുക്കുക</string>
     <string name="open_player">പ്ലേയർ തുറക്കുക</string>
     <string name="open_video">വീഡിയോ തുറക്കുക</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">പ്ലേബാക്ക്</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">ഫോൾഡർ ചേർക്കുക</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">ചേർത്ത ക്രമത്തിൽ</string>
     <string name="rename">പേര് മാറ്റുക</string>
     <string name="playlist_remove_selected">നീക്കം ചെയ്യുക (%1$d)</string>
+    <string name="hide">മറയ്ക്കുക</string>
+    <string name="hidden_done">മറച്ചു. ക്രമീകരണം › മറച്ച ഫയലുകളിൽ വീണ്ടും കാണിക്കാം.</string>
+    <string name="hidden_files">മറച്ച ഫയലുകൾ</string>
+    <string name="hidden_files_hint">ശബ്ദ, കോൾ റെക്കോർഡിംഗുകളും നിങ്ങൾ മറച്ചവയും. അവ ഉപകരണത്തിൽ തന്നെ തുടരും.</string>
+    <string name="hidden_files_empty">മറച്ച ഫയലുകളില്ല.</string>
+    <string name="show_hidden">കാണിക്കുക</string>
 </resources>

@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Виберіть пісню для відтворення</string>
     <string name="open_player">Відкрити плеєр</string>
     <string name="open_video">Відкрити відео</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Відтворення</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Додати папку</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Порядок додавання</string>
     <string name="rename">Перейменувати</string>
     <string name="playlist_remove_selected">Прибрати (%1$d)</string>
+    <string name="hide">Приховати</string>
+    <string name="hidden_done">Приховано. Показати знову можна в Налаштування › Приховані файли.</string>
+    <string name="hidden_files">Приховані файли</string>
+    <string name="hidden_files_hint">Записи голосу та дзвінків, а також те, що ви приховали. Вони залишаються на пристрої.</string>
+    <string name="hidden_files_empty">Немає прихованих файлів.</string>
+    <string name="show_hidden">Показати</string>
 </resources>

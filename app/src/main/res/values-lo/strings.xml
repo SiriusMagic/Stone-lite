@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">ເລືອກເພງເພື່ອຫຼິ້ນ</string>
     <string name="open_player">ເປີດເຄື່ອງຫຼິ້ນ</string>
     <string name="open_video">ເປີດວິດີໂອ</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">ການຫຼິ້ນ</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">ເພີ່ມໂຟນເດີ</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">ຕາມລຳດັບທີ່ເພີ່ມ</string>
     <string name="rename">ປ່ຽນຊື່</string>
     <string name="playlist_remove_selected">ລຶບ (%1$d)</string>
+    <string name="hide">ເຊື່ອງ</string>
+    <string name="hidden_done">ເຊື່ອງແລ້ວ. ທ່ານສາມາດສະແດງຄືນໄດ້ໃນ ການຕັ້ງຄ່າ › ໄຟລ໌ທີ່ເຊື່ອງໄວ້.</string>
+    <string name="hidden_files">ໄຟລ໌ທີ່ເຊື່ອງໄວ້</string>
+    <string name="hidden_files_hint">ການບັນທຶກສຽງ ແລະ ການໂທ, ແລະ ສິ່ງທີ່ທ່ານເຊື່ອງ. ພວກມັນຍັງຢູ່ໃນອຸປະກອນ.</string>
+    <string name="hidden_files_empty">ບໍ່ມີໄຟລ໌ທີ່ເຊື່ອງໄວ້.</string>
+    <string name="show_hidden">ສະແດງ</string>
 </resources>

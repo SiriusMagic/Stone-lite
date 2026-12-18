@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">የሚጫወት ዘፈን ይምረጡ</string>
     <string name="open_player">ማጫወቻውን ክፈት</string>
     <string name="open_video">ቪዲዮውን ክፈት</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">ማጫወት</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">አቃፊ አክል</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">በተጨመሩበት ቅደም ተከተል</string>
     <string name="rename">ዳግም ሰይም</string>
     <string name="playlist_remove_selected">አስወግድ (%1$d)</string>
+    <string name="hide">ደብቅ</string>
+    <string name="hidden_done">ተደብቋል። በቅንብሮች › የተደበቁ ፋይሎች ውስጥ እንደገና ማሳየት ይችላሉ።</string>
+    <string name="hidden_files">የተደበቁ ፋይሎች</string>
+    <string name="hidden_files_hint">የድምፅ እና የጥሪ ቀረጻዎች፣ እና የደበቋቸው። በመሣሪያው ላይ ይቆያሉ።</string>
+    <string name="hidden_files_empty">ምንም የተደበቁ ፋይሎች የሉም።</string>
+    <string name="show_hidden">አሳይ</string>
 </resources>

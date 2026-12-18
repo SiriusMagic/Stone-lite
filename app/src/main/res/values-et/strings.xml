@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Valige esitamiseks lugu</string>
     <string name="open_player">Ava pleier</string>
     <string name="open_video">Ava video</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Esitus</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Lisa kaust</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Lisamise järjekord</string>
     <string name="rename">Nimeta ümber</string>
     <string name="playlist_remove_selected">Eemalda (%1$d)</string>
+    <string name="hide">Peida</string>
+    <string name="hidden_done">Peidetud. Saad selle uuesti näidata jaotises Seaded › Peidetud failid.</string>
+    <string name="hidden_files">Peidetud failid</string>
+    <string name="hidden_files_hint">Hääle- ja kõnesalvestised ning see, mille peitsid. Need jäävad seadmesse.</string>
+    <string name="hidden_files_empty">Peidetud faile pole.</string>
+    <string name="show_hidden">Näita</string>
 </resources>

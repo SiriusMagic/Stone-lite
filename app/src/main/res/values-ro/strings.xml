@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Alegeți o melodie de redat</string>
     <string name="open_player">Deschideți playerul</string>
     <string name="open_video">Deschideți videoclipul</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Redare</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Adăugați un dosar</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Ordinea adăugării</string>
     <string name="rename">Redenumiți</string>
     <string name="playlist_remove_selected">Eliminați (%1$d)</string>
+    <string name="hide">Ascunde</string>
+    <string name="hidden_done">Ascuns. Îl poți afișa din nou în Setări › Fișiere ascunse.</string>
+    <string name="hidden_files">Fișiere ascunse</string>
+    <string name="hidden_files_hint">Înregistrări vocale și ale apelurilor, plus ce ai ascuns. Rămân pe dispozitiv.</string>
+    <string name="hidden_files_empty">Nu există fișiere ascunse.</string>
+    <string name="show_hidden">Afișează</string>
 </resources>

@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Επιλέξτε ένα τραγούδι για αναπαραγωγή</string>
     <string name="open_player">Άνοιγμα προγράμματος αναπαραγωγής</string>
     <string name="open_video">Άνοιγμα βίντεο</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Αναπαραγωγή</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Προσθήκη φακέλου</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Σειρά προσθήκης</string>
     <string name="rename">Μετονομασία</string>
     <string name="playlist_remove_selected">Αφαίρεση (%1$d)</string>
+    <string name="hide">Απόκρυψη</string>
+    <string name="hidden_done">Αποκρύφτηκε. Μπορείτε να το εμφανίσετε ξανά στις Ρυθμίσεις › Κρυφά αρχεία.</string>
+    <string name="hidden_files">Κρυφά αρχεία</string>
+    <string name="hidden_files_hint">Ηχογραφήσεις φωνής και κλήσεων, και ό,τι αποκρύψατε. Παραμένουν στη συσκευή.</string>
+    <string name="hidden_files_empty">Δεν υπάρχουν κρυφά αρχεία.</string>
+    <string name="show_hidden">Εμφάνιση</string>
 </resources>

@@ -104,7 +104,9 @@ private data class SettingsMenuSection(val title: Int, val items: List<SettingsM
                         SettingsMenuItem(Icons.Default.TravelExplore, stringResource(R.string.device_scan), "",
                             "biblioteca escanear automáticamente dispositivo permiso archivos música buscar", { onPage("library-scan") }),
                         SettingsMenuItem(Icons.Default.Delete, stringResource(R.string.recently_deleted), "",
-                            "biblioteca papelera eliminados restaurar", { onClose(); onLibrarySheet("deleted") })
+                            "biblioteca papelera eliminados restaurar", { onClose(); onLibrarySheet("deleted") }),
+                        SettingsMenuItem(Icons.Default.VisibilityOff, stringResource(R.string.hidden_files), "",
+                            "biblioteca ocultos ocultar grabaciones notas de voz llamadas mostrar", { onClose(); onLibrarySheet("hidden") })
                     )),
                     SettingsMenuSection(R.string.settings_section_audio, listOf(
                         SettingsMenuItem(Icons.Default.Headphones, stringResource(R.string.settings_playback), "",

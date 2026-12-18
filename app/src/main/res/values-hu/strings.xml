@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Válasszon egy dalt a lejátszáshoz</string>
     <string name="open_player">Lejátszó megnyitása</string>
     <string name="open_video">Videó megnyitása</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Lejátszás</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Mappa hozzáadása</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Hozzáadás sorrendje</string>
     <string name="rename">Átnevezés</string>
     <string name="playlist_remove_selected">Eltávolítás (%1$d)</string>
+    <string name="hide">Elrejtés</string>
+    <string name="hidden_done">Elrejtve. A Beállítások › Rejtett fájlok alatt újra megjelenítheted.</string>
+    <string name="hidden_files">Rejtett fájlok</string>
+    <string name="hidden_files_hint">Hang- és hívásfelvételek, valamint amit elrejtettél. Az eszközön maradnak.</string>
+    <string name="hidden_files_empty">Nincsenek rejtett fájlok.</string>
+    <string name="show_hidden">Megjelenítés</string>
 </resources>

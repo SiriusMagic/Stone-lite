@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">აირჩიეთ სიმღერა დასაკრავად</string>
     <string name="open_player">პლეერის გახსნა</string>
     <string name="open_video">ვიდეოს გახსნა</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">დაკვრა</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">საქაღალდის დამატება</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">დამატების თანმიმდევრობით</string>
     <string name="rename">გადარქმევა</string>
     <string name="playlist_remove_selected">წაშლა (%1$d)</string>
+    <string name="hide">დამალვა</string>
+    <string name="hidden_done">დაიმალა. ხელახლა ჩვენება შეგიძლიათ პარამეტრები › დამალული ფაილები.</string>
+    <string name="hidden_files">დამალული ფაილები</string>
+    <string name="hidden_files_hint">ხმოვანი და ზარის ჩანაწერები და ის, რაც დამალეთ. ისინი მოწყობილობაზე რჩება.</string>
+    <string name="hidden_files_empty">დამალული ფაილები არ არის.</string>
+    <string name="show_hidden">ჩვენება</string>
 </resources>

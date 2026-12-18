@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">เลือกเพลงเพื่อเล่น</string>
     <string name="open_player">เปิดเครื่องเล่น</string>
     <string name="open_video">เปิดวิดีโอ</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">การเล่น</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">เพิ่มโฟลเดอร์</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">ลำดับที่เพิ่ม</string>
     <string name="rename">เปลี่ยนชื่อ</string>
     <string name="playlist_remove_selected">นำออก (%1$d)</string>
+    <string name="hide">ซ่อน</string>
+    <string name="hidden_done">ซ่อนแล้ว แสดงอีกครั้งได้ที่ การตั้งค่า › ไฟล์ที่ซ่อน</string>
+    <string name="hidden_files">ไฟล์ที่ซ่อน</string>
+    <string name="hidden_files_hint">ไฟล์บันทึกเสียงและการโทร และสิ่งที่คุณซ่อน ไฟล์ยังอยู่ในอุปกรณ์</string>
+    <string name="hidden_files_empty">ไม่มีไฟล์ที่ซ่อน</string>
+    <string name="show_hidden">แสดง</string>
 </resources>

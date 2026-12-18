@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">ಪ್ಲೇ ಮಾಡಲು ಹಾಡನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="open_player">ಪ್ಲೇಯರ್ ತೆರೆಯಿರಿ</string>
     <string name="open_video">ವೀಡಿಯೊ ತೆರೆಯಿರಿ</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">ಪ್ಲೇಬ್ಯಾಕ್</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">ಫೋಲ್ಡರ್ ಸೇರಿಸಿ</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">ಸೇರಿಸಿದ ಕ್ರಮದಲ್ಲಿ</string>
     <string name="rename">ಮರುಹೆಸರಿಸಿ</string>
     <string name="playlist_remove_selected">ತೆಗೆದುಹಾಕಿ (%1$d)</string>
+    <string name="hide">ಮರೆಮಾಡಿ</string>
+    <string name="hidden_done">ಮರೆಮಾಡಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳು › ಮರೆಮಾಡಿದ ಫೈಲ್‌ಗಳಲ್ಲಿ ಮತ್ತೆ ತೋರಿಸಬಹುದು.</string>
+    <string name="hidden_files">ಮರೆಮಾಡಿದ ಫೈಲ್‌ಗಳು</string>
+    <string name="hidden_files_hint">ಧ್ವನಿ ಮತ್ತು ಕರೆ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು, ಮತ್ತು ನೀವು ಮರೆಮಾಡಿದವು. ಅವು ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ.</string>
+    <string name="hidden_files_empty">ಮರೆಮಾಡಿದ ಫೈಲ್‌ಗಳಿಲ್ಲ.</string>
+    <string name="show_hidden">ತೋರಿಸಿ</string>
 </resources>

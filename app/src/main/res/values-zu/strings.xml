@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Khetha ingoma ozoyidlala</string>
     <string name="open_player">Vula isidlali</string>
     <string name="open_video">Vula ividiyo</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Ukudlala</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Engeza ifolda</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Ukulandelana kokwengezwa</string>
     <string name="rename">Qamba kabusha</string>
     <string name="playlist_remove_selected">Susa (%1$d)</string>
+    <string name="hide">Fihla</string>
+    <string name="hidden_done">Kufihliwe. Ungakubonisa futhi ku-Izilungiselelo › Amafayela afihliwe.</string>
+    <string name="hidden_files">Amafayela afihliwe</string>
+    <string name="hidden_files_hint">Okuqoshiwe kwezwi nokwezingcingo, nalokho okufihlile. Kuhlala kudivayisi.</string>
+    <string name="hidden_files_empty">Awekho amafayela afihliwe.</string>
+    <string name="show_hidden">Bonisa</string>
 </resources>

@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Izvēlieties dziesmu atskaņošanai</string>
     <string name="open_player">Atvērt atskaņotāju</string>
     <string name="open_video">Atvērt video</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Atskaņošana</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Pievienot mapi</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Pievienošanas secība</string>
     <string name="rename">Pārdēvēt</string>
     <string name="playlist_remove_selected">Noņemt (%1$d)</string>
+    <string name="hide">Paslēpt</string>
+    <string name="hidden_done">Paslēpts. Varat to atkal parādīt sadaļā Iestatījumi › Paslēptie faili.</string>
+    <string name="hidden_files">Paslēptie faili</string>
+    <string name="hidden_files_hint">Balss un zvanu ieraksti, kā arī tas, ko paslēpāt. Tie paliek ierīcē.</string>
+    <string name="hidden_files_empty">Nav paslēptu failu.</string>
+    <string name="show_hidden">Rādīt</string>
 </resources>

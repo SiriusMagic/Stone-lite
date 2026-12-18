@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">চালানোর জন্য একটি গান বেছে নিন</string>
     <string name="open_player">প্লেয়ার খুলুন</string>
     <string name="open_video">ভিডিও খুলুন</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">প্লেব্যাক</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">ফোল্ডার যোগ করুন</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">যোগ করার ক্রম</string>
     <string name="rename">নাম বদলান</string>
     <string name="playlist_remove_selected">সরান (%1$d)</string>
+    <string name="hide">লুকান</string>
+    <string name="hidden_done">লুকানো হয়েছে। সেটিংস › লুকানো ফাইল থেকে আবার দেখাতে পারবেন।</string>
+    <string name="hidden_files">লুকানো ফাইল</string>
+    <string name="hidden_files_hint">ভয়েস ও কল রেকর্ডিং, আর আপনি যা লুকিয়েছেন। এগুলো ডিভাইসেই থাকে।</string>
+    <string name="hidden_files_empty">কোনো লুকানো ফাইল নেই।</string>
+    <string name="show_hidden">দেখান</string>
 </resources>

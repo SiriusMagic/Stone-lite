@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">再生する曲を選んでください</string>
     <string name="open_player">プレーヤーを開く</string>
     <string name="open_video">動画を開く</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">再生</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">フォルダを追加</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">追加順</string>
     <string name="rename">名前を変更</string>
     <string name="playlist_remove_selected">削除 (%1$d)</string>
+    <string name="hide">非表示</string>
+    <string name="hidden_done">非表示にしました。設定 › 非表示のファイル から再表示できます。</string>
+    <string name="hidden_files">非表示のファイル</string>
+    <string name="hidden_files_hint">音声録音と通話録音、および非表示にしたもの。ファイルは端末に残ります。</string>
+    <string name="hidden_files_empty">非表示のファイルはありません。</string>
+    <string name="show_hidden">表示</string>
 </resources>

@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">اختر أغنية لتشغيلها</string>
     <string name="open_player">فتح المشغّل</string>
     <string name="open_video">فتح الفيديو</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">التشغيل</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">إضافة مجلد</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">ترتيب الإضافة</string>
     <string name="rename">إعادة التسمية</string>
     <string name="playlist_remove_selected">إزالة (%1$d)</string>
+    <string name="hide">إخفاء</string>
+    <string name="hidden_done">تم الإخفاء. يمكنك إظهاره من الإعدادات › الملفات المخفية.</string>
+    <string name="hidden_files">الملفات المخفية</string>
+    <string name="hidden_files_hint">تسجيلات الصوت والمكالمات وما أخفيته. تبقى على الجهاز.</string>
+    <string name="hidden_files_empty">لا توجد ملفات مخفية.</string>
+    <string name="show_hidden">إظهار</string>
 </resources>

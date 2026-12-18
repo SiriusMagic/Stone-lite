@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Scegli un brano da riprodurre</string>
     <string name="open_player">Apri il lettore</string>
     <string name="open_video">Apri il video</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Riproduzione</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Aggiungi cartella</string>
@@ -534,4 +534,10 @@
     <string name="sort_added">Ordine di aggiunta</string>
     <string name="rename">Rinomina</string>
     <string name="playlist_remove_selected">Rimuovi (%1$d)</string>
+    <string name="hide">Nascondi</string>
+    <string name="hidden_done">Nascosto. Puoi mostrarlo di nuovo in Impostazioni › File nascosti.</string>
+    <string name="hidden_files">File nascosti</string>
+    <string name="hidden_files_hint">Registrazioni vocali e delle chiamate, e ciò che hai nascosto. Restano sul dispositivo.</string>
+    <string name="hidden_files_empty">Nessun file nascosto.</string>
+    <string name="show_hidden">Mostra</string>
 </resources>

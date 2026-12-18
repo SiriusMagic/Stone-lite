@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">چلانے کے لیے گانا منتخب کریں</string>
     <string name="open_player">پلیئر کھولیں</string>
     <string name="open_video">ویڈیو کھولیں</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">پلے بیک</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">فولڈر شامل کریں</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">شامل کرنے کی ترتیب</string>
     <string name="rename">نام بدلیں</string>
     <string name="playlist_remove_selected">ہٹائیں (%1$d)</string>
+    <string name="hide">چھپائیں</string>
+    <string name="hidden_done">چھپا دیا گیا۔ آپ اسے ترتیبات › چھپی فائلیں میں دوبارہ دکھا سکتے ہیں۔</string>
+    <string name="hidden_files">چھپی فائلیں</string>
+    <string name="hidden_files_hint">آواز اور کال کی ریکارڈنگز، اور جو آپ نے چھپایا۔ یہ آلے پر ہی رہتی ہیں۔</string>
+    <string name="hidden_files_empty">کوئی چھپی فائل نہیں۔</string>
+    <string name="show_hidden">دکھائیں</string>
 </resources>

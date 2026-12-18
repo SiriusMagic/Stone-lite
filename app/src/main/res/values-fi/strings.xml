@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Valitse toistettava kappale</string>
     <string name="open_player">Avaa soitin</string>
     <string name="open_video">Avaa video</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Toisto</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Lisää kansio</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Lisäysjärjestys</string>
     <string name="rename">Nimeä uudelleen</string>
     <string name="playlist_remove_selected">Poista (%1$d)</string>
+    <string name="hide">Piilota</string>
+    <string name="hidden_done">Piilotettu. Voit näyttää sen uudelleen kohdassa Asetukset › Piilotetut tiedostot.</string>
+    <string name="hidden_files">Piilotetut tiedostot</string>
+    <string name="hidden_files_hint">Ääni- ja puhelutallenteet sekä piilottamasi kohteet. Ne pysyvät laitteessa.</string>
+    <string name="hidden_files_empty">Ei piilotettuja tiedostoja.</string>
+    <string name="show_hidden">Näytä</string>
 </resources>
