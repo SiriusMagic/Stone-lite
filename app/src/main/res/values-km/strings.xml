@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">ជ្រើសរើសបទចម្រៀងដើម្បីចាក់</string>
     <string name="open_player">បើកកម្មវិធីចាក់</string>
     <string name="open_video">បើកវីដេអូ</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">ការចាក់</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">បន្ថែមថត</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">តាមលំដាប់ដែលបានបន្ថែម</string>
     <string name="rename">ប្តូរឈ្មោះ</string>
     <string name="playlist_remove_selected">ដកចេញ (%1$d)</string>
+    <string name="hide">លាក់</string>
+    <string name="hidden_done">បានលាក់។ អ្នកអាចបង្ហាញវាវិញនៅ ការកំណត់ › ឯកសារដែលបានលាក់។</string>
+    <string name="hidden_files">ឯកសារដែលបានលាក់</string>
+    <string name="hidden_files_hint">ការថតសំឡេង និងការហៅ ព្រមទាំងអ្វីដែលអ្នកបានលាក់។ ពួកវានៅតែលើឧបករណ៍។</string>
+    <string name="hidden_files_empty">គ្មានឯកសារដែលបានលាក់ទេ។</string>
+    <string name="show_hidden">បង្ហាញ</string>
 </resources>

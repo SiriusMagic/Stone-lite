@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">چلاؤن لئی گانا چنو</string>
     <string name="open_player">پلیئر کھولو</string>
     <string name="open_video">ویڈیو کھولو</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">پلے بیک</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">فولڈر شامل کرو</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">شامل کرن دی ترتیب</string>
     <string name="rename">ناں بدلو</string>
     <string name="playlist_remove_selected">ہٹاؤ (%1$d)</string>
+    <string name="hide">لُکاؤ</string>
+    <string name="hidden_done">لُکا دتا۔ تُسیں سیٹنگاں › لُکیاں فائلاں وچ فیر وکھا سکدے او۔</string>
+    <string name="hidden_files">لُکیاں فائلاں</string>
+    <string name="hidden_files_hint">آواز تے کال دیاں ریکارڈنگاں، تے جو تُسیں لُکایا۔ ایہہ ڈیوائس تے رہندیاں نیں۔</string>
+    <string name="hidden_files_empty">کوئی لُکی فائل نہیں۔</string>
+    <string name="show_hidden">وکھاؤ</string>
 </resources>

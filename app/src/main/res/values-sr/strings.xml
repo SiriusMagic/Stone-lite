@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Изаберите песму за репродукцију</string>
     <string name="open_player">Отвори плејер</string>
     <string name="open_video">Отвори видео</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Репродукција</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Додај фасциклу</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Редослед додавања</string>
     <string name="rename">Преименуј</string>
     <string name="playlist_remove_selected">Уклони (%1$d)</string>
+    <string name="hide">Сакриј</string>
+    <string name="hidden_done">Сакривено. Поново можете да прикажете у Подешавања › Скривене датотеке.</string>
+    <string name="hidden_files">Скривене датотеке</string>
+    <string name="hidden_files_hint">Гласовни снимци и снимци позива, и оно што сте сакрили. Остају на уређају.</string>
+    <string name="hidden_files_empty">Нема скривених датотека.</string>
+    <string name="show_hidden">Прикажи</string>
 </resources>

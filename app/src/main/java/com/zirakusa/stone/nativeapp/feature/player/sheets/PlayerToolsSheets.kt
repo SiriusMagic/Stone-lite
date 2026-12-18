@@ -54,7 +54,7 @@ import com.zirakusa.stone.nativeapp.feature.player.tags.VideoTagEditorSheet
 /** Song currently played as audio only; mirrored from StoneApp for the options menu. */
 internal object AudioOnlySelection { var id by mutableStateOf<String?>(null) }
 
-enum class PlayerTool { Tags, Equalizer, Playlist, Share, Speed, Sleep, Delete }
+enum class PlayerTool { Tags, Equalizer, Playlist, Share, Speed, Sleep, Hide, Delete }
 
 private data class ToolRow(val icon: androidx.compose.ui.graphics.vector.ImageVector, val label: Int,
     val tool: PlayerTool)
@@ -103,6 +103,7 @@ internal data class PlayerOptionExtra(val icon: androidx.compose.ui.graphics.vec
         add(ToolRow(Icons.Default.Share, R.string.share, PlayerTool.Share))
         add(ToolRow(Icons.Default.Speed, R.string.speed, PlayerTool.Speed))
         add(ToolRow(Icons.Default.Timer, R.string.sleep_timer, PlayerTool.Sleep))
+        add(ToolRow(Icons.Default.VisibilityOff, R.string.hide, PlayerTool.Hide))
         add(ToolRow(Icons.Default.Delete, R.string.delete, PlayerTool.Delete))
     }
     LazyColumn(modifier.padding(horizontal = 28.dp), contentPadding = PaddingValues(bottom = 32.dp)) {
@@ -121,7 +122,7 @@ internal data class PlayerOptionExtra(val icon: androidx.compose.ui.graphics.vec
         }
         items(rows) { row ->
             // Groups like the reference: playlist/share | tools | delete.
-            if (row.tool == PlayerTool.Speed || row.tool == PlayerTool.Delete)
+            if (row.tool == PlayerTool.Speed || row.tool == PlayerTool.Hide)
                 HorizontalDivider(Modifier.padding(vertical = 6.dp), color = Color(0x22FFFFFF))
             Row(Modifier.fillMaxWidth().height(64.dp).clickable { onSelect(row.tool) },
                 verticalAlignment = Alignment.CenterVertically) {

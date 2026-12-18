@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Çalmak için bir şarkı seçin</string>
     <string name="open_player">Oynatıcıyı aç</string>
     <string name="open_video">Videoyu aç</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Oynatma</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Klasör ekle</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Eklenme sırası</string>
     <string name="rename">Yeniden adlandır</string>
     <string name="playlist_remove_selected">Kaldır (%1$d)</string>
+    <string name="hide">Gizle</string>
+    <string name="hidden_done">Gizlendi. Ayarlar › Gizli dosyalar bölümünden yeniden gösterebilirsiniz.</string>
+    <string name="hidden_files">Gizli dosyalar</string>
+    <string name="hidden_files_hint">Ses ve arama kayıtları ile gizledikleriniz. Cihazda kalırlar.</string>
+    <string name="hidden_files_empty">Gizli dosya yok.</string>
+    <string name="show_hidden">Göster</string>
 </resources>

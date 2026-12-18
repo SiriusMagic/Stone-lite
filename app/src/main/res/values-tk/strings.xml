@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Çalmak üçin aýdym saýlaň</string>
     <string name="open_player">Pleýeri açmak</string>
     <string name="open_video">Wideony açmak</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Çalyş</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Bukja goşmak</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Goşulan tertibinde</string>
     <string name="rename">Adyny üýtget</string>
     <string name="playlist_remove_selected">Aýyr (%1$d)</string>
+    <string name="hide">Gizle</string>
+    <string name="hidden_done">Gizlenildi. Ony Sazlamalar › Gizlin faýllar bölüminde täzeden görkezip bilersiňiz.</string>
+    <string name="hidden_files">Gizlin faýllar</string>
+    <string name="hidden_files_hint">Ses we jaň ýazgylary hem-de siziň gizlänleriňiz. Olar enjamda galýar.</string>
+    <string name="hidden_files_empty">Gizlin faýl ýok.</string>
+    <string name="show_hidden">Görkez</string>
 </resources>

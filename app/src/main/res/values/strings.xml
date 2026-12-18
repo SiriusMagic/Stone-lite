@@ -3,7 +3,7 @@
     <string name="choose_song_to_play">Elige una canción para reproducir</string>
     <string name="open_player">Abrir reproductor</string>
     <string name="open_video">Abrir vídeo</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Reproducción</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Agregar carpeta</string>
@@ -500,4 +500,10 @@
     <string name="sort_added">Orden de agregado</string>
     <string name="rename">Cambiar nombre</string>
     <string name="playlist_remove_selected">Quitar (%1$d)</string>
+    <string name="hide">Ocultar</string>
+    <string name="hidden_done">Oculta. Puedes mostrarla en Ajustes › Archivos ocultos.</string>
+    <string name="hidden_files">Archivos ocultos</string>
+    <string name="hidden_files_hint">Grabaciones de voz y llamadas, y lo que ocultaste. Siguen en el dispositivo.</string>
+    <string name="hidden_files_empty">No hay archivos ocultos.</string>
+    <string name="show_hidden">Mostrar</string>
 </resources>

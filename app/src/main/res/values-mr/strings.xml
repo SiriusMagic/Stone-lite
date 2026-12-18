@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">वाजवण्यासाठी गाणे निवडा</string>
     <string name="open_player">प्लेअर उघडा</string>
     <string name="open_video">व्हिडिओ उघडा</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">प्लेबॅक</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">फोल्डर जोडा</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">जोडल्याच्या क्रमाने</string>
     <string name="rename">नाव बदला</string>
     <string name="playlist_remove_selected">काढा (%1$d)</string>
+    <string name="hide">लपवा</string>
+    <string name="hidden_done">लपवले. सेटिंग्ज › लपवलेल्या फाइल्स मध्ये पुन्हा दाखवू शकता.</string>
+    <string name="hidden_files">लपवलेल्या फाइल्स</string>
+    <string name="hidden_files_hint">व्हॉइस आणि कॉल रेकॉर्डिंग, आणि तुम्ही लपवलेले. त्या डिव्हाइसवरच राहतात.</string>
+    <string name="hidden_files_empty">लपवलेल्या फाइल्स नाहीत.</string>
+    <string name="show_hidden">दाखवा</string>
 </resources>

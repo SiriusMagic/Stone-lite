@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Chagua wimbo wa kucheza</string>
     <string name="open_player">Fungua kicheza</string>
     <string name="open_video">Fungua video</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Uchezaji</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Ongeza folda</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Mpangilio wa kuongezwa</string>
     <string name="rename">Badilisha jina</string>
     <string name="playlist_remove_selected">Ondoa (%1$d)</string>
+    <string name="hide">Ficha</string>
+    <string name="hidden_done">Imefichwa. Unaweza kuionyesha tena katika Mipangilio › Faili zilizofichwa.</string>
+    <string name="hidden_files">Faili zilizofichwa</string>
+    <string name="hidden_files_hint">Rekodi za sauti na simu, na ulichoficha. Zinabaki kwenye kifaa.</string>
+    <string name="hidden_files_empty">Hakuna faili zilizofichwa.</string>
+    <string name="show_hidden">Onyesha</string>
 </resources>

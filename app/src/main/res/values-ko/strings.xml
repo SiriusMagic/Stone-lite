@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">재생할 노래를 선택하세요</string>
     <string name="open_player">플레이어 열기</string>
     <string name="open_video">동영상 열기</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">재생</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">폴더 추가</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">추가한 순서</string>
     <string name="rename">이름 변경</string>
     <string name="playlist_remove_selected">삭제 (%1$d)</string>
+    <string name="hide">숨기기</string>
+    <string name="hidden_done">숨겼습니다. 설정 › 숨긴 파일에서 다시 표시할 수 있습니다.</string>
+    <string name="hidden_files">숨긴 파일</string>
+    <string name="hidden_files_hint">음성 녹음, 통화 녹음, 직접 숨긴 항목입니다. 파일은 기기에 그대로 있습니다.</string>
+    <string name="hidden_files_empty">숨긴 파일이 없습니다.</string>
+    <string name="show_hidden">표시</string>
 </resources>

@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Välj en låt att spela</string>
     <string name="open_player">Öppna spelaren</string>
     <string name="open_video">Öppna video</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Uppspelning</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Lägg till mapp</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Ordning tillagda</string>
     <string name="rename">Byt namn</string>
     <string name="playlist_remove_selected">Ta bort (%1$d)</string>
+    <string name="hide">Dölj</string>
+    <string name="hidden_done">Dold. Du kan visa den igen under Inställningar › Dolda filer.</string>
+    <string name="hidden_files">Dolda filer</string>
+    <string name="hidden_files_hint">Röst- och samtalsinspelningar, och det du har dolt. De finns kvar på enheten.</string>
+    <string name="hidden_files_empty">Inga dolda filer.</string>
+    <string name="show_hidden">Visa</string>
 </resources>

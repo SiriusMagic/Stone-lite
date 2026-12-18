@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Chọn một bài hát để phát</string>
     <string name="open_player">Mở trình phát</string>
     <string name="open_video">Mở video</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Phát nhạc</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Thêm thư mục</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Thứ tự thêm</string>
     <string name="rename">Đổi tên</string>
     <string name="playlist_remove_selected">Bỏ (%1$d)</string>
+    <string name="hide">Ẩn</string>
+    <string name="hidden_done">Đã ẩn. Bạn có thể hiện lại trong Cài đặt › Tệp đã ẩn.</string>
+    <string name="hidden_files">Tệp đã ẩn</string>
+    <string name="hidden_files_hint">Bản ghi âm giọng nói và cuộc gọi, cùng những gì bạn đã ẩn. Chúng vẫn nằm trên thiết bị.</string>
+    <string name="hidden_files_empty">Không có tệp nào bị ẩn.</string>
+    <string name="show_hidden">Hiện</string>
 </resources>

@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Wähle einen Song zum Abspielen</string>
     <string name="open_player">Player öffnen</string>
     <string name="open_video">Video öffnen</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Wiedergabe</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Ordner hinzufügen</string>
@@ -534,4 +534,10 @@
     <string name="sort_added">Reihenfolge des Hinzufügens</string>
     <string name="rename">Umbenennen</string>
     <string name="playlist_remove_selected">Entfernen (%1$d)</string>
+    <string name="hide">Ausblenden</string>
+    <string name="hidden_done">Ausgeblendet. Unter Einstellungen › Ausgeblendete Dateien wieder einblenden.</string>
+    <string name="hidden_files">Ausgeblendete Dateien</string>
+    <string name="hidden_files_hint">Sprach- und Anrufaufnahmen sowie alles, was du ausgeblendet hast. Sie bleiben auf dem Gerät.</string>
+    <string name="hidden_files_empty">Keine ausgeblendeten Dateien.</string>
+    <string name="show_hidden">Einblenden</string>
 </resources>

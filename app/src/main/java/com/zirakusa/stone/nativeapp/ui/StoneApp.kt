@@ -257,7 +257,7 @@ import com.zirakusa.stone.nativeapp.ui.system.VolumeOverlay
                     audioOnlyId = song.id
                     playback.play(song.copy(isVideo = false), state.songs)
                     playerOpen = true
-                }, sheets = playerSheets, videoScale = videoScale,
+                }, onHide = library::hide, sheets = playerSheets, videoScale = videoScale,
                 videoControls = videoControls,
                 onVideoScaleChange = {
                     videoScale = it
@@ -271,6 +271,7 @@ import com.zirakusa.stone.nativeapp.ui.system.VolumeOverlay
                 library::removeFromPlaylist, library::restoreDeleted,
                 onDeletePermanently = library::deletePermanently,
                 onMarkPurged = library::markPurged,
+                onShowHidden = library::show,
                 selectionActions = remember(library, playback) {
                     com.zirakusa.stone.nativeapp.feature.library.components.LibrarySelectionActions(
                         library::addToPlaylist, playback::playNext, { library.refresh() })
@@ -334,6 +335,7 @@ import com.zirakusa.stone.nativeapp.ui.system.VolumeOverlay
                             videoTab || currentSong?.isVideo == true)
                             ({ playerOpen = true }) else null,
                         state.playlists, library::createPlaylist, library::addToPlaylist, library::delete,
+                        onHide = library::hide,
                         onMetadataChanged = { library.refresh() },
                         optionsAsSidePanel = landscape && !layout.fullPlayer,
                         videoTab = videoTab,

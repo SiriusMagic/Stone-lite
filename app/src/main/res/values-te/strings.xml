@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">ప్లే చేయడానికి పాటను ఎంచుకోండి</string>
     <string name="open_player">ప్లేయర్‌ను తెరవండి</string>
     <string name="open_video">వీడియోను తెరవండి</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">ప్లేబ్యాక్</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">ఫోల్డర్‌ను జోడించండి</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">జోడించిన క్రమంలో</string>
     <string name="rename">పేరు మార్చండి</string>
     <string name="playlist_remove_selected">తీసివేయండి (%1$d)</string>
+    <string name="hide">దాచు</string>
+    <string name="hidden_done">దాచబడింది. సెట్టింగ్‌లు › దాచిన ఫైల్‌లలో మళ్లీ చూపవచ్చు.</string>
+    <string name="hidden_files">దాచిన ఫైల్‌లు</string>
+    <string name="hidden_files_hint">వాయిస్, కాల్ రికార్డింగ్‌లు, మీరు దాచినవి. అవి పరికరంలోనే ఉంటాయి.</string>
+    <string name="hidden_files_empty">దాచిన ఫైల్‌లు లేవు.</string>
+    <string name="show_hidden">చూపు</string>
 </resources>

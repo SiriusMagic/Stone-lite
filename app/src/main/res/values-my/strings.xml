@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">ဖွင့်ရန် သီချင်းတစ်ပုဒ် ရွေးပါ</string>
     <string name="open_player">ဖွင့်စက်ကို ဖွင့်ရန်</string>
     <string name="open_video">ဗီဒီယို ဖွင့်ရန်</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">ဖွင့်ခြင်း</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">ဖိုင်တွဲ ထည့်ရန်</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">ထည့်သည့် အစီအစဉ်အတိုင်း</string>
     <string name="rename">အမည်ပြောင်းရန်</string>
     <string name="playlist_remove_selected">ဖယ်ရှားရန် (%1$d)</string>
+    <string name="hide">ဖျောက်ရန်</string>
+    <string name="hidden_done">ဖျောက်ထားပြီး။ ဆက်တင်များ › ဖျောက်ထားသောဖိုင်များ တွင် ပြန်ပြနိုင်သည်။</string>
+    <string name="hidden_files">ဖျောက်ထားသောဖိုင်များ</string>
+    <string name="hidden_files_hint">အသံနှင့် ဖုန်းခေါ်ဆိုမှု အသံသွင်းချက်များ၊ သင်ဖျောက်ထားသည်များ။ စက်ပေါ်တွင် ဆက်ရှိနေသည်။</string>
+    <string name="hidden_files_empty">ဖျောက်ထားသောဖိုင် မရှိပါ။</string>
+    <string name="show_hidden">ပြရန်</string>
 </resources>

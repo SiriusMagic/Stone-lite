@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">இயக்க ஒரு பாடலைத் தேர்ந்தெடுக்கவும்</string>
     <string name="open_player">பிளேயரைத் திற</string>
     <string name="open_video">வீடியோவைத் திற</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">இயக்கம்</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">கோப்புறையைச் சேர்</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">சேர்த்த வரிசையில்</string>
     <string name="rename">மறுபெயரிடு</string>
     <string name="playlist_remove_selected">அகற்று (%1$d)</string>
+    <string name="hide">மறை</string>
+    <string name="hidden_done">மறைக்கப்பட்டது. அமைப்புகள் › மறைக்கப்பட்ட கோப்புகளில் மீண்டும் காட்டலாம்.</string>
+    <string name="hidden_files">மறைக்கப்பட்ட கோப்புகள்</string>
+    <string name="hidden_files_hint">குரல் மற்றும் அழைப்புப் பதிவுகள், நீங்கள் மறைத்தவை. அவை சாதனத்திலேயே இருக்கும்.</string>
+    <string name="hidden_files_empty">மறைக்கப்பட்ட கோப்புகள் இல்லை.</string>
+    <string name="show_hidden">காட்டு</string>
 </resources>

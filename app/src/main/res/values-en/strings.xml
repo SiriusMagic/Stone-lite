@@ -3,7 +3,7 @@
     <string name="choose_song_to_play">Choose a song to play</string>
     <string name="open_player">Open player</string>
     <string name="open_video">Open video</string>
-    <string name="app_name">Stone</string><string name="stone">Stone</string>
+    <string name="app_name">Stone Lite</string><string name="stone">Stone</string>
     <string name="playback_channel">Playback</string>
     <string name="choose_folder">Add folder</string>
     <string name="search">Search songs, artists, albums…</string><string name="songs">Songs</string>
@@ -440,4 +440,10 @@
     <string name="sort_added">Order added</string>
     <string name="rename">Rename</string>
     <string name="playlist_remove_selected">Remove (%1$d)</string>
+    <string name="hide">Hide</string>
+    <string name="hidden_done">Hidden. You can show it again in Settings › Hidden files.</string>
+    <string name="hidden_files">Hidden files</string>
+    <string name="hidden_files_hint">Voice and call recordings, and anything you hid. They stay on the device.</string>
+    <string name="hidden_files_empty">No hidden files.</string>
+    <string name="show_hidden">Show</string>
 </resources>

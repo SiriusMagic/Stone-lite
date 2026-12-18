@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Барои пахш суруд интихоб кунед</string>
     <string name="open_player">Кушодани плеер</string>
     <string name="open_video">Кушодани видео</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Пахш</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Илова кардани ҷузвдон</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Аз рӯи тартиби илова</string>
     <string name="rename">Иваз кардани ном</string>
     <string name="playlist_remove_selected">Хориҷ кардан (%1$d)</string>
+    <string name="hide">Пинҳон кардан</string>
+    <string name="hidden_done">Пинҳон шуд. Онро дар Танзимот › Файлҳои пинҳон дубора нишон дода метавонед.</string>
+    <string name="hidden_files">Файлҳои пинҳон</string>
+    <string name="hidden_files_hint">Сабтҳои овоз ва зангҳо ва он чи пинҳон кардед. Онҳо дар дастгоҳ мемонанд.</string>
+    <string name="hidden_files_empty">Файли пинҳон нест.</string>
+    <string name="show_hidden">Нишон додан</string>
 </resources>

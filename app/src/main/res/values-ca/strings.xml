@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Tria una cançó per reproduir</string>
     <string name="open_player">Obre el reproductor</string>
     <string name="open_video">Obre el vídeo</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Reproducció</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Afegeix una carpeta</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Ordre d\'addició</string>
     <string name="rename">Canvia el nom</string>
     <string name="playlist_remove_selected">Treu (%1$d)</string>
+    <string name="hide">Amaga</string>
+    <string name="hidden_done">Amagat. El pots tornar a mostrar a Configuració › Fitxers amagats.</string>
+    <string name="hidden_files">Fitxers amagats</string>
+    <string name="hidden_files_hint">Enregistraments de veu i de trucades, i el que has amagat. Es queden al dispositiu.</string>
+    <string name="hidden_files_empty">No hi ha fitxers amagats.</string>
+    <string name="show_hidden">Mostra</string>
 </resources>

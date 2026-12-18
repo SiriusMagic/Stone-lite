@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">ਚਲਾਉਣ ਲਈ ਗੀਤ ਚੁਣੋ</string>
     <string name="open_player">ਪਲੇਅਰ ਖੋਲ੍ਹੋ</string>
     <string name="open_video">ਵੀਡੀਓ ਖੋਲ੍ਹੋ</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">ਪਲੇਬੈਕ</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰੋ</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">ਸ਼ਾਮਲ ਕਰਨ ਦੇ ਕ੍ਰਮ ਵਿੱਚ</string>
     <string name="rename">ਨਾਮ ਬਦਲੋ</string>
     <string name="playlist_remove_selected">ਹਟਾਓ (%1$d)</string>
+    <string name="hide">ਲੁਕਾਓ</string>
+    <string name="hidden_done">ਲੁਕਾਇਆ ਗਿਆ। ਸੈਟਿੰਗਾਂ › ਲੁਕੀਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਦੁਬਾਰਾ ਦਿਖਾ ਸਕਦੇ ਹੋ।</string>
+    <string name="hidden_files">ਲੁਕੀਆਂ ਫ਼ਾਈਲਾਂ</string>
+    <string name="hidden_files_hint">ਆਵਾਜ਼ ਅਤੇ ਕਾਲ ਰਿਕਾਰਡਿੰਗਾਂ, ਅਤੇ ਜੋ ਤੁਸੀਂ ਲੁਕਾਇਆ। ਇਹ ਡੀਵਾਈਸ \'ਤੇ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ।</string>
+    <string name="hidden_files_empty">ਕੋਈ ਲੁਕੀ ਫ਼ਾਈਲ ਨਹੀਂ।</string>
+    <string name="show_hidden">ਦਿਖਾਓ</string>
 </resources>

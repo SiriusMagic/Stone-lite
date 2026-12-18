@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Vælg en sang at afspille</string>
     <string name="open_player">Åbn afspilleren</string>
     <string name="open_video">Åbn video</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Afspilning</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Tilføj mappe</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Rækkefølge tilføjet</string>
     <string name="rename">Omdøb</string>
     <string name="playlist_remove_selected">Fjern (%1$d)</string>
+    <string name="hide">Skjul</string>
+    <string name="hidden_done">Skjult. Du kan vise den igen under Indstillinger › Skjulte filer.</string>
+    <string name="hidden_files">Skjulte filer</string>
+    <string name="hidden_files_hint">Tale- og opkaldsoptagelser og det, du har skjult. De bliver på enheden.</string>
+    <string name="hidden_files_empty">Ingen skjulte filer.</string>
+    <string name="show_hidden">Vis</string>
 </resources>

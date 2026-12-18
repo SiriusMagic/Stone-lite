@@ -4,7 +4,7 @@
     <string name="choose_song_to_play">Kies een nummer om af te spelen</string>
     <string name="open_player">Speler openen</string>
     <string name="open_video">Video openen</string>
-    <string name="app_name">Stone</string>
+    <string name="app_name">Stone Lite</string>
     <string name="playback_channel">Afspelen</string>
     <string name="stone">Stone</string>
     <string name="choose_folder">Map toevoegen</string>
@@ -531,4 +531,10 @@
     <string name="sort_added">Volgorde van toevoegen</string>
     <string name="rename">Naam wijzigen</string>
     <string name="playlist_remove_selected">Verwijderen (%1$d)</string>
+    <string name="hide">Verbergen</string>
+    <string name="hidden_done">Verborgen. Je kunt het weer tonen via Instellingen › Verborgen bestanden.</string>
+    <string name="hidden_files">Verborgen bestanden</string>
+    <string name="hidden_files_hint">Spraak- en gespreksopnamen, en wat je hebt verborgen. Ze blijven op het apparaat.</string>
+    <string name="hidden_files_empty">Geen verborgen bestanden.</string>
+    <string name="show_hidden">Tonen</string>
 </resources>
