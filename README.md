@@ -21,6 +21,10 @@ Abre esta carpeta en Android Studio con JDK 21 y Android SDK 35 (Build Tools 35.
 
 En Windows usa `gradlew.bat`. El APK queda en `app/build/outputs/apk/debug/app-debug.apk`.
 
+Para la Tienda de la familia: `./gradlew :app:assemblePreview` (firma de la familia) y copia
+`app/build/outputs/apk/preview/app-preview.apk` a `StoneLite-<versión>.apk` en la raíz (borra el anterior; Git LFS lo
+guarda). Anota la versión en `CHANGELOG.md`; la Tienda la toma de `main` sola.
+
 Las pruebas no usan internet. `lintDebug` debe terminar sin avisos nuevos (hoy solo queda el aviso `SelectedPhotoAccess` del manifiesto, que ya existía).
 
 ## Organización
