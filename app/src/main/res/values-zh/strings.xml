@@ -557,4 +557,23 @@
     <string name="queue_saved">播放列表已保存</string>
     <string name="widget_strip_description">音乐栏 (4×1)</string>
     <string name="shortcut_shuffle_all">全部随机播放</string>
+    <string name="tags_edit_title">编辑标签</string>
+    <string name="tags_artist">艺术家</string>
+    <string name="tags_album_artist">专辑艺术家</string>
+    <string name="tags_year">年份</string>
+    <string name="tags_track">音轨</string>
+    <string name="tags_undo">撤消上次更改</string>
+    <string name="tags_saved_file">标签已保存到文件</string>
+    <string name="tags_undone">已撤消更改</string>
+    <string name="tags_save_failed">无法更改文件。%1$s</string>
+    <string name="tags_read_failed">无法读取此文件的标签。</string>
+    <string name="tags_not_editable">只能编辑 MP3、M4A、FLAC 和 OGG 文件的标签。</string>
+    <string name="tags_needs_folder">在此 Android 版本上，只能编辑在设置中选择的文件夹里的歌曲。</string>
+    <string name="tags_confirm_title">要更改文件吗？</string>
+    <string name="tags_confirm_message">标签会写入文件内部；音频不会改变。之后可以撤消。</string>
+    <string name="tags_in_place_note">在不触动音频的情况下更改文件内的标签。保存前会征求你的同意。</string>
+    <string name="tags_error_required">请输入名称。</string>
+    <string name="tags_error_long">太长了。</string>
+    <string name="tags_error_year">请用四位数字输入年份。</string>
+    <string name="tags_error_track">1 到 999 之间的数字，或 3/12。</string>
 </resources>

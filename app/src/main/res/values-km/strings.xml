@@ -557,4 +557,23 @@
     <string name="queue_saved">បានរក្សាទុកបញ្ជីចាក់</string>
     <string name="widget_strip_description">របារតន្ត្រី (4×1)</string>
     <string name="shortcut_shuffle_all">ចាក់ចៃដន្យទាំងអស់</string>
+    <string name="tags_edit_title">កែស្លាក</string>
+    <string name="tags_artist">សិល្បករ</string>
+    <string name="tags_album_artist">សិល្បករអាល់ប៊ុម</string>
+    <string name="tags_year">ឆ្នាំ</string>
+    <string name="tags_track">បទ</string>
+    <string name="tags_undo">មិនធ្វើការផ្លាស់ប្ដូរចុងក្រោយវិញ</string>
+    <string name="tags_saved_file">បានរក្សាទុកស្លាកក្នុងឯកសារ</string>
+    <string name="tags_undone">បានមិនធ្វើការផ្លាស់ប្ដូរវិញ</string>
+    <string name="tags_save_failed">មិនអាចប្ដូរឯកសារបានទេ។ %1$s</string>
+    <string name="tags_read_failed">មិនអាចអានស្លាករបស់ឯកសារនេះបានទេ។</string>
+    <string name="tags_not_editable">អាចកែបានតែស្លាករបស់ឯកសារ MP3, M4A, FLAC និង OGG ប៉ុណ្ណោះ។</string>
+    <string name="tags_needs_folder">នៅលើកំណែ Android នេះ អាចកែបានតែបទចម្រៀងពីថតដែលបានជ្រើសក្នុងការកំណត់ប៉ុណ្ណោះ។</string>
+    <string name="tags_confirm_title">ប្ដូរឯកសារ?</string>
+    <string name="tags_confirm_message">ស្លាកត្រូវបានសរសេរក្នុងឯកសារ ហើយសំឡេងមិនប្ដូរទេ។ អ្នកអាចមិនធ្វើវិញនៅពេលក្រោយ។</string>
+    <string name="tags_in_place_note">ស្លាកត្រូវបានប្ដូរក្នុងឯកសារដោយមិនប៉ះសំឡេង។ អ្នកនឹងត្រូវបានសួរមុនពេលរក្សាទុក។</string>
+    <string name="tags_error_required">បញ្ចូលឈ្មោះ។</string>
+    <string name="tags_error_long">វែងពេក។</string>
+    <string name="tags_error_year">បញ្ចូលឆ្នាំជាលេខបួនខ្ទង់។</string>
+    <string name="tags_error_track">លេខពី 1 ដល់ 999 ឬ 3/12។</string>
 </resources>

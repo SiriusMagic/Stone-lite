@@ -557,4 +557,23 @@
     <string name="queue_saved">Плейлистът е запазен</string>
     <string name="widget_strip_description">Музикална лента (4×1)</string>
     <string name="shortcut_shuffle_all">Разбъркай всичко</string>
+    <string name="tags_edit_title">Редактиране на етикетите</string>
+    <string name="tags_artist">Изпълнител</string>
+    <string name="tags_album_artist">Изпълнител на албума</string>
+    <string name="tags_year">Година</string>
+    <string name="tags_track">Песен №</string>
+    <string name="tags_undo">Отмяна на последната промяна</string>
+    <string name="tags_saved_file">Етикетите са записани във файла</string>
+    <string name="tags_undone">Промяната е отменена</string>
+    <string name="tags_save_failed">Файлът не можа да бъде променен. %1$s</string>
+    <string name="tags_read_failed">Етикетите на този файл не можаха да бъдат прочетени.</string>
+    <string name="tags_not_editable">Могат да се редактират само етикетите на файлове MP3, M4A, FLAC и OGG.</string>
+    <string name="tags_needs_folder">В тази версия на Android могат да се редактират само песни от папка, избрана в Настройки.</string>
+    <string name="tags_confirm_title">Да се промени ли файлът?</string>
+    <string name="tags_confirm_message">Етикетите се записват във файла; звукът не се променя. Можете да го отмените по-късно.</string>
+    <string name="tags_in_place_note">Етикетите се променят във файла, без да се докосва звукът. Ще бъдете попитани преди запазване.</string>
+    <string name="tags_error_required">Въведете име.</string>
+    <string name="tags_error_long">Твърде дълго.</string>
+    <string name="tags_error_year">Въведете годината с четири цифри.</string>
+    <string name="tags_error_track">Число от 1 до 999 или 3/12.</string>
 </resources>

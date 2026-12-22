@@ -557,4 +557,23 @@
     <string name="queue_saved">Η λίστα αποθηκεύτηκε</string>
     <string name="widget_strip_description">Γραμμή μουσικής (4×1)</string>
     <string name="shortcut_shuffle_all">Τυχαία όλα</string>
+    <string name="tags_edit_title">Επεξεργασία ετικετών</string>
+    <string name="tags_artist">Καλλιτέχνης</string>
+    <string name="tags_album_artist">Καλλιτέχνης άλμπουμ</string>
+    <string name="tags_year">Έτος</string>
+    <string name="tags_track">Κομμάτι</string>
+    <string name="tags_undo">Αναίρεση τελευταίας αλλαγής</string>
+    <string name="tags_saved_file">Οι ετικέτες αποθηκεύτηκαν στο αρχείο</string>
+    <string name="tags_undone">Η αλλαγή αναιρέθηκε</string>
+    <string name="tags_save_failed">Δεν ήταν δυνατή η αλλαγή του αρχείου. %1$s</string>
+    <string name="tags_read_failed">Δεν ήταν δυνατή η ανάγνωση των ετικετών αυτού του αρχείου.</string>
+    <string name="tags_not_editable">Μπορούν να επεξεργαστούν μόνο οι ετικέτες αρχείων MP3, M4A, FLAC και OGG.</string>
+    <string name="tags_needs_folder">Σε αυτή την έκδοση Android μπορούν να επεξεργαστούν μόνο τραγούδια από φάκελο που επιλέχθηκε στις Ρυθμίσεις.</string>
+    <string name="tags_confirm_title">Αλλαγή του αρχείου;</string>
+    <string name="tags_confirm_message">Οι ετικέτες γράφονται μέσα στο αρχείο· ο ήχος δεν αλλάζει. Μπορείτε να το αναιρέσετε αργότερα.</string>
+    <string name="tags_in_place_note">Οι ετικέτες αλλάζουν μέσα στο αρχείο χωρίς να αγγίζεται ο ήχος. Θα ερωτηθείτε πριν από την αποθήκευση.</string>
+    <string name="tags_error_required">Εισαγάγετε όνομα.</string>
+    <string name="tags_error_long">Πολύ μεγάλο.</string>
+    <string name="tags_error_year">Εισαγάγετε το έτος με τέσσερα ψηφία.</string>
+    <string name="tags_error_track">Αριθμός από 1 έως 999 ή 3/12.</string>
 </resources>

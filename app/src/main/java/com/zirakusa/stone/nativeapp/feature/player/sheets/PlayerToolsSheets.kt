@@ -116,7 +116,8 @@ internal data class PlayerOptionExtra(val icon: androidx.compose.ui.graphics.vec
                         overflow = TextOverflow.Ellipsis)
                     Text(headerArtist, color = Color(0xFFD0BFC0), maxLines = 1)
                 }
-                if (song?.isVideo == true) IconButton(onClick = { onSelect(PlayerTool.Tags) }) {
+                // Songs too: the editor says so when the format's tags cannot be written (WAV, Opus).
+                if (song != null) IconButton(onClick = { onSelect(PlayerTool.Tags) }) {
                     Icon(Icons.Default.Edit, stringResource(R.string.tag_editor))
                 }
             }
@@ -315,11 +316,8 @@ private fun verticalBandValue(y: Float, height: Float): Int =
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun TagEditorSheet(song: Song, close: () -> Unit, saved: () -> Unit) {
-    if (song.isVideo) {
-        VideoTagEditorSheet(song, close, saved)
-        return
-    }
-    close()
+    if (song.isVideo) VideoTagEditorSheet(song, close, saved)
+    else com.zirakusa.stone.nativeapp.feature.player.tags.AudioTagEditorSheet(song, close, saved)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

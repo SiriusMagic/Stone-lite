@@ -557,4 +557,23 @@
     <string name="queue_saved">Senarai main disimpan</string>
     <string name="widget_strip_description">Bar muzik (4×1)</string>
     <string name="shortcut_shuffle_all">Kocok semua</string>
+    <string name="tags_edit_title">Edit teg</string>
+    <string name="tags_artist">Artis</string>
+    <string name="tags_album_artist">Artis album</string>
+    <string name="tags_year">Tahun</string>
+    <string name="tags_track">Trek</string>
+    <string name="tags_undo">Buat asal perubahan terakhir</string>
+    <string name="tags_saved_file">Teg disimpan dalam fail</string>
+    <string name="tags_undone">Perubahan dibuat asal</string>
+    <string name="tags_save_failed">Tidak dapat menukar fail. %1$s</string>
+    <string name="tags_read_failed">Tidak dapat membaca teg fail ini.</string>
+    <string name="tags_not_editable">Hanya teg fail MP3, M4A, FLAC dan OGG boleh diedit.</string>
+    <string name="tags_needs_folder">Pada versi Android ini, hanya lagu daripada folder yang dipilih dalam Tetapan boleh diedit.</string>
+    <string name="tags_confirm_title">Tukar fail?</string>
+    <string name="tags_confirm_message">Teg ditulis di dalam fail; audio tidak berubah. Anda boleh membuat asal kemudian.</string>
+    <string name="tags_in_place_note">Teg ditukar di dalam fail tanpa menyentuh audio. Anda akan ditanya sebelum menyimpan.</string>
+    <string name="tags_error_required">Masukkan nama.</string>
+    <string name="tags_error_long">Terlalu panjang.</string>
+    <string name="tags_error_year">Masukkan tahun dengan empat digit.</string>
+    <string name="tags_error_track">Nombor 1 hingga 999, atau 3/12.</string>
 </resources>

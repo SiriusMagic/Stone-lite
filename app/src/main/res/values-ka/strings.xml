@@ -557,4 +557,23 @@
     <string name="queue_saved">სია შენახულია</string>
     <string name="widget_strip_description">მუსიკის ზოლი (4×1)</string>
     <string name="shortcut_shuffle_all">ყველას არევა</string>
+    <string name="tags_edit_title">ტეგების რედაქტირება</string>
+    <string name="tags_artist">შემსრულებელი</string>
+    <string name="tags_album_artist">ალბომის შემსრულებელი</string>
+    <string name="tags_year">წელი</string>
+    <string name="tags_track">ტრეკი</string>
+    <string name="tags_undo">ბოლო ცვლილების გაუქმება</string>
+    <string name="tags_saved_file">ტეგები შეინახა ფაილში</string>
+    <string name="tags_undone">ცვლილება გაუქმდა</string>
+    <string name="tags_save_failed">ფაილის შეცვლა ვერ მოხერხდა. %1$s</string>
+    <string name="tags_read_failed">ამ ფაილის ტეგების წაკითხვა ვერ მოხერხდა.</string>
+    <string name="tags_not_editable">რედაქტირება შესაძლებელია მხოლოდ MP3, M4A, FLAC და OGG ფაილების ტეგებისა.</string>
+    <string name="tags_needs_folder">Android-ის ამ ვერსიაზე რედაქტირდება მხოლოდ პარამეტრებში არჩეული საქაღალდის სიმღერები.</string>
+    <string name="tags_confirm_title">შეიცვალოს ფაილი?</string>
+    <string name="tags_confirm_message">ტეგები იწერება ფაილში; ხმა არ იცვლება. შეგიძლიათ მოგვიანებით გააუქმოთ.</string>
+    <string name="tags_in_place_note">ტეგები იცვლება ფაილში ხმის შეუხებლად. შენახვამდე გკითხავთ.</string>
+    <string name="tags_error_required">შეიყვანეთ სახელი.</string>
+    <string name="tags_error_long">ძალიან გრძელია.</string>
+    <string name="tags_error_year">შეიყვანეთ წელი ოთხი ციფრით.</string>
+    <string name="tags_error_track">რიცხვი 1-დან 999-მდე, ან 3/12.</string>
 </resources>

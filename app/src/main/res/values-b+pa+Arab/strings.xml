@@ -557,4 +557,23 @@
     <string name="queue_saved">پلے لسٹ سانبھی گئی</string>
     <string name="widget_strip_description">موسیقی پٹی (4×1)</string>
     <string name="shortcut_shuffle_all">سب رلا کے چلاؤ</string>
+    <string name="tags_edit_title">ٹیگ سودھو</string>
+    <string name="tags_artist">فنکار</string>
+    <string name="tags_album_artist">البم فنکار</string>
+    <string name="tags_year">سال</string>
+    <string name="tags_track">ٹریک</string>
+    <string name="tags_undo">پچھلی تبدیلی واپس کرو</string>
+    <string name="tags_saved_file">ٹیگ فائل وچ محفوظ ہو گئے</string>
+    <string name="tags_undone">تبدیلی واپس ہو گئی</string>
+    <string name="tags_save_failed">فائل نہیں بدلی جا سکی۔ %1$s</string>
+    <string name="tags_read_failed">ایس فائل دے ٹیگ نہیں پڑھے جا سکے۔</string>
+    <string name="tags_not_editable">صرف MP3، M4A، FLAC تے OGG فائلاں دے ٹیگ سودھے جا سکدے نیں۔</string>
+    <string name="tags_needs_folder">ایس Android ورژن تے صرف سیٹنگاں وچ چنے گئے فولڈر دے گانے سودھے جا سکدے نیں۔</string>
+    <string name="tags_confirm_title">فائل بدلنی اے؟</string>
+    <string name="tags_confirm_message">ٹیگ فائل دے اندر لکھے جاندے نیں؛ آڈیو نہیں بدلدا۔ تسیں بعد وچ واپس کر سکدے او۔</string>
+    <string name="tags_in_place_note">ٹیگ آڈیو نوں چھیڑے بغیر فائل دے اندر بدلے جاندے نیں۔ محفوظ کرن توں پہلاں تہاڈے توں پچھیا جاوے گا۔</string>
+    <string name="tags_error_required">ناں لکھو۔</string>
+    <string name="tags_error_long">بہت لمبا۔</string>
+    <string name="tags_error_year">سال چار ہندسیاں وچ لکھو۔</string>
+    <string name="tags_error_track">1 توں 999 تک کوئی نمبر، یا 3/12۔</string>
 </resources>

@@ -557,4 +557,23 @@
     <string name="queue_saved">Плейлист сохранён</string>
     <string name="widget_strip_description">Музыкальная панель (4×1)</string>
     <string name="shortcut_shuffle_all">Перемешать всё</string>
+    <string name="tags_edit_title">Изменить теги</string>
+    <string name="tags_artist">Исполнитель</string>
+    <string name="tags_album_artist">Исполнитель альбома</string>
+    <string name="tags_year">Год</string>
+    <string name="tags_track">Трек</string>
+    <string name="tags_undo">Отменить последнее изменение</string>
+    <string name="tags_saved_file">Теги сохранены в файле</string>
+    <string name="tags_undone">Изменение отменено</string>
+    <string name="tags_save_failed">Не удалось изменить файл. %1$s</string>
+    <string name="tags_read_failed">Не удалось прочитать теги этого файла.</string>
+    <string name="tags_not_editable">Можно изменять только теги файлов MP3, M4A, FLAC и OGG.</string>
+    <string name="tags_needs_folder">В этой версии Android можно изменять только песни из папки, выбранной в настройках.</string>
+    <string name="tags_confirm_title">Изменить файл?</string>
+    <string name="tags_confirm_message">Теги записываются в файл; звук не меняется. Позже это можно отменить.</string>
+    <string name="tags_in_place_note">Теги меняются внутри файла, звук не затрагивается. Перед сохранением вас спросят.</string>
+    <string name="tags_error_required">Введите название.</string>
+    <string name="tags_error_long">Слишком длинно.</string>
+    <string name="tags_error_year">Введите год четырьмя цифрами.</string>
+    <string name="tags_error_track">Число от 1 до 999 или 3/12.</string>
 </resources>

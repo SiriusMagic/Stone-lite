@@ -557,4 +557,23 @@
     <string name="queue_saved">Popis spremljen</string>
     <string name="widget_strip_description">Glazbena traka (4×1)</string>
     <string name="shortcut_shuffle_all">Izmiješaj sve</string>
+    <string name="tags_edit_title">Uredi oznake</string>
+    <string name="tags_artist">Izvođač</string>
+    <string name="tags_album_artist">Izvođač albuma</string>
+    <string name="tags_year">Godina</string>
+    <string name="tags_track">Pjesma br.</string>
+    <string name="tags_undo">Poništi zadnju promjenu</string>
+    <string name="tags_saved_file">Oznake spremljene u datoteku</string>
+    <string name="tags_undone">Promjena poništena</string>
+    <string name="tags_save_failed">Datoteku nije moguće promijeniti. %1$s</string>
+    <string name="tags_read_failed">Oznake ove datoteke nije moguće pročitati.</string>
+    <string name="tags_not_editable">Mogu se uređivati samo oznake datoteka MP3, M4A, FLAC i OGG.</string>
+    <string name="tags_needs_folder">Na ovoj verziji Androida mogu se uređivati samo pjesme iz mape odabrane u Postavkama.</string>
+    <string name="tags_confirm_title">Promijeniti datoteku?</string>
+    <string name="tags_confirm_message">Oznake se zapisuju u datoteku; zvuk se ne mijenja. Kasnije to možete poništiti.</string>
+    <string name="tags_in_place_note">Oznake se mijenjaju unutar datoteke bez diranja zvuka. Prije spremanja bit ćete upitani.</string>
+    <string name="tags_error_required">Unesite naziv.</string>
+    <string name="tags_error_long">Predugo.</string>
+    <string name="tags_error_year">Unesite godinu s četiri znamenke.</string>
+    <string name="tags_error_track">Broj od 1 do 999 ili 3/12.</string>
 </resources>

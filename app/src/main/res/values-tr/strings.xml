@@ -557,4 +557,23 @@
     <string name="queue_saved">Çalma listesi kaydedildi</string>
     <string name="widget_strip_description">Müzik çubuğu (4×1)</string>
     <string name="shortcut_shuffle_all">Tümünü karıştır</string>
+    <string name="tags_edit_title">Etiketleri düzenle</string>
+    <string name="tags_artist">Sanatçı</string>
+    <string name="tags_album_artist">Albüm sanatçısı</string>
+    <string name="tags_year">Yıl</string>
+    <string name="tags_track">Parça</string>
+    <string name="tags_undo">Son değişikliği geri al</string>
+    <string name="tags_saved_file">Etiketler dosyaya kaydedildi</string>
+    <string name="tags_undone">Değişiklik geri alındı</string>
+    <string name="tags_save_failed">Dosya değiştirilemedi. %1$s</string>
+    <string name="tags_read_failed">Bu dosyanın etiketleri okunamadı.</string>
+    <string name="tags_not_editable">Yalnızca MP3, M4A, FLAC ve OGG dosyalarının etiketleri düzenlenebilir.</string>
+    <string name="tags_needs_folder">Bu Android sürümünde yalnızca Ayarlar\'da seçilen klasördeki şarkılar düzenlenebilir.</string>
+    <string name="tags_confirm_title">Dosya değiştirilsin mi?</string>
+    <string name="tags_confirm_message">Etiketler dosyanın içine yazılır; ses değişmez. Daha sonra geri alabilirsiniz.</string>
+    <string name="tags_in_place_note">Etiketler sese dokunmadan dosyanın içinde değiştirilir. Kaydetmeden önce size sorulur.</string>
+    <string name="tags_error_required">Bir ad girin.</string>
+    <string name="tags_error_long">Çok uzun.</string>
+    <string name="tags_error_year">Yılı dört haneli girin.</string>
+    <string name="tags_error_track">1 ile 999 arasında bir sayı veya 3/12.</string>
 </resources>

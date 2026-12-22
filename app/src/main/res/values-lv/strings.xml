@@ -557,4 +557,23 @@
     <string name="queue_saved">Saraksts saglabāts</string>
     <string name="widget_strip_description">Mūzikas josla (4×1)</string>
     <string name="shortcut_shuffle_all">Jaukt visu</string>
+    <string name="tags_edit_title">Rediģēt tagus</string>
+    <string name="tags_artist">Izpildītājs</string>
+    <string name="tags_album_artist">Albuma izpildītājs</string>
+    <string name="tags_year">Gads</string>
+    <string name="tags_track">Celiņš</string>
+    <string name="tags_undo">Atsaukt pēdējo izmaiņu</string>
+    <string name="tags_saved_file">Tagi saglabāti failā</string>
+    <string name="tags_undone">Izmaiņa atsaukta</string>
+    <string name="tags_save_failed">Failu neizdevās mainīt. %1$s</string>
+    <string name="tags_read_failed">Šī faila tagus neizdevās nolasīt.</string>
+    <string name="tags_not_editable">Rediģēt var tikai MP3, M4A, FLAC un OGG failu tagus.</string>
+    <string name="tags_needs_folder">Šajā Android versijā var rediģēt tikai dziesmas no iestatījumos izvēlētas mapes.</string>
+    <string name="tags_confirm_title">Mainīt failu?</string>
+    <string name="tags_confirm_message">Tagi tiek ierakstīti failā; skaņa nemainās. Vēlāk to varēsiet atsaukt.</string>
+    <string name="tags_in_place_note">Tagi tiek mainīti failā, neskarot skaņu. Pirms saglabāšanas jums jautās.</string>
+    <string name="tags_error_required">Ievadiet nosaukumu.</string>
+    <string name="tags_error_long">Pārāk garš.</string>
+    <string name="tags_error_year">Ievadiet gadu ar četriem cipariem.</string>
+    <string name="tags_error_track">Skaitlis no 1 līdz 999 vai 3/12.</string>
 </resources>

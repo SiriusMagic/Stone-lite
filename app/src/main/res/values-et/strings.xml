@@ -557,4 +557,23 @@
     <string name="queue_saved">Esitusloend salvestatud</string>
     <string name="widget_strip_description">Muusikariba (4×1)</string>
     <string name="shortcut_shuffle_all">Sega kõik</string>
+    <string name="tags_edit_title">Muuda silte</string>
+    <string name="tags_artist">Esitaja</string>
+    <string name="tags_album_artist">Albumi esitaja</string>
+    <string name="tags_year">Aasta</string>
+    <string name="tags_track">Lugu</string>
+    <string name="tags_undo">Võta viimane muudatus tagasi</string>
+    <string name="tags_saved_file">Sildid salvestati faili</string>
+    <string name="tags_undone">Muudatus võeti tagasi</string>
+    <string name="tags_save_failed">Faili ei õnnestunud muuta. %1$s</string>
+    <string name="tags_read_failed">Selle faili silte ei õnnestunud lugeda.</string>
+    <string name="tags_not_editable">Muuta saab ainult MP3-, M4A-, FLAC- ja OGG-failide silte.</string>
+    <string name="tags_needs_folder">Selles Androidi versioonis saab muuta ainult seadetes valitud kausta lugusid.</string>
+    <string name="tags_confirm_title">Kas muuta faili?</string>
+    <string name="tags_confirm_message">Sildid kirjutatakse faili sisse; heli ei muutu. Saad selle hiljem tagasi võtta.</string>
+    <string name="tags_in_place_note">Silte muudetakse faili sees heli puudutamata. Enne salvestamist küsitakse sinult.</string>
+    <string name="tags_error_required">Sisesta nimi.</string>
+    <string name="tags_error_long">Liiga pikk.</string>
+    <string name="tags_error_year">Sisesta aasta nelja numbriga.</string>
+    <string name="tags_error_track">Arv 1 kuni 999 või 3/12.</string>
 </resources>

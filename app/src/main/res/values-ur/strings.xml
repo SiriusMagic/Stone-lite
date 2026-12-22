@@ -557,4 +557,23 @@
     <string name="queue_saved">پلے لسٹ محفوظ ہو گئی</string>
     <string name="widget_strip_description">موسیقی بار (4×1)</string>
     <string name="shortcut_shuffle_all">سب شفل کریں</string>
+    <string name="tags_edit_title">ٹیگز میں ترمیم کریں</string>
+    <string name="tags_artist">فنکار</string>
+    <string name="tags_album_artist">البم فنکار</string>
+    <string name="tags_year">سال</string>
+    <string name="tags_track">ٹریک</string>
+    <string name="tags_undo">آخری تبدیلی کالعدم کریں</string>
+    <string name="tags_saved_file">ٹیگز فائل میں محفوظ ہو گئے</string>
+    <string name="tags_undone">تبدیلی کالعدم ہو گئی</string>
+    <string name="tags_save_failed">فائل تبدیل نہیں ہو سکی۔ %1$s</string>
+    <string name="tags_read_failed">اس فائل کے ٹیگز نہیں پڑھے جا سکے۔</string>
+    <string name="tags_not_editable">صرف MP3، M4A، FLAC اور OGG فائلوں کے ٹیگز میں ترمیم ہو سکتی ہے۔</string>
+    <string name="tags_needs_folder">Android کے اس ورژن پر صرف ترتیبات میں منتخب فولڈر کے گانوں میں ترمیم ہو سکتی ہے۔</string>
+    <string name="tags_confirm_title">فائل تبدیل کریں؟</string>
+    <string name="tags_confirm_message">ٹیگز فائل کے اندر لکھے جاتے ہیں؛ آڈیو نہیں بدلتا۔ آپ بعد میں کالعدم کر سکتے ہیں۔</string>
+    <string name="tags_in_place_note">آڈیو کو چھوئے بغیر فائل کے اندر ٹیگز بدلے جاتے ہیں۔ محفوظ کرنے سے پہلے آپ سے پوچھا جائے گا۔</string>
+    <string name="tags_error_required">نام درج کریں۔</string>
+    <string name="tags_error_long">بہت لمبا۔</string>
+    <string name="tags_error_year">سال چار ہندسوں میں درج کریں۔</string>
+    <string name="tags_error_track">1 سے 999 تک کوئی نمبر، یا 3/12۔</string>
 </resources>

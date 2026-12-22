@@ -6,16 +6,16 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
-/** What a tag, lyrics or cover edit replaced, so it can be undone. */
+/** What a tag edit (fields and cover) replaced, so «Deshacer» can write it back. */
 data class EditBackup(
     val id: String,
     val timeMs: Long,
-    /** Edits made by one tool call share a batch id: undoing the batch reverts all of them. */
+    /** Edits saved together share a batch id: undoing the batch reverts all of them. */
     val batch: String,
     val songId: String,
     val uri: String,
     val title: String,
-    /** audio, video or lyrics. */
+    /** audio (the only kind written today). */
     val kind: String,
     val before: JSONObject,
     /** True when the edit changed the cover; [coverFile] then holds the previous one (null = there was none). */
@@ -35,12 +35,12 @@ data class EditBackup(
 }
 
 /**
- * Backups of agent edits, newest first, kept in Stone's database (previous covers as files in
- * private storage). Only the last [LIMIT] edits are kept.
+ * Backups of tag edits, newest first, kept in Stone Lite's database (previous covers as files in private storage).
+ * Only the last [LIMIT] edits are kept; they stay on the phone and are not part of a local copy.
  */
 class EditJournal(context: Context) {
     private val database = StoneDatabase.get(context)
-    private val folder = File(context.filesDir, "mcp-backups").also { it.mkdirs() }
+    private val folder = File(context.filesDir, "tag-backups").also { it.mkdirs() }
 
     fun list(): List<EditBackup> = runCatching {
         val array = JSONArray(database.getString(KEY) ?: "[]")
@@ -66,7 +66,7 @@ class EditJournal(context: Context) {
     private fun save(entries: List<EditBackup>) = database.putString(KEY, JSONArray(entries.map { it.json() }).toString())
 
     private companion object {
-        const val KEY = "mcp.journal"
+        const val KEY = "tags.journal"
         const val LIMIT = 300
     }
 }

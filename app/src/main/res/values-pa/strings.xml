@@ -557,4 +557,23 @@
     <string name="queue_saved">ਪਲੇਲਿਸਟ ਸੰਭਾਲੀ ਗਈ</string>
     <string name="widget_strip_description">ਸੰਗੀਤ ਪੱਟੀ (4×1)</string>
     <string name="shortcut_shuffle_all">ਸਭ ਸ਼ਫ਼ਲ ਕਰੋ</string>
+    <string name="tags_edit_title">ਟੈਗ ਸੋਧੋ</string>
+    <string name="tags_artist">ਕਲਾਕਾਰ</string>
+    <string name="tags_album_artist">ਐਲਬਮ ਕਲਾਕਾਰ</string>
+    <string name="tags_year">ਸਾਲ</string>
+    <string name="tags_track">ਟਰੈਕ</string>
+    <string name="tags_undo">ਪਿਛਲੀ ਤਬਦੀਲੀ ਅਣਕੀਤੀ ਕਰੋ</string>
+    <string name="tags_saved_file">ਟੈਗ ਫ਼ਾਈਲ ਵਿੱਚ ਰੱਖਿਅਤ ਕੀਤੇ ਗਏ</string>
+    <string name="tags_undone">ਤਬਦੀਲੀ ਅਣਕੀਤੀ ਕੀਤੀ ਗਈ</string>
+    <string name="tags_save_failed">ਫ਼ਾਈਲ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। %1$s</string>
+    <string name="tags_read_failed">ਇਸ ਫ਼ਾਈਲ ਦੇ ਟੈਗ ਪੜ੍ਹੇ ਨਹੀਂ ਜਾ ਸਕੇ।</string>
+    <string name="tags_not_editable">ਸਿਰਫ਼ MP3, M4A, FLAC ਅਤੇ OGG ਫ਼ਾਈਲਾਂ ਦੇ ਟੈਗ ਸੋਧੇ ਜਾ ਸਕਦੇ ਹਨ।</string>
+    <string name="tags_needs_folder">ਇਸ Android ਵਰਜਨ \'ਤੇ ਸਿਰਫ਼ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚੁਣੇ ਫ਼ੋਲਡਰ ਦੇ ਗੀਤ ਸੋਧੇ ਜਾ ਸਕਦੇ ਹਨ।</string>
+    <string name="tags_confirm_title">ਫ਼ਾਈਲ ਬਦਲਣੀ ਹੈ?</string>
+    <string name="tags_confirm_message">ਟੈਗ ਫ਼ਾਈਲ ਦੇ ਅੰਦਰ ਲਿਖੇ ਜਾਂਦੇ ਹਨ; ਆਡੀਓ ਨਹੀਂ ਬਦਲਦਾ। ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਅਣਕੀਤਾ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="tags_in_place_note">ਆਡੀਓ ਨੂੰ ਛੂਹੇ ਬਿਨਾਂ ਫ਼ਾਈਲ ਦੇ ਅੰਦਰ ਟੈਗ ਬਦਲੇ ਜਾਂਦੇ ਹਨ। ਰੱਖਿਅਤ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ ਪੁੱਛਿਆ ਜਾਵੇਗਾ।</string>
+    <string name="tags_error_required">ਨਾਂ ਲਿਖੋ।</string>
+    <string name="tags_error_long">ਬਹੁਤ ਲੰਮਾ।</string>
+    <string name="tags_error_year">ਸਾਲ ਚਾਰ ਅੰਕਾਂ ਵਿੱਚ ਲਿਖੋ।</string>
+    <string name="tags_error_track">1 ਤੋਂ 999 ਤੱਕ ਨੰਬਰ, ਜਾਂ 3/12।</string>
 </resources>

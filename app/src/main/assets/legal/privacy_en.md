@@ -1,4 +1,4 @@
-Effective 15 December 2026.
+Effective 22 December 2026.
 
 Stone is a music and video player that runs on your device. This policy explains what data the app handles. "We" means the developer of Stone, based in Ecuador.
 
@@ -13,7 +13,14 @@ Stone is a music and video player that runs on your device. This policy explains
 - Your playlists, favourites, recent playback history and play counts.
 - Your settings: theme, language, equalizer, sleep timer, home shortcuts, colours, background photo and similar.
 - Lyrics you save, and lyrics files next to a song (.lrc or .txt with the same name).
+- When you edit a song's tags: the previous values (and the previous cover, if you change it), so the change can be undone.
 This data lives in the app's private storage and is erased when you uninstall the app or clear its data in Android settings.
+
+## Local backup
+In Settings › Backup you can save your playlists, favourites, plays, lyrics, hidden files, equalizer and settings to a file you choose. The file stays wherever you save it (for example, on your phone); Stone does not upload it or send it to anyone. When you restore a backup, Stone asks before replacing what you have.
+
+## Tag editing
+If you edit a song's tags (name, artist, album, album artist, genre, year, track or cover), Stone writes them inside that file, without touching the audio, and only after Android or you confirm it. The change stays in your file and on your device.
 
 ## Android permissions
 - Music and videos (media read access): to find and play your files. On Android 12 or older, storage read access serves the same purpose.
@@ -22,7 +29,7 @@ This data lives in the app's private storage and is erased when you uninstall th
 - Audio settings: for volume, the equalizer and sound modes.
 - Internet: only for the features described below.
 Stone does not ask for all-files access, location, camera or microphone.
-Stone deletes a file only after you confirm it.
+Stone deletes a file or changes its tags only after you confirm it.
 
 ## Features that use the internet
 - Lyrics search: when you look up a song's lyrics, Stone sends its title, artist, album and duration to lrclib.net to find them. LRCLIB is a third-party service with its own policy.

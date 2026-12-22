@@ -557,4 +557,23 @@
     <string name="queue_saved">فهرست پخش ذخیره شد</string>
     <string name="widget_strip_description">نوار موسیقی (4×1)</string>
     <string name="shortcut_shuffle_all">پخش تصادفی همه</string>
+    <string name="tags_edit_title">ویرایش برچسب‌ها</string>
+    <string name="tags_artist">هنرمند</string>
+    <string name="tags_album_artist">هنرمند آلبوم</string>
+    <string name="tags_year">سال</string>
+    <string name="tags_track">قطعه</string>
+    <string name="tags_undo">واگرد آخرین تغییر</string>
+    <string name="tags_saved_file">برچسب‌ها در فایل ذخیره شدند</string>
+    <string name="tags_undone">تغییر واگرد شد</string>
+    <string name="tags_save_failed">تغییر فایل ممکن نشد. %1$s</string>
+    <string name="tags_read_failed">خواندن برچسب‌های این فایل ممکن نشد.</string>
+    <string name="tags_not_editable">فقط برچسب‌های فایل‌های MP3، M4A، FLAC و OGG قابل ویرایش‌اند.</string>
+    <string name="tags_needs_folder">در این نسخه از Android فقط آهنگ‌های پوشه‌ای که در تنظیمات انتخاب شده ویرایش می‌شوند.</string>
+    <string name="tags_confirm_title">فایل تغییر کند؟</string>
+    <string name="tags_confirm_message">برچسب‌ها داخل فایل نوشته می‌شوند و صدا تغییر نمی‌کند. بعداً می‌توانید واگرد کنید.</string>
+    <string name="tags_in_place_note">برچسب‌ها بدون دست زدن به صدا داخل فایل تغییر می‌کنند. پیش از ذخیره از شما پرسیده می‌شود.</string>
+    <string name="tags_error_required">یک نام وارد کنید.</string>
+    <string name="tags_error_long">خیلی طولانی است.</string>
+    <string name="tags_error_year">سال را با چهار رقم وارد کنید.</string>
+    <string name="tags_error_track">عددی از ۱ تا ۹۹۹، یا 3/12.</string>
 </resources>

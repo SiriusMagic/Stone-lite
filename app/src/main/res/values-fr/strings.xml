@@ -560,4 +560,23 @@
     <string name="queue_saved">Playlist enregistrée</string>
     <string name="widget_strip_description">Barre de musique (4×1)</string>
     <string name="shortcut_shuffle_all">Tout en aléatoire</string>
+    <string name="tags_edit_title">Modifier les tags</string>
+    <string name="tags_artist">Artiste</string>
+    <string name="tags_album_artist">Artiste de l\'album</string>
+    <string name="tags_year">Année</string>
+    <string name="tags_track">Piste</string>
+    <string name="tags_undo">Annuler la dernière modification</string>
+    <string name="tags_saved_file">Tags enregistrés dans le fichier</string>
+    <string name="tags_undone">Modification annulée</string>
+    <string name="tags_save_failed">Impossible de modifier le fichier. %1$s</string>
+    <string name="tags_read_failed">Impossible de lire les tags de ce fichier.</string>
+    <string name="tags_not_editable">Seuls les tags des fichiers MP3, M4A, FLAC et OGG peuvent être modifiés.</string>
+    <string name="tags_needs_folder">Sur cette version d\'Android, seuls les titres d\'un dossier choisi dans les Paramètres peuvent être modifiés.</string>
+    <string name="tags_confirm_title">Modifier le fichier ?</string>
+    <string name="tags_confirm_message">Les tags sont écrits dans le fichier ; le son ne change pas. Vous pourrez annuler plus tard.</string>
+    <string name="tags_in_place_note">Les tags sont modifiés dans le fichier sans toucher au son. On vous demandera avant d\'enregistrer.</string>
+    <string name="tags_error_required">Saisissez un nom.</string>
+    <string name="tags_error_long">Trop long.</string>
+    <string name="tags_error_year">Saisissez l\'année en quatre chiffres.</string>
+    <string name="tags_error_track">Un nombre de 1 à 999, ou 3/12.</string>
 </resources>

@@ -557,4 +557,23 @@
     <string name="queue_saved">Playlist uložen</string>
     <string name="widget_strip_description">Hudební lišta (4×1)</string>
     <string name="shortcut_shuffle_all">Zamíchat vše</string>
+    <string name="tags_edit_title">Upravit štítky</string>
+    <string name="tags_artist">Interpret</string>
+    <string name="tags_album_artist">Interpret alba</string>
+    <string name="tags_year">Rok</string>
+    <string name="tags_track">Stopa</string>
+    <string name="tags_undo">Vrátit poslední změnu</string>
+    <string name="tags_saved_file">Štítky uloženy do souboru</string>
+    <string name="tags_undone">Změna vrácena</string>
+    <string name="tags_save_failed">Soubor se nepodařilo změnit. %1$s</string>
+    <string name="tags_read_failed">Štítky tohoto souboru se nepodařilo načíst.</string>
+    <string name="tags_not_editable">Upravovat lze jen štítky souborů MP3, M4A, FLAC a OGG.</string>
+    <string name="tags_needs_folder">V této verzi Androidu lze upravovat jen skladby ze složky vybrané v Nastavení.</string>
+    <string name="tags_confirm_title">Změnit soubor?</string>
+    <string name="tags_confirm_message">Štítky se zapíší do souboru; zvuk se nemění. Později to můžete vrátit.</string>
+    <string name="tags_in_place_note">Štítky se mění uvnitř souboru, aniž by se dotkly zvuku. Před uložením se vás zeptáme.</string>
+    <string name="tags_error_required">Zadejte název.</string>
+    <string name="tags_error_long">Příliš dlouhé.</string>
+    <string name="tags_error_year">Zadejte rok čtyřmi číslicemi.</string>
+    <string name="tags_error_track">Číslo od 1 do 999 nebo 3/12.</string>
 </resources>

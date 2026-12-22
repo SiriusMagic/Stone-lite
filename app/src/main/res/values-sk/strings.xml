@@ -557,4 +557,23 @@
     <string name="queue_saved">Playlist uložený</string>
     <string name="widget_strip_description">Hudobný pruh (4×1)</string>
     <string name="shortcut_shuffle_all">Zamiešať všetko</string>
+    <string name="tags_edit_title">Upraviť značky</string>
+    <string name="tags_artist">Interpret</string>
+    <string name="tags_album_artist">Interpret albumu</string>
+    <string name="tags_year">Rok</string>
+    <string name="tags_track">Skladba</string>
+    <string name="tags_undo">Vrátiť poslednú zmenu</string>
+    <string name="tags_saved_file">Značky uložené do súboru</string>
+    <string name="tags_undone">Zmena vrátená</string>
+    <string name="tags_save_failed">Súbor sa nepodarilo zmeniť. %1$s</string>
+    <string name="tags_read_failed">Značky tohto súboru sa nepodarilo načítať.</string>
+    <string name="tags_not_editable">Upravovať sa dajú len značky súborov MP3, M4A, FLAC a OGG.</string>
+    <string name="tags_needs_folder">V tejto verzii Androidu sa dajú upravovať len skladby z priečinka vybraného v Nastaveniach.</string>
+    <string name="tags_confirm_title">Zmeniť súbor?</string>
+    <string name="tags_confirm_message">Značky sa zapíšu do súboru; zvuk sa nemení. Neskôr to môžete vrátiť.</string>
+    <string name="tags_in_place_note">Značky sa menia v súbore bez zásahu do zvuku. Pred uložením sa vás opýtame.</string>
+    <string name="tags_error_required">Zadajte názov.</string>
+    <string name="tags_error_long">Príliš dlhé.</string>
+    <string name="tags_error_year">Zadajte rok štyrmi číslicami.</string>
+    <string name="tags_error_track">Číslo od 1 do 999 alebo 3/12.</string>
 </resources>

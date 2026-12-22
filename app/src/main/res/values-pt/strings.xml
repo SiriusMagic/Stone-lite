@@ -560,4 +560,23 @@
     <string name="queue_saved">Playlist salva</string>
     <string name="widget_strip_description">Barra de música (4×1)</string>
     <string name="shortcut_shuffle_all">Misturar tudo</string>
+    <string name="tags_edit_title">Editar tags</string>
+    <string name="tags_artist">Artista</string>
+    <string name="tags_album_artist">Artista do álbum</string>
+    <string name="tags_year">Ano</string>
+    <string name="tags_track">Faixa</string>
+    <string name="tags_undo">Desfazer a última alteração</string>
+    <string name="tags_saved_file">Tags salvas no arquivo</string>
+    <string name="tags_undone">Alteração desfeita</string>
+    <string name="tags_save_failed">Não foi possível alterar o arquivo. %1$s</string>
+    <string name="tags_read_failed">Não foi possível ler as tags deste arquivo.</string>
+    <string name="tags_not_editable">Só é possível editar as tags de arquivos MP3, M4A, FLAC e OGG.</string>
+    <string name="tags_needs_folder">Nesta versão do Android, só é possível editar músicas de uma pasta escolhida em Configurações.</string>
+    <string name="tags_confirm_title">Alterar o arquivo?</string>
+    <string name="tags_confirm_message">As tags são gravadas dentro do arquivo; o áudio não muda. Você pode desfazer depois.</string>
+    <string name="tags_in_place_note">As tags são alteradas dentro do arquivo sem tocar no áudio. Você será consultado antes de salvar.</string>
+    <string name="tags_error_required">Digite um nome.</string>
+    <string name="tags_error_long">Longo demais.</string>
+    <string name="tags_error_year">Digite o ano com quatro dígitos.</string>
+    <string name="tags_error_track">Um número de 1 a 999, ou 3/12.</string>
 </resources>

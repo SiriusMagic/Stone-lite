@@ -557,4 +557,23 @@
     <string name="queue_saved">Soittolista tallennettu</string>
     <string name="widget_strip_description">Musiikkipalkki (4×1)</string>
     <string name="shortcut_shuffle_all">Sekoita kaikki</string>
+    <string name="tags_edit_title">Muokkaa tunnisteita</string>
+    <string name="tags_artist">Esittäjä</string>
+    <string name="tags_album_artist">Albumin esittäjä</string>
+    <string name="tags_year">Vuosi</string>
+    <string name="tags_track">Kappale</string>
+    <string name="tags_undo">Kumoa viimeisin muutos</string>
+    <string name="tags_saved_file">Tunnisteet tallennettu tiedostoon</string>
+    <string name="tags_undone">Muutos kumottu</string>
+    <string name="tags_save_failed">Tiedostoa ei voitu muuttaa. %1$s</string>
+    <string name="tags_read_failed">Tämän tiedoston tunnisteita ei voitu lukea.</string>
+    <string name="tags_not_editable">Vain MP3-, M4A-, FLAC- ja OGG-tiedostojen tunnisteita voi muokata.</string>
+    <string name="tags_needs_folder">Tässä Android-versiossa voi muokata vain asetuksissa valitun kansion kappaleita.</string>
+    <string name="tags_confirm_title">Muutetaanko tiedostoa?</string>
+    <string name="tags_confirm_message">Tunnisteet kirjoitetaan tiedoston sisään; ääni ei muutu. Voit kumota sen myöhemmin.</string>
+    <string name="tags_in_place_note">Tunnisteet muutetaan tiedoston sisällä ääneen koskematta. Sinulta kysytään ennen tallennusta.</string>
+    <string name="tags_error_required">Anna nimi.</string>
+    <string name="tags_error_long">Liian pitkä.</string>
+    <string name="tags_error_year">Anna vuosi neljällä numerolla.</string>
+    <string name="tags_error_track">Luku 1–999 tai 3/12.</string>
 </resources>

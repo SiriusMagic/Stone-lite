@@ -557,4 +557,23 @@
     <string name="queue_saved">ဖွင့်စာရင်း သိမ်းပြီး</string>
     <string name="widget_strip_description">ဂီတဘား (4×1)</string>
     <string name="shortcut_shuffle_all">အားလုံး ရောဖွင့်ရန်</string>
+    <string name="tags_edit_title">တဂ်များ တည်းဖြတ်ရန်</string>
+    <string name="tags_artist">အနုပညာရှင်</string>
+    <string name="tags_album_artist">အယ်လ်ဘမ် အနုပညာရှင်</string>
+    <string name="tags_year">ခုနှစ်</string>
+    <string name="tags_track">တေးပုဒ်</string>
+    <string name="tags_undo">နောက်ဆုံးပြောင်းလဲမှုကို ပြန်ဖျက်ရန်</string>
+    <string name="tags_saved_file">တဂ်များကို ဖိုင်တွင် သိမ်းပြီး</string>
+    <string name="tags_undone">ပြောင်းလဲမှုကို ပြန်ဖျက်ပြီး</string>
+    <string name="tags_save_failed">ဖိုင်ကို ပြောင်း၍မရပါ။ %1$s</string>
+    <string name="tags_read_failed">ဤဖိုင်၏ တဂ်များကို ဖတ်၍မရပါ။</string>
+    <string name="tags_not_editable">MP3၊ M4A၊ FLAC နှင့် OGG ဖိုင်များ၏ တဂ်များကိုသာ တည်းဖြတ်နိုင်သည်။</string>
+    <string name="tags_needs_folder">ဤ Android ဗားရှင်းတွင် ဆက်တင်များတွင် ရွေးထားသော ဖိုင်တွဲမှ သီချင်းများကိုသာ တည်းဖြတ်နိုင်သည်။</string>
+    <string name="tags_confirm_title">ဖိုင်ကို ပြောင်းမလား။</string>
+    <string name="tags_confirm_message">တဂ်များကို ဖိုင်အတွင်း ရေးသည်၊ အသံ မပြောင်းပါ။ နောက်မှ ပြန်ဖျက်နိုင်သည်။</string>
+    <string name="tags_in_place_note">အသံကို မထိဘဲ ဖိုင်အတွင်းရှိ တဂ်များကို ပြောင်းသည်။ မသိမ်းမီ သင့်ကို မေးပါမည်။</string>
+    <string name="tags_error_required">အမည် ထည့်ပါ။</string>
+    <string name="tags_error_long">ရှည်လွန်းသည်။</string>
+    <string name="tags_error_year">ခုနှစ်ကို ဂဏန်းလေးလုံးဖြင့် ထည့်ပါ။</string>
+    <string name="tags_error_track">1 မှ 999 အထိ နံပါတ်၊ သို့မဟုတ် 3/12။</string>
 </resources>

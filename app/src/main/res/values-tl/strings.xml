@@ -557,4 +557,23 @@
     <string name="queue_saved">Na-save ang playlist</string>
     <string name="widget_strip_description">Music bar (4×1)</string>
     <string name="shortcut_shuffle_all">I-shuffle lahat</string>
+    <string name="tags_edit_title">I-edit ang mga tag</string>
+    <string name="tags_artist">Artist</string>
+    <string name="tags_album_artist">Artist ng album</string>
+    <string name="tags_year">Taon</string>
+    <string name="tags_track">Track</string>
+    <string name="tags_undo">I-undo ang huling pagbabago</string>
+    <string name="tags_saved_file">Na-save ang mga tag sa file</string>
+    <string name="tags_undone">Na-undo ang pagbabago</string>
+    <string name="tags_save_failed">Hindi mabago ang file. %1$s</string>
+    <string name="tags_read_failed">Hindi mabasa ang mga tag ng file na ito.</string>
+    <string name="tags_not_editable">Ang mga tag lang ng MP3, M4A, FLAC at OGG na file ang mae-edit.</string>
+    <string name="tags_needs_folder">Sa bersyong ito ng Android, mga kanta lang mula sa folder na pinili sa Mga Setting ang mae-edit.</string>
+    <string name="tags_confirm_title">Baguhin ang file?</string>
+    <string name="tags_confirm_message">Isinusulat ang mga tag sa loob ng file; hindi nagbabago ang audio. Puwede mo itong i-undo mamaya.</string>
+    <string name="tags_in_place_note">Binabago ang mga tag sa loob ng file nang hindi ginagalaw ang audio. Tatanungin ka bago mag-save.</string>
+    <string name="tags_error_required">Maglagay ng pangalan.</string>
+    <string name="tags_error_long">Masyadong mahaba.</string>
+    <string name="tags_error_year">Ilagay ang taon sa apat na digit.</string>
+    <string name="tags_error_track">Numero mula 1 hanggang 999, o 3/12.</string>
 </resources>

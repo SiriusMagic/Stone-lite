@@ -557,4 +557,23 @@
     <string name="queue_saved">Snitlys gestoor</string>
     <string name="widget_strip_description">Musiekbalk (4×1)</string>
     <string name="shortcut_shuffle_all">Skommel alles</string>
+    <string name="tags_edit_title">Wysig etikette</string>
+    <string name="tags_artist">Kunstenaar</string>
+    <string name="tags_album_artist">Album-kunstenaar</string>
+    <string name="tags_year">Jaar</string>
+    <string name="tags_track">Snit</string>
+    <string name="tags_undo">Ontdoen laaste verandering</string>
+    <string name="tags_saved_file">Etikette in die lêer gestoor</string>
+    <string name="tags_undone">Verandering ontdoen</string>
+    <string name="tags_save_failed">Kon nie die lêer verander nie. %1$s</string>
+    <string name="tags_read_failed">Kon nie die etikette van hierdie lêer lees nie.</string>
+    <string name="tags_not_editable">Slegs die etikette van MP3-, M4A-, FLAC- en OGG-lêers kan gewysig word.</string>
+    <string name="tags_needs_folder">Op hierdie Android-weergawe kan slegs liedjies uit \'n gids wat in Instellings gekies is, gewysig word.</string>
+    <string name="tags_confirm_title">Verander die lêer?</string>
+    <string name="tags_confirm_message">Die etikette word binne die lêer geskryf; die klank verander nie. Jy kan dit later ontdoen.</string>
+    <string name="tags_in_place_note">Die etikette word binne die lêer verander sonder om die klank aan te raak. Jy sal gevra word voordat dit gestoor word.</string>
+    <string name="tags_error_required">Voer \'n naam in.</string>
+    <string name="tags_error_long">Te lank.</string>
+    <string name="tags_error_year">Voer die jaar met vier syfers in.</string>
+    <string name="tags_error_track">\'n Getal van 1 tot 999, of 3/12.</string>
 </resources>

@@ -526,4 +526,23 @@
     <string name="queue_saved">Lista guardada</string>
     <string name="widget_strip_description">Barra de música (4×1)</string>
     <string name="shortcut_shuffle_all">Mezclar todo</string>
+    <string name="tags_edit_title">Editar etiquetas</string>
+    <string name="tags_artist">Artista</string>
+    <string name="tags_album_artist">Artista del álbum</string>
+    <string name="tags_year">Año</string>
+    <string name="tags_track">Pista</string>
+    <string name="tags_undo">Deshacer el último cambio</string>
+    <string name="tags_saved_file">Etiquetas guardadas en el archivo</string>
+    <string name="tags_undone">Cambio deshecho</string>
+    <string name="tags_save_failed">No se pudo cambiar el archivo. %1$s</string>
+    <string name="tags_read_failed">No se pudieron leer las etiquetas de este archivo.</string>
+    <string name="tags_not_editable">Solo se pueden editar las etiquetas de archivos MP3, M4A, FLAC y OGG.</string>
+    <string name="tags_needs_folder">En esta versión de Android solo se editan las canciones de una carpeta elegida en Ajustes.</string>
+    <string name="tags_confirm_title">¿Cambiar el archivo?</string>
+    <string name="tags_confirm_message">Las etiquetas se escriben dentro del archivo; el audio no cambia. Puedes deshacerlo después.</string>
+    <string name="tags_in_place_note">Las etiquetas se cambian dentro del archivo, sin tocar el audio. Se te preguntará antes de guardar.</string>
+    <string name="tags_error_required">Escribe un nombre.</string>
+    <string name="tags_error_long">Demasiado largo.</string>
+    <string name="tags_error_year">Escribe el año con cuatro cifras.</string>
+    <string name="tags_error_track">Un número del 1 al 999, o 3/12.</string>
 </resources>

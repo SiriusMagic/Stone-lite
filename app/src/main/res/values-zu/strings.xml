@@ -557,4 +557,23 @@
     <string name="queue_saved">Uhlu lokudlala lulondoloziwe</string>
     <string name="widget_strip_description">Ibha yomculo (4×1)</string>
     <string name="shortcut_shuffle_all">Shova konke</string>
+    <string name="tags_edit_title">Hlela omaka</string>
+    <string name="tags_artist">Umculi</string>
+    <string name="tags_album_artist">Umculi we-albhamu</string>
+    <string name="tags_year">Unyaka</string>
+    <string name="tags_track">Ithrekhi</string>
+    <string name="tags_undo">Hlehlisa ushintsho lokugcina</string>
+    <string name="tags_saved_file">Omaka bagcinwe efayeleni</string>
+    <string name="tags_undone">Ushintsho luhlehlisiwe</string>
+    <string name="tags_save_failed">Ayikwazanga ukushintsha ifayela. %1$s</string>
+    <string name="tags_read_failed">Ayikwazanga ukufunda omaka baleli fayela.</string>
+    <string name="tags_not_editable">Kungahlelwa kuphela omaka bamafayela e-MP3, M4A, FLAC ne-OGG.</string>
+    <string name="tags_needs_folder">Kule nguqulo ye-Android, kungahlelwa kuphela izingoma ezivela kufolda ekhethwe Kuzilungiselelo.</string>
+    <string name="tags_confirm_title">Shintsha ifayela?</string>
+    <string name="tags_confirm_message">Omaka babhalwa ngaphakathi efayeleni; umsindo awushintshi. Ungakuhlehlisa kamuva.</string>
+    <string name="tags_in_place_note">Omaka bashintshwa ngaphakathi efayeleni ngaphandle kokuthinta umsindo. Uzobuzwa ngaphambi kokulondoloza.</string>
+    <string name="tags_error_required">Faka igama.</string>
+    <string name="tags_error_long">Kude kakhulu.</string>
+    <string name="tags_error_year">Faka unyaka ngezinombolo ezine.</string>
+    <string name="tags_error_track">Inombolo esuka ku-1 kuya ku-999, noma 3/12.</string>
 </resources>

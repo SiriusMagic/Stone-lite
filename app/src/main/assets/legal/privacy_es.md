@@ -1,4 +1,4 @@
-Vigente desde el 15 de diciembre de 2026.
+Vigente desde el 22 de diciembre de 2026.
 
 Stone es un reproductor de música y video que funciona en tu dispositivo. Esta política explica qué datos trata la aplicación. "Nosotros" es el desarrollador de Stone, con sede en Ecuador.
 
@@ -13,7 +13,14 @@ Stone es un reproductor de música y video que funciona en tu dispositivo. Esta 
 - Tus listas, favoritos, historial de reproducción reciente y número de reproducciones.
 - Tus ajustes: tema, idioma, ecualizador, temporizador, accesos de inicio, colores, foto de fondo y similares.
 - Las letras que guardes o que haya junto a una canción (archivos .lrc o .txt con el mismo nombre).
+- Al editar las etiquetas de una canción: los valores anteriores (y la carátula anterior, si la cambias), para poder deshacer el cambio.
 Estos datos se guardan en el almacenamiento privado de la aplicación y se borran al desinstalarla o al borrar sus datos desde los ajustes de Android.
+
+## Copia de seguridad local
+En Ajustes › Copia de seguridad puedes guardar en un archivo que tú eliges tus listas, favoritas, reproducciones, letras, archivos ocultos, ecualizador y ajustes. El archivo queda donde lo guardes (por ejemplo, en tu teléfono); Stone no lo sube a internet ni lo envía a nadie. Al restaurar una copia, Stone te pregunta antes de reemplazar lo actual.
+
+## Edición de etiquetas
+Si editas las etiquetas de una canción (nombre, artista, álbum, artista del álbum, género, año, pista o carátula), Stone las escribe dentro de ese archivo, sin tocar el audio, y solo después de que Android o tú lo confirméis. El cambio se queda en tu archivo y en tu dispositivo.
 
 ## Permisos de Android
 - Música y videos (lectura de medios): para encontrar y reproducir tus archivos. En Android 12 o anterior, lectura de almacenamiento para el mismo fin.
@@ -22,7 +29,7 @@ Estos datos se guardan en el almacenamiento privado de la aplicación y se borra
 - Ajustes de audio: para el volumen, el ecualizador y los modos de sonido.
 - Internet: solo para las funciones descritas abajo.
 Stone no pide acceso a todos los archivos, ubicación, cámara ni micrófono.
-Stone elimina un archivo solo cuando tú lo confirmas.
+Stone elimina un archivo o cambia sus etiquetas solo cuando tú lo confirmas.
 
 ## Funciones que usan internet
 - Buscar letras: al buscar la letra de una canción, Stone envía a lrclib.net el título, el artista, el álbum y la duración para encontrarla. LRCLIB es un servicio de terceros con su propia política.

@@ -557,4 +557,23 @@
     <string name="queue_saved">Playlist salvat</string>
     <string name="widget_strip_description">Bară muzicală (4×1)</string>
     <string name="shortcut_shuffle_all">Amestecă tot</string>
+    <string name="tags_edit_title">Editează etichetele</string>
+    <string name="tags_artist">Artist</string>
+    <string name="tags_album_artist">Artistul albumului</string>
+    <string name="tags_year">An</string>
+    <string name="tags_track">Piesa</string>
+    <string name="tags_undo">Anulează ultima modificare</string>
+    <string name="tags_saved_file">Etichete salvate în fișier</string>
+    <string name="tags_undone">Modificare anulată</string>
+    <string name="tags_save_failed">Fișierul nu a putut fi modificat. %1$s</string>
+    <string name="tags_read_failed">Etichetele acestui fișier nu au putut fi citite.</string>
+    <string name="tags_not_editable">Se pot edita doar etichetele fișierelor MP3, M4A, FLAC și OGG.</string>
+    <string name="tags_needs_folder">Pe această versiune Android se pot edita doar melodiile dintr-un dosar ales în Setări.</string>
+    <string name="tags_confirm_title">Modifici fișierul?</string>
+    <string name="tags_confirm_message">Etichetele se scriu în fișier; sunetul nu se schimbă. Poți anula mai târziu.</string>
+    <string name="tags_in_place_note">Etichetele se modifică în fișier fără a atinge sunetul. Vei fi întrebat înainte de salvare.</string>
+    <string name="tags_error_required">Introdu un nume.</string>
+    <string name="tags_error_long">Prea lung.</string>
+    <string name="tags_error_year">Introdu anul cu patru cifre.</string>
+    <string name="tags_error_track">Un număr de la 1 la 999 sau 3/12.</string>
 </resources>

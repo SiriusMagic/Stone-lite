@@ -557,4 +557,23 @@
     <string name="queue_saved">Siyahı saxlanıldı</string>
     <string name="widget_strip_description">Musiqi zolağı (4×1)</string>
     <string name="shortcut_shuffle_all">Hamısını qarışdır</string>
+    <string name="tags_edit_title">Teqləri redaktə et</string>
+    <string name="tags_artist">İfaçı</string>
+    <string name="tags_album_artist">Albom ifaçısı</string>
+    <string name="tags_year">İl</string>
+    <string name="tags_track">Trek</string>
+    <string name="tags_undo">Son dəyişikliyi geri al</string>
+    <string name="tags_saved_file">Teqlər fayla yazıldı</string>
+    <string name="tags_undone">Dəyişiklik geri alındı</string>
+    <string name="tags_save_failed">Faylı dəyişmək mümkün olmadı. %1$s</string>
+    <string name="tags_read_failed">Bu faylın teqlərini oxumaq mümkün olmadı.</string>
+    <string name="tags_not_editable">Yalnız MP3, M4A, FLAC və OGG fayllarının teqləri redaktə edilə bilər.</string>
+    <string name="tags_needs_folder">Bu Android versiyasında yalnız Ayarlarda seçilmiş qovluqdakı mahnılar redaktə edilir.</string>
+    <string name="tags_confirm_title">Fayl dəyişdirilsin?</string>
+    <string name="tags_confirm_message">Teqlər faylın içinə yazılır; səs dəyişmir. Sonra geri ala bilərsiniz.</string>
+    <string name="tags_in_place_note">Teqlər səsə toxunmadan faylın içində dəyişdirilir. Yadda saxlamazdan əvvəl sizdən soruşulacaq.</string>
+    <string name="tags_error_required">Ad daxil edin.</string>
+    <string name="tags_error_long">Çox uzundur.</string>
+    <string name="tags_error_year">İli dörd rəqəmlə yazın.</string>
+    <string name="tags_error_track">1-dən 999-a qədər rəqəm və ya 3/12.</string>
 </resources>

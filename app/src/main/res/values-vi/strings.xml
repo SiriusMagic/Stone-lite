@@ -557,4 +557,23 @@
     <string name="queue_saved">Đã lưu danh sách phát</string>
     <string name="widget_strip_description">Thanh nhạc (4×1)</string>
     <string name="shortcut_shuffle_all">Phát ngẫu nhiên tất cả</string>
+    <string name="tags_edit_title">Chỉnh sửa thẻ</string>
+    <string name="tags_artist">Nghệ sĩ</string>
+    <string name="tags_album_artist">Nghệ sĩ album</string>
+    <string name="tags_year">Năm</string>
+    <string name="tags_track">Bản nhạc số</string>
+    <string name="tags_undo">Hoàn tác thay đổi gần nhất</string>
+    <string name="tags_saved_file">Đã lưu thẻ vào tệp</string>
+    <string name="tags_undone">Đã hoàn tác thay đổi</string>
+    <string name="tags_save_failed">Không thể thay đổi tệp. %1$s</string>
+    <string name="tags_read_failed">Không thể đọc thẻ của tệp này.</string>
+    <string name="tags_not_editable">Chỉ có thể chỉnh sửa thẻ của tệp MP3, M4A, FLAC và OGG.</string>
+    <string name="tags_needs_folder">Trên phiên bản Android này, chỉ có thể chỉnh sửa bài hát từ thư mục đã chọn trong Cài đặt.</string>
+    <string name="tags_confirm_title">Thay đổi tệp?</string>
+    <string name="tags_confirm_message">Thẻ được ghi bên trong tệp; âm thanh không đổi. Bạn có thể hoàn tác sau.</string>
+    <string name="tags_in_place_note">Thẻ được thay đổi bên trong tệp mà không chạm vào âm thanh. Bạn sẽ được hỏi trước khi lưu.</string>
+    <string name="tags_error_required">Nhập tên.</string>
+    <string name="tags_error_long">Quá dài.</string>
+    <string name="tags_error_year">Nhập năm bằng bốn chữ số.</string>
+    <string name="tags_error_track">Một số từ 1 đến 999, hoặc 3/12.</string>
 </resources>

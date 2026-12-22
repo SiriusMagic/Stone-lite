@@ -557,4 +557,23 @@
     <string name="queue_saved">Sanaw saklandy</string>
     <string name="widget_strip_description">Saz zolagy (4×1)</string>
     <string name="shortcut_shuffle_all">Hemmesini garyşdyr</string>
+    <string name="tags_edit_title">Bellikleri üýtget</string>
+    <string name="tags_artist">Ýerine ýetiriji</string>
+    <string name="tags_album_artist">Albomyň ýerine ýetirijisi</string>
+    <string name="tags_year">Ýyl</string>
+    <string name="tags_track">Trek</string>
+    <string name="tags_undo">Soňky üýtgetmäni ýatyr</string>
+    <string name="tags_saved_file">Bellikler faýla ýazyldy</string>
+    <string name="tags_undone">Üýtgetme ýatyryldy</string>
+    <string name="tags_save_failed">Faýly üýtgedip bolmady. %1$s</string>
+    <string name="tags_read_failed">Bu faýlyň belliklerini okap bolmady.</string>
+    <string name="tags_not_editable">Diňe MP3, M4A, FLAC we OGG faýllarynyň belliklerini üýtgedip bolýar.</string>
+    <string name="tags_needs_folder">Bu Android wersiýasynda diňe Sazlamalarda saýlanan bukjadaky aýdymlar üýtgedilýär.</string>
+    <string name="tags_confirm_title">Faýl üýtgedilsinmi?</string>
+    <string name="tags_confirm_message">Bellikler faýlyň içine ýazylýar; ses üýtgemeýär. Soňra ýatyryp bilersiňiz.</string>
+    <string name="tags_in_place_note">Bellikler sese degmezden faýlyň içinde üýtgedilýär. Ýatda saklamazdan öň sizden soralar.</string>
+    <string name="tags_error_required">At giriziň.</string>
+    <string name="tags_error_long">Gaty uzyn.</string>
+    <string name="tags_error_year">Ýyly dört san bilen giriziň.</string>
+    <string name="tags_error_track">1-den 999-a çenli san ýa-da 3/12.</string>
 </resources>

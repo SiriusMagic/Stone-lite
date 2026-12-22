@@ -557,4 +557,23 @@
     <string name="queue_saved">പ്ലേലിസ്റ്റ് സംരക്ഷിച്ചു</string>
     <string name="widget_strip_description">സംഗീത ബാർ (4×1)</string>
     <string name="shortcut_shuffle_all">എല്ലാം ഷഫിൾ ചെയ്യുക</string>
+    <string name="tags_edit_title">ടാഗുകൾ എഡിറ്റ് ചെയ്യുക</string>
+    <string name="tags_artist">ആർട്ടിസ്റ്റ്</string>
+    <string name="tags_album_artist">ആൽബം ആർട്ടിസ്റ്റ്</string>
+    <string name="tags_year">വർഷം</string>
+    <string name="tags_track">ട്രാക്ക്</string>
+    <string name="tags_undo">അവസാന മാറ്റം പഴയപടിയാക്കുക</string>
+    <string name="tags_saved_file">ടാഗുകൾ ഫയലിൽ സംരക്ഷിച്ചു</string>
+    <string name="tags_undone">മാറ്റം പഴയപടിയാക്കി</string>
+    <string name="tags_save_failed">ഫയൽ മാറ്റാനായില്ല. %1$s</string>
+    <string name="tags_read_failed">ഈ ഫയലിന്റെ ടാഗുകൾ വായിക്കാനായില്ല.</string>
+    <string name="tags_not_editable">MP3, M4A, FLAC, OGG ഫയലുകളുടെ ടാഗുകൾ മാത്രമേ എഡിറ്റ് ചെയ്യാനാകൂ.</string>
+    <string name="tags_needs_folder">ഈ Android പതിപ്പിൽ ക്രമീകരണത്തിൽ തിരഞ്ഞെടുത്ത ഫോൾഡറിലെ പാട്ടുകൾ മാത്രമേ എഡിറ്റ് ചെയ്യാനാകൂ.</string>
+    <string name="tags_confirm_title">ഫയൽ മാറ്റണോ?</string>
+    <string name="tags_confirm_message">ടാഗുകൾ ഫയലിനുള്ളിൽ എഴുതുന്നു; ഓഡിയോ മാറില്ല. പിന്നീട് പഴയപടിയാക്കാം.</string>
+    <string name="tags_in_place_note">ഓഡിയോ തൊടാതെ ഫയലിനുള്ളിലെ ടാഗുകൾ മാറ്റുന്നു. സംരക്ഷിക്കുന്നതിന് മുമ്പ് ചോദിക്കും.</string>
+    <string name="tags_error_required">ഒരു പേര് നൽകുക.</string>
+    <string name="tags_error_long">വളരെ ദൈർഘ്യമേറിയതാണ്.</string>
+    <string name="tags_error_year">വർഷം നാല് അക്കങ്ങളിൽ നൽകുക.</string>
+    <string name="tags_error_track">1 മുതൽ 999 വരെയുള്ള സംഖ്യ, അല്ലെങ്കിൽ 3/12.</string>
 </resources>

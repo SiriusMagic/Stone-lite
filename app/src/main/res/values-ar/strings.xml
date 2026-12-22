@@ -557,4 +557,23 @@
     <string name="queue_saved">تم حفظ القائمة</string>
     <string name="widget_strip_description">شريط الموسيقى (4×1)</string>
     <string name="shortcut_shuffle_all">تشغيل الكل عشوائيًا</string>
+    <string name="tags_edit_title">تعديل الوسوم</string>
+    <string name="tags_artist">الفنان</string>
+    <string name="tags_album_artist">فنان الألبوم</string>
+    <string name="tags_year">السنة</string>
+    <string name="tags_track">المقطع</string>
+    <string name="tags_undo">التراجع عن آخر تغيير</string>
+    <string name="tags_saved_file">تم حفظ الوسوم في الملف</string>
+    <string name="tags_undone">تم التراجع عن التغيير</string>
+    <string name="tags_save_failed">تعذّر تغيير الملف. %1$s</string>
+    <string name="tags_read_failed">تعذّرت قراءة وسوم هذا الملف.</string>
+    <string name="tags_not_editable">يمكن تعديل وسوم ملفات MP3 وM4A وFLAC وOGG فقط.</string>
+    <string name="tags_needs_folder">في إصدار Android هذا، لا يمكن تعديل سوى الأغاني من مجلد تم اختياره في الإعدادات.</string>
+    <string name="tags_confirm_title">تغيير الملف؟</string>
+    <string name="tags_confirm_message">تُكتب الوسوم داخل الملف ولا يتغير الصوت. يمكنك التراجع لاحقًا.</string>
+    <string name="tags_in_place_note">تتغير الوسوم داخل الملف دون المساس بالصوت. سيُطلب منك التأكيد قبل الحفظ.</string>
+    <string name="tags_error_required">أدخل اسمًا.</string>
+    <string name="tags_error_long">طويل جدًا.</string>
+    <string name="tags_error_year">أدخل السنة بأربعة أرقام.</string>
+    <string name="tags_error_track">رقم من 1 إلى 999، أو 3/12.</string>
 </resources>

@@ -557,4 +557,23 @@
     <string name="queue_saved">บันทึกเพลย์ลิสต์แล้ว</string>
     <string name="widget_strip_description">แถบเพลง (4×1)</string>
     <string name="shortcut_shuffle_all">สุ่มทั้งหมด</string>
+    <string name="tags_edit_title">แก้ไขแท็ก</string>
+    <string name="tags_artist">ศิลปิน</string>
+    <string name="tags_album_artist">ศิลปินอัลบั้ม</string>
+    <string name="tags_year">ปี</string>
+    <string name="tags_track">แทร็ก</string>
+    <string name="tags_undo">เลิกทำการเปลี่ยนแปลงล่าสุด</string>
+    <string name="tags_saved_file">บันทึกแท็กลงในไฟล์แล้ว</string>
+    <string name="tags_undone">เลิกทำการเปลี่ยนแปลงแล้ว</string>
+    <string name="tags_save_failed">เปลี่ยนไฟล์ไม่ได้ %1$s</string>
+    <string name="tags_read_failed">อ่านแท็กของไฟล์นี้ไม่ได้</string>
+    <string name="tags_not_editable">แก้ไขได้เฉพาะแท็กของไฟล์ MP3, M4A, FLAC และ OGG</string>
+    <string name="tags_needs_folder">ใน Android เวอร์ชันนี้ แก้ไขได้เฉพาะเพลงจากโฟลเดอร์ที่เลือกในการตั้งค่า</string>
+    <string name="tags_confirm_title">เปลี่ยนไฟล์ไหม</string>
+    <string name="tags_confirm_message">แท็กจะถูกเขียนลงในไฟล์ เสียงไม่เปลี่ยน คุณเลิกทำได้ภายหลัง</string>
+    <string name="tags_in_place_note">แท็กจะเปลี่ยนในไฟล์โดยไม่แตะเสียง ระบบจะถามคุณก่อนบันทึก</string>
+    <string name="tags_error_required">ป้อนชื่อ</string>
+    <string name="tags_error_long">ยาวเกินไป</string>
+    <string name="tags_error_year">ป้อนปีเป็นตัวเลขสี่หลัก</string>
+    <string name="tags_error_track">ตัวเลข 1 ถึง 999 หรือ 3/12</string>
 </resources>

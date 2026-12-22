@@ -557,4 +557,23 @@
     <string name="queue_saved">Orodha imehifadhiwa</string>
     <string name="widget_strip_description">Upau wa muziki (4×1)</string>
     <string name="shortcut_shuffle_all">Changanya zote</string>
+    <string name="tags_edit_title">Hariri lebo</string>
+    <string name="tags_artist">Msanii</string>
+    <string name="tags_album_artist">Msanii wa albamu</string>
+    <string name="tags_year">Mwaka</string>
+    <string name="tags_track">Wimbo na.</string>
+    <string name="tags_undo">Tendua badiliko la mwisho</string>
+    <string name="tags_saved_file">Lebo zimehifadhiwa kwenye faili</string>
+    <string name="tags_undone">Badiliko limetenduliwa</string>
+    <string name="tags_save_failed">Imeshindwa kubadilisha faili. %1$s</string>
+    <string name="tags_read_failed">Imeshindwa kusoma lebo za faili hii.</string>
+    <string name="tags_not_editable">Lebo za faili za MP3, M4A, FLAC na OGG pekee ndizo zinaweza kuhaririwa.</string>
+    <string name="tags_needs_folder">Kwenye toleo hili la Android, nyimbo kutoka folda iliyochaguliwa kwenye Mipangilio pekee ndizo zinaweza kuhaririwa.</string>
+    <string name="tags_confirm_title">Ubadilishe faili?</string>
+    <string name="tags_confirm_message">Lebo huandikwa ndani ya faili; sauti haibadiliki. Unaweza kutendua baadaye.</string>
+    <string name="tags_in_place_note">Lebo hubadilishwa ndani ya faili bila kugusa sauti. Utaulizwa kabla ya kuhifadhi.</string>
+    <string name="tags_error_required">Weka jina.</string>
+    <string name="tags_error_long">Ni ndefu mno.</string>
+    <string name="tags_error_year">Weka mwaka kwa tarakimu nne.</string>
+    <string name="tags_error_track">Nambari kutoka 1 hadi 999, au 3/12.</string>
 </resources>

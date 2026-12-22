@@ -557,4 +557,23 @@
     <string name="queue_saved">Grojaraštis išsaugotas</string>
     <string name="widget_strip_description">Muzikos juosta (4×1)</string>
     <string name="shortcut_shuffle_all">Maišyti viską</string>
+    <string name="tags_edit_title">Redaguoti žymas</string>
+    <string name="tags_artist">Atlikėjas</string>
+    <string name="tags_album_artist">Albumo atlikėjas</string>
+    <string name="tags_year">Metai</string>
+    <string name="tags_track">Takelis</string>
+    <string name="tags_undo">Anuliuoti paskutinį pakeitimą</string>
+    <string name="tags_saved_file">Žymos įrašytos į failą</string>
+    <string name="tags_undone">Pakeitimas anuliuotas</string>
+    <string name="tags_save_failed">Nepavyko pakeisti failo. %1$s</string>
+    <string name="tags_read_failed">Nepavyko nuskaityti šio failo žymų.</string>
+    <string name="tags_not_editable">Galima redaguoti tik MP3, M4A, FLAC ir OGG failų žymas.</string>
+    <string name="tags_needs_folder">Šioje „Android“ versijoje galima redaguoti tik dainas iš nustatymuose pasirinkto aplanko.</string>
+    <string name="tags_confirm_title">Pakeisti failą?</string>
+    <string name="tags_confirm_message">Žymos įrašomos į failą; garsas nesikeičia. Vėliau galėsite anuliuoti.</string>
+    <string name="tags_in_place_note">Žymos keičiamos faile neliečiant garso. Prieš išsaugant būsite paklausti.</string>
+    <string name="tags_error_required">Įveskite pavadinimą.</string>
+    <string name="tags_error_long">Per ilga.</string>
+    <string name="tags_error_year">Įveskite metus keturiais skaitmenimis.</string>
+    <string name="tags_error_track">Skaičius nuo 1 iki 999 arba 3/12.</string>
 </resources>

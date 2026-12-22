@@ -560,4 +560,23 @@
     <string name="queue_saved">Playlist gespeichert</string>
     <string name="widget_strip_description">Musikleiste (4×1)</string>
     <string name="shortcut_shuffle_all">Alles zufällig</string>
+    <string name="tags_edit_title">Tags bearbeiten</string>
+    <string name="tags_artist">Interpret</string>
+    <string name="tags_album_artist">Album-Interpret</string>
+    <string name="tags_year">Jahr</string>
+    <string name="tags_track">Titelnummer</string>
+    <string name="tags_undo">Letzte Änderung rückgängig machen</string>
+    <string name="tags_saved_file">Tags in der Datei gespeichert</string>
+    <string name="tags_undone">Änderung rückgängig gemacht</string>
+    <string name="tags_save_failed">Die Datei konnte nicht geändert werden. %1$s</string>
+    <string name="tags_read_failed">Die Tags dieser Datei konnten nicht gelesen werden.</string>
+    <string name="tags_not_editable">Nur die Tags von MP3-, M4A-, FLAC- und OGG-Dateien können bearbeitet werden.</string>
+    <string name="tags_needs_folder">In dieser Android-Version können nur Titel aus einem in den Einstellungen gewählten Ordner bearbeitet werden.</string>
+    <string name="tags_confirm_title">Datei ändern?</string>
+    <string name="tags_confirm_message">Die Tags werden in die Datei geschrieben; der Ton bleibt unverändert. Du kannst es später rückgängig machen.</string>
+    <string name="tags_in_place_note">Die Tags werden in der Datei geändert, ohne den Ton anzutasten. Vor dem Speichern wirst du gefragt.</string>
+    <string name="tags_error_required">Gib einen Namen ein.</string>
+    <string name="tags_error_long">Zu lang.</string>
+    <string name="tags_error_year">Gib das Jahr mit vier Ziffern ein.</string>
+    <string name="tags_error_track">Eine Zahl von 1 bis 999 oder 3/12.</string>
 </resources>

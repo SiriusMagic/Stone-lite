@@ -466,4 +466,23 @@
     <string name="queue_saved">Playlist saved</string>
     <string name="widget_strip_description">Music bar (4×1)</string>
     <string name="shortcut_shuffle_all">Shuffle all</string>
+    <string name="tags_edit_title">Edit tags</string>
+    <string name="tags_artist">Artist</string>
+    <string name="tags_album_artist">Album artist</string>
+    <string name="tags_year">Year</string>
+    <string name="tags_track">Track</string>
+    <string name="tags_undo">Undo last change</string>
+    <string name="tags_saved_file">Tags saved in the file</string>
+    <string name="tags_undone">Change undone</string>
+    <string name="tags_save_failed">Couldn\'t change the file. %1$s</string>
+    <string name="tags_read_failed">Couldn\'t read the tags of this file.</string>
+    <string name="tags_not_editable">Only the tags of MP3, M4A, FLAC and OGG files can be edited.</string>
+    <string name="tags_needs_folder">On this Android version, only songs from a folder chosen in Settings can be edited.</string>
+    <string name="tags_confirm_title">Change the file?</string>
+    <string name="tags_confirm_message">The tags are written inside the file; the audio doesn\'t change. You can undo it later.</string>
+    <string name="tags_in_place_note">The tags are changed inside the file without touching the audio. You\'ll be asked before saving.</string>
+    <string name="tags_error_required">Enter a name.</string>
+    <string name="tags_error_long">Too long.</string>
+    <string name="tags_error_year">Enter the year with four digits.</string>
+    <string name="tags_error_track">A number from 1 to 999, or 3/12.</string>
 </resources>

@@ -12,6 +12,9 @@ github.com/SiriusMagic/Stone
 - kotlinx.coroutines — JetBrains and contributors.
 - OkHttp and Okio — Square, Inc.
 
+## Third-party components (LGPL 2.1)
+- jaudiotagger 3.0.1 — Paul Taylor and contributors. Reads and writes the tags of MP3, M4A, FLAC and OGG files. Included unmodified and unobfuscated. GNU Lesser General Public License, version 2.1 or later: www.gnu.org/licenses/old-licenses/lgpl-2.1.html. Source code: bitbucket.org/ijabz/jaudiotagger and the net.jthink:jaudiotagger:3.0.1 package on Maven Central.
+
 ## Data services
 - LRCLIB (lrclib.net) — public lyrics database used by "Search automatically". Its data belongs to its contributors and rights holders.
 

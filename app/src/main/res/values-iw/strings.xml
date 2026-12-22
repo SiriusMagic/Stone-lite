@@ -557,4 +557,23 @@
     <string name="queue_saved">הפלייליסט נשמר</string>
     <string name="widget_strip_description">סרגל מוזיקה (4×1)</string>
     <string name="shortcut_shuffle_all">ערבוב של הכול</string>
+    <string name="tags_edit_title">עריכת תגיות</string>
+    <string name="tags_artist">אמן</string>
+    <string name="tags_album_artist">אמן האלבום</string>
+    <string name="tags_year">שנה</string>
+    <string name="tags_track">רצועה</string>
+    <string name="tags_undo">ביטול השינוי האחרון</string>
+    <string name="tags_saved_file">התגיות נשמרו בקובץ</string>
+    <string name="tags_undone">השינוי בוטל</string>
+    <string name="tags_save_failed">לא ניתן לשנות את הקובץ. %1$s</string>
+    <string name="tags_read_failed">לא ניתן לקרוא את התגיות של הקובץ.</string>
+    <string name="tags_not_editable">אפשר לערוך רק תגיות של קובצי MP3,‏ M4A,‏ FLAC ו-OGG.</string>
+    <string name="tags_needs_folder">בגרסת Android זו אפשר לערוך רק שירים מתיקייה שנבחרה בהגדרות.</string>
+    <string name="tags_confirm_title">לשנות את הקובץ?</string>
+    <string name="tags_confirm_message">התגיות נכתבות בתוך הקובץ; השמע לא משתנה. אפשר לבטל אחר כך.</string>
+    <string name="tags_in_place_note">התגיות משתנות בתוך הקובץ בלי לגעת בשמע. תישאל לפני השמירה.</string>
+    <string name="tags_error_required">יש להזין שם.</string>
+    <string name="tags_error_long">ארוך מדי.</string>
+    <string name="tags_error_year">יש להזין שנה בארבע ספרות.</string>
+    <string name="tags_error_track">מספר בין 1 ל-999, או 3/12.</string>
 </resources>

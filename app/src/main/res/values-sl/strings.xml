@@ -557,4 +557,23 @@
     <string name="queue_saved">Seznam shranjen</string>
     <string name="widget_strip_description">Glasbena vrstica (4×1)</string>
     <string name="shortcut_shuffle_all">Premešaj vse</string>
+    <string name="tags_edit_title">Uredi oznake</string>
+    <string name="tags_artist">Izvajalec</string>
+    <string name="tags_album_artist">Izvajalec albuma</string>
+    <string name="tags_year">Leto</string>
+    <string name="tags_track">Skladba</string>
+    <string name="tags_undo">Razveljavi zadnjo spremembo</string>
+    <string name="tags_saved_file">Oznake shranjene v datoteko</string>
+    <string name="tags_undone">Sprememba razveljavljena</string>
+    <string name="tags_save_failed">Datoteke ni bilo mogoče spremeniti. %1$s</string>
+    <string name="tags_read_failed">Oznak te datoteke ni bilo mogoče prebrati.</string>
+    <string name="tags_not_editable">Urejati je mogoče samo oznake datotek MP3, M4A, FLAC in OGG.</string>
+    <string name="tags_needs_folder">V tej različici Androida je mogoče urejati samo skladbe iz mape, izbrane v Nastavitvah.</string>
+    <string name="tags_confirm_title">Želite spremeniti datoteko?</string>
+    <string name="tags_confirm_message">Oznake se zapišejo v datoteko; zvok se ne spremeni. Pozneje lahko razveljavite.</string>
+    <string name="tags_in_place_note">Oznake se spremenijo v datoteki, ne da bi se dotaknili zvoka. Pred shranjevanjem vas bomo vprašali.</string>
+    <string name="tags_error_required">Vnesite ime.</string>
+    <string name="tags_error_long">Predolgo.</string>
+    <string name="tags_error_year">Vnesite leto s štirimi števkami.</string>
+    <string name="tags_error_track">Število od 1 do 999 ali 3/12.</string>
 </resources>

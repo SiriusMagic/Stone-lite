@@ -557,4 +557,23 @@
     <string name="queue_saved">ບັນທຶກລາຍການຫຼິ້ນແລ້ວ</string>
     <string name="widget_strip_description">ແຖບເພງ (4×1)</string>
     <string name="shortcut_shuffle_all">ສຸ່ມທັງໝົດ</string>
+    <string name="tags_edit_title">ແກ້ໄຂແທັກ</string>
+    <string name="tags_artist">ສິລະປິນ</string>
+    <string name="tags_album_artist">ສິລະປິນອາລະບໍ້າ</string>
+    <string name="tags_year">ປີ</string>
+    <string name="tags_track">ແທຣັກ</string>
+    <string name="tags_undo">ຍົກເລີກການປ່ຽນແປງຫຼ້າສຸດ</string>
+    <string name="tags_saved_file">ບັນທຶກແທັກໃນໄຟລ໌ແລ້ວ</string>
+    <string name="tags_undone">ຍົກເລີກການປ່ຽນແປງແລ້ວ</string>
+    <string name="tags_save_failed">ບໍ່ສາມາດປ່ຽນໄຟລ໌ໄດ້. %1$s</string>
+    <string name="tags_read_failed">ບໍ່ສາມາດອ່ານແທັກຂອງໄຟລ໌ນີ້ໄດ້.</string>
+    <string name="tags_not_editable">ແກ້ໄຂໄດ້ສະເພາະແທັກຂອງໄຟລ໌ MP3, M4A, FLAC ແລະ OGG.</string>
+    <string name="tags_needs_folder">ໃນ Android ລຸ້ນນີ້ ແກ້ໄຂໄດ້ສະເພາະເພງຈາກໂຟນເດີທີ່ເລືອກໃນການຕັ້ງຄ່າ.</string>
+    <string name="tags_confirm_title">ປ່ຽນໄຟລ໌ບໍ?</string>
+    <string name="tags_confirm_message">ແທັກຖືກຂຽນໃນໄຟລ໌; ສຽງບໍ່ປ່ຽນ. ທ່ານສາມາດຍົກເລີກໄດ້ພາຍຫຼັງ.</string>
+    <string name="tags_in_place_note">ແທັກຖືກປ່ຽນໃນໄຟລ໌ໂດຍບໍ່ແຕະສຽງ. ຈະຖາມທ່ານກ່ອນບັນທຶກ.</string>
+    <string name="tags_error_required">ໃສ່ຊື່.</string>
+    <string name="tags_error_long">ຍາວເກີນໄປ.</string>
+    <string name="tags_error_year">ໃສ່ປີເປັນສີ່ຕົວເລກ.</string>
+    <string name="tags_error_track">ຕົວເລກ 1 ຫາ 999, ຫຼື 3/12.</string>
 </resources>

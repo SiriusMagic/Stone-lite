@@ -557,4 +557,23 @@
     <string name="queue_saved">Playliste gemt</string>
     <string name="widget_strip_description">Musikbjælke (4×1)</string>
     <string name="shortcut_shuffle_all">Bland alt</string>
+    <string name="tags_edit_title">Rediger tags</string>
+    <string name="tags_artist">Kunstner</string>
+    <string name="tags_album_artist">Albumkunstner</string>
+    <string name="tags_year">År</string>
+    <string name="tags_track">Nummer</string>
+    <string name="tags_undo">Fortryd sidste ændring</string>
+    <string name="tags_saved_file">Tags gemt i filen</string>
+    <string name="tags_undone">Ændring fortrudt</string>
+    <string name="tags_save_failed">Filen kunne ikke ændres. %1$s</string>
+    <string name="tags_read_failed">Tags i denne fil kunne ikke læses.</string>
+    <string name="tags_not_editable">Kun tags i MP3-, M4A-, FLAC- og OGG-filer kan redigeres.</string>
+    <string name="tags_needs_folder">På denne Android-version kan kun sange fra en mappe valgt i Indstillinger redigeres.</string>
+    <string name="tags_confirm_title">Vil du ændre filen?</string>
+    <string name="tags_confirm_message">Tags skrives inde i filen; lyden ændres ikke. Du kan fortryde det senere.</string>
+    <string name="tags_in_place_note">Tags ændres inde i filen uden at røre lyden. Du bliver spurgt, før der gemmes.</string>
+    <string name="tags_error_required">Indtast et navn.</string>
+    <string name="tags_error_long">For langt.</string>
+    <string name="tags_error_year">Indtast året med fire cifre.</string>
+    <string name="tags_error_track">Et tal fra 1 til 999 eller 3/12.</string>
 </resources>

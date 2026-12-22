@@ -557,4 +557,23 @@
     <string name="queue_saved">Lista mentve</string>
     <string name="widget_strip_description">Zenesáv (4×1)</string>
     <string name="shortcut_shuffle_all">Összes keverése</string>
+    <string name="tags_edit_title">Címkék szerkesztése</string>
+    <string name="tags_artist">Előadó</string>
+    <string name="tags_album_artist">Album előadója</string>
+    <string name="tags_year">Év</string>
+    <string name="tags_track">Sorszám</string>
+    <string name="tags_undo">Utolsó módosítás visszavonása</string>
+    <string name="tags_saved_file">A címkék a fájlba mentve</string>
+    <string name="tags_undone">Módosítás visszavonva</string>
+    <string name="tags_save_failed">A fájlt nem sikerült módosítani. %1$s</string>
+    <string name="tags_read_failed">A fájl címkéit nem sikerült beolvasni.</string>
+    <string name="tags_not_editable">Csak MP3, M4A, FLAC és OGG fájlok címkéi szerkeszthetők.</string>
+    <string name="tags_needs_folder">Ezen az Android-verzión csak a Beállításokban kiválasztott mappa dalai szerkeszthetők.</string>
+    <string name="tags_confirm_title">Módosítod a fájlt?</string>
+    <string name="tags_confirm_message">A címkék a fájlba íródnak; a hang nem változik. Később visszavonhatod.</string>
+    <string name="tags_in_place_note">A címkék a fájlon belül változnak, a hanghoz nem nyúlunk. Mentés előtt megkérdezünk.</string>
+    <string name="tags_error_required">Adj meg egy nevet.</string>
+    <string name="tags_error_long">Túl hosszú.</string>
+    <string name="tags_error_year">Az évet négy számjeggyel add meg.</string>
+    <string name="tags_error_track">Szám 1 és 999 között, vagy 3/12.</string>
 </resources>

@@ -557,4 +557,23 @@
     <string name="queue_saved">Spellista sparad</string>
     <string name="widget_strip_description">Musikfält (4×1)</string>
     <string name="shortcut_shuffle_all">Blanda allt</string>
+    <string name="tags_edit_title">Redigera taggar</string>
+    <string name="tags_artist">Artist</string>
+    <string name="tags_album_artist">Albumartist</string>
+    <string name="tags_year">År</string>
+    <string name="tags_track">Spår</string>
+    <string name="tags_undo">Ångra senaste ändringen</string>
+    <string name="tags_saved_file">Taggar sparade i filen</string>
+    <string name="tags_undone">Ändringen ångrades</string>
+    <string name="tags_save_failed">Det gick inte att ändra filen. %1$s</string>
+    <string name="tags_read_failed">Det gick inte att läsa taggarna i den här filen.</string>
+    <string name="tags_not_editable">Bara taggar i MP3-, M4A-, FLAC- och OGG-filer kan redigeras.</string>
+    <string name="tags_needs_folder">I den här Android-versionen kan bara låtar från en mapp som valts i Inställningar redigeras.</string>
+    <string name="tags_confirm_title">Ändra filen?</string>
+    <string name="tags_confirm_message">Taggarna skrivs inuti filen; ljudet ändras inte. Du kan ångra det senare.</string>
+    <string name="tags_in_place_note">Taggarna ändras inuti filen utan att ljudet rörs. Du tillfrågas innan något sparas.</string>
+    <string name="tags_error_required">Ange ett namn.</string>
+    <string name="tags_error_long">För långt.</string>
+    <string name="tags_error_year">Ange året med fyra siffror.</string>
+    <string name="tags_error_track">Ett tal från 1 till 999, eller 3/12.</string>
 </resources>

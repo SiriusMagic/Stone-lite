@@ -12,6 +12,9 @@ github.com/SiriusMagic/Stone
 - kotlinx.coroutines — JetBrains y colaboradores.
 - OkHttp y Okio — Square, Inc.
 
+## Componentes de terceros (LGPL 2.1)
+- jaudiotagger 3.0.1 — Paul Taylor y colaboradores. Lee y escribe las etiquetas de MP3, M4A, FLAC y OGG. Se incluye sin modificar y sin ofuscar. Licencia Pública General Reducida de GNU, versión 2.1 o posterior: www.gnu.org/licenses/old-licenses/lgpl-2.1.html. Código fuente: bitbucket.org/ijabz/jaudiotagger y el paquete net.jthink:jaudiotagger:3.0.1 de Maven Central.
+
 ## Servicios de datos
 - LRCLIB (lrclib.net) — base de datos pública de letras, usada para "Buscar automáticamente". Sus datos pertenecen a sus colaboradores y titulares.
 

@@ -557,4 +557,23 @@
     <string name="queue_saved">Llista desada</string>
     <string name="widget_strip_description">Barra de música (4×1)</string>
     <string name="shortcut_shuffle_all">Barreja-ho tot</string>
+    <string name="tags_edit_title">Edita les etiquetes</string>
+    <string name="tags_artist">Artista</string>
+    <string name="tags_album_artist">Artista de l\'àlbum</string>
+    <string name="tags_year">Any</string>
+    <string name="tags_track">Pista</string>
+    <string name="tags_undo">Desfés l\'últim canvi</string>
+    <string name="tags_saved_file">Etiquetes desades al fitxer</string>
+    <string name="tags_undone">Canvi desfet</string>
+    <string name="tags_save_failed">No s\'ha pogut canviar el fitxer. %1$s</string>
+    <string name="tags_read_failed">No s\'han pogut llegir les etiquetes d\'aquest fitxer.</string>
+    <string name="tags_not_editable">Només es poden editar les etiquetes dels fitxers MP3, M4A, FLAC i OGG.</string>
+    <string name="tags_needs_folder">En aquesta versió d\'Android només es poden editar les cançons d\'una carpeta triada a Configuració.</string>
+    <string name="tags_confirm_title">Vols canviar el fitxer?</string>
+    <string name="tags_confirm_message">Les etiquetes s\'escriuen dins del fitxer; l\'àudio no canvia. Ho pots desfer després.</string>
+    <string name="tags_in_place_note">Les etiquetes es canvien dins del fitxer sense tocar l\'àudio. Se\'t preguntarà abans de desar.</string>
+    <string name="tags_error_required">Escriu un nom.</string>
+    <string name="tags_error_long">Massa llarg.</string>
+    <string name="tags_error_year">Escriu l\'any amb quatre xifres.</string>
+    <string name="tags_error_track">Un número de l\'1 al 999, o 3/12.</string>
 </resources>

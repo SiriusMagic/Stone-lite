@@ -557,4 +557,23 @@
     <string name="queue_saved">பிளேலிஸ்ட் சேமிக்கப்பட்டது</string>
     <string name="widget_strip_description">இசைப் பட்டி (4×1)</string>
     <string name="shortcut_shuffle_all">அனைத்தையும் கலக்கு</string>
+    <string name="tags_edit_title">குறிச்சொற்களைத் திருத்து</string>
+    <string name="tags_artist">கலைஞர்</string>
+    <string name="tags_album_artist">ஆல்பம் கலைஞர்</string>
+    <string name="tags_year">ஆண்டு</string>
+    <string name="tags_track">டிராக்</string>
+    <string name="tags_undo">கடைசி மாற்றத்தைச் செயல்தவிர்</string>
+    <string name="tags_saved_file">குறிச்சொற்கள் கோப்பில் சேமிக்கப்பட்டன</string>
+    <string name="tags_undone">மாற்றம் செயல்தவிர்க்கப்பட்டது</string>
+    <string name="tags_save_failed">கோப்பை மாற்ற முடியவில்லை. %1$s</string>
+    <string name="tags_read_failed">இந்தக் கோப்பின் குறிச்சொற்களைப் படிக்க முடியவில்லை.</string>
+    <string name="tags_not_editable">MP3, M4A, FLAC, OGG கோப்புகளின் குறிச்சொற்களை மட்டுமே திருத்த முடியும்.</string>
+    <string name="tags_needs_folder">இந்த Android பதிப்பில் அமைப்புகளில் தேர்ந்தெடுத்த கோப்புறையின் பாடல்களை மட்டுமே திருத்த முடியும்.</string>
+    <string name="tags_confirm_title">கோப்பை மாற்றவா?</string>
+    <string name="tags_confirm_message">குறிச்சொற்கள் கோப்பினுள் எழுதப்படும்; ஒலி மாறாது. பின்னர் செயல்தவிர்க்கலாம்.</string>
+    <string name="tags_in_place_note">ஒலியைத் தொடாமல் கோப்பினுள் குறிச்சொற்கள் மாற்றப்படும். சேமிக்கும் முன் உங்களிடம் கேட்கப்படும்.</string>
+    <string name="tags_error_required">பெயரை உள்ளிடவும்.</string>
+    <string name="tags_error_long">மிக நீளம்.</string>
+    <string name="tags_error_year">ஆண்டை நான்கு இலக்கங்களில் உள்ளிடவும்.</string>
+    <string name="tags_error_track">1 முதல் 999 வரையிலான எண், அல்லது 3/12.</string>
 </resources>

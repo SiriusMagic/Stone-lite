@@ -557,4 +557,23 @@
     <string name="queue_saved">プレイリストを保存しました</string>
     <string name="widget_strip_description">ミュージックバー (4×1)</string>
     <string name="shortcut_shuffle_all">すべてシャッフル</string>
+    <string name="tags_edit_title">タグを編集</string>
+    <string name="tags_artist">アーティスト</string>
+    <string name="tags_album_artist">アルバムアーティスト</string>
+    <string name="tags_year">年</string>
+    <string name="tags_track">トラック</string>
+    <string name="tags_undo">最後の変更を元に戻す</string>
+    <string name="tags_saved_file">タグをファイルに保存しました</string>
+    <string name="tags_undone">変更を元に戻しました</string>
+    <string name="tags_save_failed">ファイルを変更できませんでした。%1$s</string>
+    <string name="tags_read_failed">このファイルのタグを読み取れませんでした。</string>
+    <string name="tags_not_editable">編集できるのは MP3、M4A、FLAC、OGG ファイルのタグだけです。</string>
+    <string name="tags_needs_folder">この Android バージョンでは、設定で選んだフォルダの曲だけを編集できます。</string>
+    <string name="tags_confirm_title">ファイルを変更しますか？</string>
+    <string name="tags_confirm_message">タグはファイル内に書き込まれ、音声は変わりません。後で元に戻せます。</string>
+    <string name="tags_in_place_note">音声には触れずにファイル内のタグを変更します。保存する前に確認します。</string>
+    <string name="tags_error_required">名前を入力してください。</string>
+    <string name="tags_error_long">長すぎます。</string>
+    <string name="tags_error_year">年を4桁で入力してください。</string>
+    <string name="tags_error_track">1〜999 の数字、または 3/12。</string>
 </resources>

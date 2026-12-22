@@ -557,4 +557,23 @@
     <string name="queue_saved">አጫዋች ዝርዝር ተቀምጧል</string>
     <string name="widget_strip_description">የሙዚቃ አሞሌ (4×1)</string>
     <string name="shortcut_shuffle_all">ሁሉንም በውዝ</string>
+    <string name="tags_edit_title">መለያዎችን አርትዕ</string>
+    <string name="tags_artist">አርቲስት</string>
+    <string name="tags_album_artist">የአልበም አርቲስት</string>
+    <string name="tags_year">ዓመት</string>
+    <string name="tags_track">ትራክ</string>
+    <string name="tags_undo">የመጨረሻውን ለውጥ ቀልብስ</string>
+    <string name="tags_saved_file">መለያዎች በፋይሉ ውስጥ ተቀምጠዋል</string>
+    <string name="tags_undone">ለውጡ ተቀልብሷል</string>
+    <string name="tags_save_failed">ፋይሉን መቀየር አልተቻለም። %1$s</string>
+    <string name="tags_read_failed">የዚህን ፋይል መለያዎች ማንበብ አልተቻለም።</string>
+    <string name="tags_not_editable">የMP3፣ M4A፣ FLAC እና OGG ፋይሎች መለያዎች ብቻ ናቸው ሊስተካከሉ የሚችሉት።</string>
+    <string name="tags_needs_folder">በዚህ የAndroid ስሪት ውስጥ በቅንብሮች ውስጥ ከተመረጠ አቃፊ የመጡ ዘፈኖች ብቻ ይስተካከላሉ።</string>
+    <string name="tags_confirm_title">ፋይሉ ይቀየር?</string>
+    <string name="tags_confirm_message">መለያዎቹ በፋይሉ ውስጥ ይጻፋሉ፤ ድምፁ አይቀየርም። በኋላ መቀልበስ ይችላሉ።</string>
+    <string name="tags_in_place_note">መለያዎቹ ድምፁን ሳይነኩ በፋይሉ ውስጥ ይቀየራሉ። ከማስቀመጥዎ በፊት ይጠየቃሉ።</string>
+    <string name="tags_error_required">ስም ያስገቡ።</string>
+    <string name="tags_error_long">በጣም ረጅም ነው።</string>
+    <string name="tags_error_year">ዓመቱን በአራት አሃዞች ያስገቡ።</string>
+    <string name="tags_error_track">ከ1 እስከ 999 ያለ ቁጥር፣ ወይም 3/12።</string>
 </resources>

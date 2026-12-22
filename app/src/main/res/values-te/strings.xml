@@ -557,4 +557,23 @@
     <string name="queue_saved">ప్లేలిస్ట్ సేవ్ అయింది</string>
     <string name="widget_strip_description">సంగీత బార్ (4×1)</string>
     <string name="shortcut_shuffle_all">అన్నీ షఫుల్ చేయి</string>
+    <string name="tags_edit_title">ట్యాగ్‌లను ఎడిట్ చేయండి</string>
+    <string name="tags_artist">కళాకారుడు</string>
+    <string name="tags_album_artist">ఆల్బమ్ కళాకారుడు</string>
+    <string name="tags_year">సంవత్సరం</string>
+    <string name="tags_track">ట్రాక్</string>
+    <string name="tags_undo">చివరి మార్పును రద్దు చేయండి</string>
+    <string name="tags_saved_file">ట్యాగ్‌లు ఫైల్‌లో సేవ్ అయ్యాయి</string>
+    <string name="tags_undone">మార్పు రద్దు చేయబడింది</string>
+    <string name="tags_save_failed">ఫైల్‌ను మార్చలేకపోయాము. %1$s</string>
+    <string name="tags_read_failed">ఈ ఫైల్ ట్యాగ్‌లను చదవలేకపోయాము.</string>
+    <string name="tags_not_editable">MP3, M4A, FLAC, OGG ఫైల్‌ల ట్యాగ్‌లను మాత్రమే ఎడిట్ చేయవచ్చు.</string>
+    <string name="tags_needs_folder">ఈ Android వెర్షన్‌లో సెట్టింగ్‌లలో ఎంచుకున్న ఫోల్డర్‌లోని పాటలను మాత్రమే ఎడిట్ చేయవచ్చు.</string>
+    <string name="tags_confirm_title">ఫైల్‌ను మార్చాలా?</string>
+    <string name="tags_confirm_message">ట్యాగ్‌లు ఫైల్ లోపల రాయబడతాయి; ఆడియో మారదు. తర్వాత రద్దు చేయవచ్చు.</string>
+    <string name="tags_in_place_note">ఆడియోను తాకకుండా ఫైల్ లోపలి ట్యాగ్‌లు మారుస్తాము. సేవ్ చేసే ముందు మిమ్మల్ని అడుగుతాము.</string>
+    <string name="tags_error_required">పేరు నమోదు చేయండి.</string>
+    <string name="tags_error_long">చాలా పొడవుగా ఉంది.</string>
+    <string name="tags_error_year">సంవత్సరాన్ని నాలుగు అంకెలలో నమోదు చేయండి.</string>
+    <string name="tags_error_track">1 నుండి 999 వరకు సంఖ్య, లేదా 3/12.</string>
 </resources>

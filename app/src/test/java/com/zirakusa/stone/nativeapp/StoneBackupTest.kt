@@ -60,13 +60,13 @@ class StoneBackupTest {
         assertThrows(StoneBackup.InvalidBackup::class.java) { backup.parse("""{"format":"other","version":1,"entries":{"favorites":"[]"}}""") }
         assertThrows(StoneBackup.InvalidBackup::class.java) { backup.parse("""{"format":"stone-backup","version":99,"entries":{"favorites":"[]"}}""") }
         val crafted = JSONObject().put("format", "stone-backup").put("version", 1).put("entries", JSONObject()
-            .put("favorites", """["local:x"]""").put("meta.preferences-migrated", "0").put("mcp.journal", "[]")).toString()
+            .put("favorites", """["local:x"]""").put("meta.preferences-migrated", "0").put("tags.journal", "[]")).toString()
         val copy = backup.parse(crafted)
         assertEquals(setOf("favorites"), copy.entries.keys)
         db.putString("lyrics", """{"local:keep":"la la"}""")
         backup.restore(copy)
         assertEquals("parts not in the copy are not touched", """{"local:keep":"la la"}""", db.getString("lyrics"))
-        assertNull(db.getString("mcp.journal"))
+        assertNull(db.getString("tags.journal"))
         assertTrue(LibraryUserStore(context).favoriteIds().contains("local:x"))
     }
 

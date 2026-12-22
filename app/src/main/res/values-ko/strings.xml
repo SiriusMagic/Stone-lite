@@ -557,4 +557,23 @@
     <string name="queue_saved">재생목록이 저장됨</string>
     <string name="widget_strip_description">음악 바 (4×1)</string>
     <string name="shortcut_shuffle_all">모두 셔플</string>
+    <string name="tags_edit_title">태그 편집</string>
+    <string name="tags_artist">아티스트</string>
+    <string name="tags_album_artist">앨범 아티스트</string>
+    <string name="tags_year">연도</string>
+    <string name="tags_track">트랙</string>
+    <string name="tags_undo">마지막 변경 실행 취소</string>
+    <string name="tags_saved_file">태그를 파일에 저장했습니다</string>
+    <string name="tags_undone">변경을 실행 취소했습니다</string>
+    <string name="tags_save_failed">파일을 변경하지 못했습니다. %1$s</string>
+    <string name="tags_read_failed">이 파일의 태그를 읽지 못했습니다.</string>
+    <string name="tags_not_editable">MP3, M4A, FLAC, OGG 파일의 태그만 편집할 수 있습니다.</string>
+    <string name="tags_needs_folder">이 Android 버전에서는 설정에서 선택한 폴더의 노래만 편집할 수 있습니다.</string>
+    <string name="tags_confirm_title">파일을 변경할까요?</string>
+    <string name="tags_confirm_message">태그는 파일 안에 기록되며 오디오는 바뀌지 않습니다. 나중에 실행 취소할 수 있습니다.</string>
+    <string name="tags_in_place_note">오디오는 건드리지 않고 파일 안의 태그만 바꿉니다. 저장하기 전에 확인합니다.</string>
+    <string name="tags_error_required">이름을 입력하세요.</string>
+    <string name="tags_error_long">너무 깁니다.</string>
+    <string name="tags_error_year">연도를 네 자리로 입력하세요.</string>
+    <string name="tags_error_track">1~999 사이의 숫자 또는 3/12.</string>
 </resources>

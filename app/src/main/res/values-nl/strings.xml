@@ -557,4 +557,23 @@
     <string name="queue_saved">Playlist opgeslagen</string>
     <string name="widget_strip_description">Muziekbalk (4×1)</string>
     <string name="shortcut_shuffle_all">Alles shuffelen</string>
+    <string name="tags_edit_title">Tags bewerken</string>
+    <string name="tags_artist">Artiest</string>
+    <string name="tags_album_artist">Albumartiest</string>
+    <string name="tags_year">Jaar</string>
+    <string name="tags_track">Nummer</string>
+    <string name="tags_undo">Laatste wijziging ongedaan maken</string>
+    <string name="tags_saved_file">Tags opgeslagen in het bestand</string>
+    <string name="tags_undone">Wijziging ongedaan gemaakt</string>
+    <string name="tags_save_failed">Kan het bestand niet wijzigen. %1$s</string>
+    <string name="tags_read_failed">Kan de tags van dit bestand niet lezen.</string>
+    <string name="tags_not_editable">Alleen tags van MP3-, M4A-, FLAC- en OGG-bestanden kunnen worden bewerkt.</string>
+    <string name="tags_needs_folder">Op deze Android-versie kunnen alleen nummers uit een in Instellingen gekozen map worden bewerkt.</string>
+    <string name="tags_confirm_title">Bestand wijzigen?</string>
+    <string name="tags_confirm_message">De tags worden in het bestand geschreven; het geluid verandert niet. Je kunt het later ongedaan maken.</string>
+    <string name="tags_in_place_note">De tags worden in het bestand gewijzigd zonder het geluid aan te raken. Je wordt gevraagd voordat er wordt opgeslagen.</string>
+    <string name="tags_error_required">Voer een naam in.</string>
+    <string name="tags_error_long">Te lang.</string>
+    <string name="tags_error_year">Voer het jaar in met vier cijfers.</string>
+    <string name="tags_error_track">Een getal van 1 tot 999, of 3/12.</string>
 </resources>

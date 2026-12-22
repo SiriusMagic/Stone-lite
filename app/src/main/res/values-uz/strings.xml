@@ -557,4 +557,23 @@
     <string name="queue_saved">Pleylist saqlandi</string>
     <string name="widget_strip_description">Musiqa paneli (4×1)</string>
     <string name="shortcut_shuffle_all">Hammasini aralashtirish</string>
+    <string name="tags_edit_title">Teglarni tahrirlash</string>
+    <string name="tags_artist">Ijrochi</string>
+    <string name="tags_album_artist">Albom ijrochisi</string>
+    <string name="tags_year">Yil</string>
+    <string name="tags_track">Trek</string>
+    <string name="tags_undo">Oxirgi oʻzgarishni bekor qilish</string>
+    <string name="tags_saved_file">Teglar faylga saqlandi</string>
+    <string name="tags_undone">Oʻzgarish bekor qilindi</string>
+    <string name="tags_save_failed">Faylni oʻzgartirib boʻlmadi. %1$s</string>
+    <string name="tags_read_failed">Bu faylning teglarini oʻqib boʻlmadi.</string>
+    <string name="tags_not_editable">Faqat MP3, M4A, FLAC va OGG fayllarining teglarini tahrirlash mumkin.</string>
+    <string name="tags_needs_folder">Android’ning bu versiyasida faqat Sozlamalarda tanlangan jilddagi qoʻshiqlar tahrirlanadi.</string>
+    <string name="tags_confirm_title">Fayl oʻzgartirilsinmi?</string>
+    <string name="tags_confirm_message">Teglar fayl ichiga yoziladi; ovoz oʻzgarmaydi. Keyin bekor qilishingiz mumkin.</string>
+    <string name="tags_in_place_note">Teglar ovozga tegmasdan fayl ichida oʻzgartiriladi. Saqlashdan oldin sizdan soʻraladi.</string>
+    <string name="tags_error_required">Nom kiriting.</string>
+    <string name="tags_error_long">Juda uzun.</string>
+    <string name="tags_error_year">Yilni toʻrt raqam bilan kiriting.</string>
+    <string name="tags_error_track">1 dan 999 gacha son yoki 3/12.</string>
 </resources>
