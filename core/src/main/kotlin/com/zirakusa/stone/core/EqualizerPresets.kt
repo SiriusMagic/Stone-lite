@@ -3,10 +3,11 @@ package com.zirakusa.stone.core
 /**
  * Stone Lite's own equalizer presets (since 1.0.0), for the 10 bars of the screen: 31, 62, 125, 250, 500 Hz,
  * 1, 2, 4, 8 and 16 kHz. Android's equalizer of the playback session applies them: each step is a tenth of the band
- * range the phone reports (about 1.5 dB on the usual ±15 dB); a phone with 5 bands takes the nearest bars.
+ * maximum (up) or minimum (down) the phone reports, 1.5 dB on ±15 dB, 1.2 dB on ±12 dB. A phone with fewer bands
+ * takes bars spread across the range (5 bands: 31 Hz, 125 Hz, 1 kHz, 4 kHz, 16 kHz), see PlaybackEqualizer.
  *
  * Design rules, checked by EqualizerPresetsTest:
- * - Gentle: no band above +6 (+7.2 dB) or below −3, so the limiter rarely has to act and voices stay natural.
+ * - Gentle: no band above +6 steps (60 % of the phone's maximum: +9 dB on ±15 dB, +7.2 dB on ±12 dB) or below −3, so the limiter rarely has to act and voices stay natural.
  * - Smooth: neighbouring bands differ by 3 steps at most (no comb-like curves).
  * - 31 Hz is never above 62 Hz: phone speakers and most earbuds cannot move air there, and pushing it only
  *   eats headroom. The weight goes to 62–125 Hz instead.
