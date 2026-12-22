@@ -37,10 +37,10 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `SongJson.kt` (59) Stable representation shared by the library cache and legacy app-private media index.
 
 ## app/data/library/tags
-- `AudioTagWriter.kt` (194) What the editor shows of a file:
+- `AudioTagWriter.kt` (201) What the editor shows of a file:
 - `EditJournal.kt` (83) What a tag edit (fields and cover) replaced, so «Deshacer» can write it back.
 - `MediaFileIo.kt` (149) Acceso a archivos para el editor de etiquetas:
-- `SafeFileReplace.kt` (156) Replaces the bytes of a person's music file without ever leaving it broken (a tag edit or its undo):
+- `SafeFileReplace.kt` (178) Replaces the bytes of a person's music file without ever leaving it broken (a tag edit or its undo):
 - `TagSuggestions.kt` (34) A possible set of tags for a song, with how sure Stone is that it is the same song (0-1).
 - `TagWriteConsent.kt` (20) Who confirms a tag edit before the file changes.
 - `TitleCleaner.kt` (43) Leaves only the real song title in names copied from YouTube and similar sites:
@@ -152,7 +152,7 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `AudioTagEditorSheet.kt` (184) «Editar etiquetas» of a song (MP3, M4A, FLAC, OGG):
 - `MediaWriteGate.kt` (35) Runs a write action on a media file, first asking Android for write consent when the file comes from the device-wide MediaStore index (Android 11+).
 - `TagEditorParts.kt` (101) Full-screen editor frame:
-- `TagSafetyHost.kt` (68) When the app starts:
+- `TagSafetyHost.kt` (74) When the app starts:
 - `TagSuggestDialog.kt` (91) Results of "Completar etiquetas":
 - `VideoTagEditorSheet.kt` (163) "Editar información de video":
 
