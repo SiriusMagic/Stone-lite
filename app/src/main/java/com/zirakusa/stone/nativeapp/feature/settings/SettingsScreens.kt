@@ -102,11 +102,14 @@ private data class SettingsMenuSection(val title: Int, val items: List<SettingsM
                 val menuSections = listOf(
                     SettingsMenuSection(R.string.settings_section_library, listOf(
                         SettingsMenuItem(Icons.Default.TravelExplore, stringResource(R.string.device_scan), "",
-                            "biblioteca escanear automáticamente dispositivo permiso archivos música buscar", { onPage("library-scan") }),
+                            "biblioteca escanear automáticamente dispositivo permiso archivos música buscar cortos pequeños duración tamaño tonos", { onPage("library-scan") }),
                         SettingsMenuItem(Icons.Default.Delete, stringResource(R.string.recently_deleted), "",
                             "biblioteca papelera eliminados restaurar", { onClose(); onLibrarySheet("deleted") }),
                         SettingsMenuItem(Icons.Default.VisibilityOff, stringResource(R.string.hidden_files), "",
-                            "biblioteca ocultos ocultar grabaciones notas de voz llamadas mostrar", { onClose(); onLibrarySheet("hidden") })
+                            "biblioteca ocultos ocultar grabaciones notas de voz llamadas mostrar cortos pequeños tonos", { onClose(); onLibrarySheet("hidden") }),
+                        SettingsMenuItem(Icons.Default.SettingsBackupRestore, stringResource(R.string.backup_title), "",
+                            "copia seguridad respaldo guardar restaurar exportar importar listas favoritas ajustes archivo",
+                            { onPage("backup") })
                     )),
                     SettingsMenuSection(R.string.settings_section_audio, listOf(
                         SettingsMenuItem(Icons.Default.Headphones, stringResource(R.string.settings_playback), "",
@@ -174,6 +177,7 @@ private data class SettingsMenuSection(val title: Int, val items: List<SettingsM
                         SettingsChoiceText(item.label, language == item.code) { onLanguage(item.code) }
                     }
                     "library-scan" -> LibraryScanSettings(store)
+                    "backup" -> BackupSettings()
                     // Temas y personalización: preview and three tabs; the theme lives in "Apariencia".
                     "custom", "theme" -> LookSettings(store, theme, onTheme)
                     "notifications" -> NotificationSettings(store)
@@ -227,6 +231,7 @@ private val legalPages = setOf("privacy", "terms", "licenses")
     "notifications" -> R.string.settings_section_notifications
     "immersive" -> R.string.immersive_screen
     "library-scan" -> R.string.device_scan
+    "backup" -> R.string.backup_title
     "audio-levels" -> R.string.audio_levels_title
     "playback" -> R.string.settings_playback; "audio-mode" -> R.string.audio_mode
     "video", "video-controls" -> R.string.video_settings

@@ -61,6 +61,8 @@ class MainActivity : ComponentActivity() {
         AudioDiagnostics.log(this, "MainActivity.onCreate", state = StonePlaybackService.diagnosticState(),
             includeSystemEffects = true)
         com.zirakusa.stone.nativeapp.playback.ExternalOpen.handle(this, intent)
+        com.zirakusa.stone.nativeapp.playback.ShuffleShortcut.publish(this)
+        com.zirakusa.stone.nativeapp.playback.ShuffleShortcut.reportIfUsed(this, intent)
         setContent {
             com.zirakusa.stone.nativeapp.ui.StoneApp(windowOrientation = windowOrientation)
         }
@@ -68,6 +70,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
+        com.zirakusa.stone.nativeapp.playback.ShuffleShortcut.reportIfUsed(this, intent)
         com.zirakusa.stone.nativeapp.playback.ExternalOpen.handle(this, intent)
     }
 
