@@ -14,7 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 
 /**
- * Whether the phone has internet, for «Sin conexión» (copy of familia › Connectivity). Stone declares
+ * Whether the phone has internet, for «Sin conexión». Stone Lite declares
  * ACCESS_NETWORK_STATE (a normal permission, no prompt); without it the answer is always «online», so the banner never
  * shows by mistake and nothing crashes.
  */

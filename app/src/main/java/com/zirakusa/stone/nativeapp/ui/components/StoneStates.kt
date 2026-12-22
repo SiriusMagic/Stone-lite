@@ -61,8 +61,8 @@ import com.zirakusa.stone.nativeapp.ui.system.rememberOnline
 import com.zirakusa.stone.nativeapp.ui.theme.StonePalette
 
 /*
- * «Estados y errores», Stone's copy of the family's shared states (familia › ui/States.kt, same API without the
- * Familia prefix), drawn with Stone's own palette so the accent follows Personalizado. Rules:
+ * «Estados y errores»: the shared states of every screen, drawn with Stone Lite's own palette so the accent follows
+ * Personalizado. Rules:
  *  - Empty: say what goes here and what to do, with the action as a button when there is one.
  *  - Loading: the silhouette of what is coming (StoneSkeleton…), not a lone spinner, when it takes more than a blink.
  *  - Field: the error under the field it belongs to, as soon as the person can fix it; never only in a toast.

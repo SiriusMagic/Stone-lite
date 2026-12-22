@@ -77,7 +77,7 @@ object AudioDiagnostics {
             ((streamVolume - streamMin) * 100f / (streamMax - streamMin)).roundToInt().coerceIn(0, 100)
         } else -1
         val player = state.player
-        val attributes = if (player == null) "ninguno" else "usage=media,content=music (AAudio del motor)"
+        val attributes = if (player == null) "ninguno" else "usage=media,content=music (ExoPlayer)"
         return AudioDiagnosticSnapshot(
             timestampMs = System.currentTimeMillis(),
             streamVolume = streamVolume,

@@ -67,7 +67,7 @@ class DeviceMediaScanner(private val context: Context) {
                 fun column(name: String) = cursor.getColumnIndex(name)
                 val genre = column("genre"); val path = column(pathColumn()); val marked = column("is_recording")
                 while (cursor.moveToNext()) {
-                    // Solo `.mmpt2`/`.mmpt5`: MP3, M4A, MP4… no entran en la biblioteca (son del convertidor).
+                    // Solo los formatos que Android decodifica (LibraryFormats); lo demás no entra en la biblioteca.
                     if (LibraryFormats.kindOf(text(2)) == null) continue
                     val uri = ContentUris.withAppendedId(collection, cursor.getLong(0))
                     val name = text(2).substringBeforeLast('.')

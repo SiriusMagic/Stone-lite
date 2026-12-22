@@ -13,7 +13,7 @@ object BackupRules {
 
     enum class Part { SETTINGS, PLAYLISTS, FAVORITES, STATS, LYRICS, HIDDEN, EQUALIZER }
 
-    private val excludedSettings = setOf("setting.convertSource", "setting.convertDestination", "setting.onboardingDone",
+    private val excludedSettings = setOf("setting.onboardingDone",
         "setting.mediaPermissionAsked", "setting.video.lastPreviewId")
 
     /** Which part [key] belongs to, or null when it never goes in a copy. */

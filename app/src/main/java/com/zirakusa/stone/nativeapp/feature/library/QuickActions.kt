@@ -13,7 +13,7 @@ data class QuickActionDefinition(val id: String, val label: String, val descript
 
 /**
  * "Herramientas rápidas": the sound modes, always in this order. ANC has its own button in the header
- * ([AncButton]); Diagnóstico, Temporizador and Modo MCP live only in Ajustes.
+ * ([AncButton]); Diagnóstico and Temporizador live only in Ajustes.
  */
 object QuickActionRegistry {
     val definitions = listOf(

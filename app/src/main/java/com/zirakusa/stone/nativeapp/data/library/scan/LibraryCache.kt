@@ -9,8 +9,8 @@ import java.io.File
 import java.security.MessageDigest
 
 /**
- * Disposable index only; user playlists and preferences must never live here. [VERSION] 2: solo `.mmpt2`/`.mmpt5`;
- * los índices anteriores (con MP3 o `.mpt4`) se descartan y el siguiente escaneo los rehace.
+ * Disposable index only; user playlists and preferences must never live here. A different [VERSION] discards the old
+ * index and the next scan rebuilds it.
  */
 class LibraryCache(context: Context) {
     companion object { const val VERSION = 2 }

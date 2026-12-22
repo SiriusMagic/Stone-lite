@@ -12,18 +12,6 @@ import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
 import java.security.MessageDigest
-import java.util.Locale
-
-/** Contenedor de un video de la biblioteca: Stone solo reproduce `.mmpt5`. */
-enum class VideoContainer(val extension: String) {
-    MMPT5("mmpt5"), OTHER("");
-
-    companion object {
-        fun fromUri(value: String): VideoContainer =
-            if (Uri.decode(value).substringBefore('?').substringAfterLast('.', "").lowercase(Locale.ROOT) == "mmpt5") MMPT5
-            else OTHER
-    }
-}
 
 data class VideoMetadataDraft(
     val title: String = "",
@@ -103,7 +91,6 @@ class VideoMetadataStore(context: Context) {
 
 data class VideoMetadataDocument(
     val draft: VideoMetadataDraft,
-    val container: VideoContainer,
     val nativeRead: Boolean,
     val nativeWriteAvailable: Boolean,
     val nativeFileWritten: Boolean,
@@ -168,8 +155,8 @@ class VideoArtworkStore(context: Context) {
 }
 
 /**
- * Ficha de un video para el editor: lo que trae el `.mmpt5` (leído por el motor) y, encima, lo que la persona
- * cambió, guardado en la base de datos de Stone. El archivo no se reescribe.
+ * Ficha de un video para el editor: lo que trae el archivo (leído con las APIs de Android) y, encima, lo que la
+ * persona cambió, guardado en la base de datos de Stone Lite. El archivo de video no se reescribe.
  */
 class VideoMetadataEditor(private val context: Context) {
     private val store = VideoMetadataStore(context)
@@ -190,7 +177,6 @@ class VideoMetadataEditor(private val context: Context) {
                 album = draft.album.ifBlank { native.album },
                 keywords = draft.keywords.ifBlank { native.keywords },
             ),
-            container = VideoContainer.fromUri(value),
             nativeRead = native.read,
             nativeWriteAvailable = false,
             nativeFileWritten = stored?.nativeFileWritten == true,
@@ -198,7 +184,7 @@ class VideoMetadataEditor(private val context: Context) {
     }
 
     fun save(value: String, draft: VideoMetadataDraft): VideoMetadataSaveResult {
-        // La ficha del `.mmpt5` aún no se reescribe: los cambios se guardan en Stone (sin tocar el archivo).
+        // Los videos no se reescriben: los cambios se guardan en Stone Lite (sin tocar el archivo).
         store.save(value, draft, nativeFileWritten = false)
         return VideoMetadataSaveResult(false, nativeFailureMessage = null)
     }

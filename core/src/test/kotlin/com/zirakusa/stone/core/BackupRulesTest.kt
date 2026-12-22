@@ -20,7 +20,7 @@ class BackupRulesTest {
     }
 
     @Test fun installSpecificThingsStayOut() {
-        assertNull(BackupRules.part("setting.convertDestination"))
+        assertFalse("a folder grant never travels", BackupRules.include("setting.folder", "content://tree/x"))
         assertNull(BackupRules.part("disposition.deleted"))
         assertNull(BackupRules.part("playback.queue"))
         assertNull(BackupRules.part("library.playlist.cover:custom-1"))

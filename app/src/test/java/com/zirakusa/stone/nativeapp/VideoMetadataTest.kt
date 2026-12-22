@@ -3,7 +3,6 @@ package com.zirakusa.stone.nativeapp
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.zirakusa.stone.core.Song
-import com.zirakusa.stone.nativeapp.data.library.tags.VideoContainer
 import com.zirakusa.stone.nativeapp.data.library.tags.VideoMetadataDraft
 import com.zirakusa.stone.nativeapp.data.library.tags.VideoMetadataStore
 import org.junit.Assert.assertEquals
@@ -29,12 +28,5 @@ class VideoMetadataTest {
         assertEquals("file:///private/cover.jpg", store.applyToSong(video).artworkUri)
         assertEquals("archivo", store.applyToSong(audio).title)
         assertEquals("Comentario", store.read(uri)?.draft?.description)
-    }
-
-    @Test fun onlyMmpt5IsAVideoContainerOfStone() {
-        assertEquals(VideoContainer.MMPT5, VideoContainer.fromUri("content://x/movie.mmpt5"))
-        assertEquals(VideoContainer.MMPT5, VideoContainer.fromUri("content://x/document/primary%3AMovies%2Fclip.MMPT5"))
-        assertEquals(VideoContainer.OTHER, VideoContainer.fromUri("content://x/movie.mp4"))
-        assertEquals(VideoContainer.OTHER, VideoContainer.fromUri("content://x/movie.mkv"))
     }
 }

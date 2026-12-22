@@ -107,14 +107,6 @@ class StoneSettingsStore(context: Context) {
         value.takeIf { it in setOf("grid", "list", "compact") } ?: "grid")
     fun setDeviceScan(value: Boolean) = db.setSetting("deviceScan", value.toString())
     fun setAutoRescan(value: Boolean) = db.setSetting("autoRescan", value.toString())
-    /** Ajustes › Convertidor: carpeta de origen y de destino (`content://` de árbol SAF), o vacío. */
-    fun convertSource() = db.setting("convertSource", "")
-    fun setConvertSource(uri: String) = db.setSetting("convertSource", uri)
-    fun convertDestination() = db.setting("convertDestination", "")
-    fun setConvertDestination(uri: String) = db.setSetting("convertDestination", uri)
-    /** «Convertir sin prisa»: una canción a la vez, con prioridad baja y pausas (apagado de fábrica). */
-    fun convertSlow() = db.setting("convertSlow", "false").toBoolean()
-    fun setConvertSlow(value: Boolean) = db.setSetting("convertSlow", value.toString())
     /** True once Stone asked for the media permission on first launch. */
     fun onboardingDone() = db.setting("onboardingDone", "false").toBoolean()
     fun setOnboardingDone() = db.setSetting("onboardingDone", "true")

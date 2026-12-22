@@ -13,7 +13,7 @@ class StoneEcoEngine(context: Context) {
         val output: String = "Desconocida",
         val usb: Boolean = false,
         val offloadAvailable: Boolean = false,
-        val strategy: String = "Motor de Stone"
+        val strategy: String = "ExoPlayer"
     )
 
     private val audioManager = context.getSystemService(AudioManager::class.java)
@@ -58,10 +58,10 @@ class StoneEcoEngine(context: Context) {
         val lowPower = !muted && mode.gain >= 1f && (mode == AudioMode.BATTERY || (mode == AudioMode.BALANCED &&
             (acceleration == HardwareAcceleration.FULL || acceleration == HardwareAcceleration.ADAPTIVE)))
         val strategy = when {
-            mode == AudioMode.BATTERY -> "Ahorro: motor de Stone sin efectos, salida AAudio de bajo consumo"
+            mode == AudioMode.BATTERY -> "Ahorro: ExoPlayer sin efectos, salida de bajo consumo"
             mode == AudioMode.SLEEPY -> "Dormilón: ganancia -20 dB (máximo 10 %) aplicada por software"
-            mode == AudioMode.HIFI -> "Alta fidelidad: PCM en coma flotante del motor y ruta activa del sistema"
-            else -> "Equilibrado: motor de Stone con sus efectos y ruta activa del sistema" +
+            mode == AudioMode.HIFI -> "Alta fidelidad: ExoPlayer y ruta activa del sistema"
+            else -> "Equilibrado: ExoPlayer con sus efectos y ruta activa del sistema" +
                 if (gaplessRequired) ", sin pausas" else ""
         }
         val output = inspectOutput()
