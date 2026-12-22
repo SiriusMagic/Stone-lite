@@ -15,8 +15,9 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `CoverDownloader.kt` (78) Downloads a cover image from the internet (https only) and returns it as a JPEG of at most 1600 px, ready to embed in a file.
 
 ## app/data/library/lyrics
+- `EmbeddedLyrics.kt` (47) Lyrics stored inside the song file (ID3 USLT, MP4 ©lyr, Vorbis/FLAC LYRICS), read with jaudiotagger only when the song is shown and only when the file
 - `LrcLibClient.kt` (66) Lyrics found online:
-- `LyricsIndex.kt` (53) Which songs have lyrics, for the "LETRAS" badge, the "Con letras" list and sorting.
+- `LyricsIndex.kt` (54) Which songs have lyrics, for the "LETRAS" badge, the "Con letras" list and sorting.
 - `LyricsMatcher.kt` (61) What to search for a song:
 - `LyricsOverrides.kt` (39) User-entered lyrics are durable data and intentionally live outside the disposable library cache.
 - `LyricsTextCleaner.kt` (27) Cleans lyrics copied from a web page:
@@ -36,13 +37,14 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `SongJson.kt` (59) Stable representation shared by the library cache and legacy app-private media index.
 
 ## app/data/library/tags
-- `AudioTagWriter.kt` (172) What the editor shows of a file:
-- `EditJournal.kt` (73) What a tag edit (fields and cover) replaced, so «Deshacer» can write it back.
-- `MediaFileIo.kt` (138) Acceso a archivos para el editor de etiquetas (`.mmpt2`):
+- `AudioTagWriter.kt` (194) What the editor shows of a file:
+- `EditJournal.kt` (83) What a tag edit (fields and cover) replaced, so «Deshacer» can write it back.
+- `MediaFileIo.kt` (149) Acceso a archivos para el editor de etiquetas:
+- `SafeFileReplace.kt` (156) Replaces the bytes of a person's music file without ever leaving it broken (a tag edit or its undo):
 - `TagSuggestions.kt` (34) A possible set of tags for a song, with how sure Stone is that it is the same song (0-1).
 - `TagWriteConsent.kt` (20) Who confirms a tag edit before the file changes.
 - `TitleCleaner.kt` (43) Leaves only the real song title in names copied from YouTube and similar sites:
-- `VideoMetadata.kt` (229) Contenedor de un video de la biblioteca:
+- `VideoMetadata.kt` (215) Comma separated keywords, stored as the MP4 `keyw` tag.
 
 ## app/data/library/user
 - `LibraryUserStore.kt` (78) Manual order (drag in the list):
@@ -59,17 +61,17 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `CrashLog.kt` (43) Keeps the last crash on the phone ("Stone se detuvo"), so it can be read and sent from Ajustes › Diagnóstico.
 - `LookImages.kt` (42) Private copies of images chosen in Personalizado (background, avatar, shortcut icon).
 - `PlaybackDataStore.kt` (52) Optional extracted cover used to rebuild system media artwork after restart.
-- `StoneBackup.kt` (86) Local copy of the person's data (Ajustes › Copia de seguridad):
+- `StoneBackup.kt` (96) Local copy of the person's data (Ajustes › Copia de seguridad):
 - `StoneDatabase.kt` (99) Versioned source of truth for user-created Stone data.
 - `StoneLanguages.kt` (83) Languages with a complete translation in res/values-xx (Spanish, res/values, is the default), named in their own language and in the order of Android'
-- `StoneSettings.kt` (148) Last custom duration chosen in the sleep timer (minutes).
+- `StoneSettings.kt` (140) Last custom duration chosen in the sleep timer (minutes).
 
 ## app/feature/library
 - `FolderLabel.kt` (10) Nombre corto de una carpeta elegida con el selector de Android (p.
 - `LibraryOrdering.kt` (60) Ascending:
 - `LibraryScreen.kt` (263) Folds the search bar while the list moves down and brings it back when it moves up (or is pulled at the top).
 - `LibraryViewModel.kt` (236) Leyendo el índice guardado al abrir Stone:
-- `LibraryViewState.kt` (17) Library order shared by the sort sheet and automation (MCP mode), so both stay in sync.
+- `LibraryViewState.kt` (17) Library order shared by the sort sheet and the library, so both stay in sync.
 - `QuickActions.kt` (32) "Herramientas rápidas":
 
 ## app/feature/library/components
@@ -132,9 +134,9 @@ si es grande, busca con grep la función antes de leerlo entero.
 ## app/feature/player/lyrics
 - `LyricPhrase.kt` (45) One phrase on a single line, left aligned (or centred, in the player's glass pill).
 - `LyricsAutoSearch.kt` (77) "Buscar automáticamente":
-- `LyricsClock.kt` (90) The song's lyrics:
+- `LyricsClock.kt` (97) The song's lyrics:
 - `LyricsSearchBrowser.kt` (128) Search engines offered as chips;
-- `LyricsSheet.kt` (224)
+- `LyricsSheet.kt` (245)
 - `LyricsWebExtractor.kt` (60) Finds the lyrics on the page open in the lyrics browser.
 - `PlayerLyricChip.kt` (86) Compact lyric window under the player controls:
 
@@ -150,26 +152,27 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `AudioTagEditorSheet.kt` (184) «Editar etiquetas» of a song (MP3, M4A, FLAC, OGG):
 - `MediaWriteGate.kt` (35) Runs a write action on a media file, first asking Android for write consent when the file comes from the device-wide MediaStore index (Android 11+).
 - `TagEditorParts.kt` (101) Full-screen editor frame:
+- `TagSafetyHost.kt` (68) When the app starts:
 - `TagSuggestDialog.kt` (91) Results of "Completar etiquetas":
 - `VideoTagEditorSheet.kt` (163) "Editar información de video":
 
 ## app/feature/player/video
 - `LandscapeVideoChrome.kt` (162) Which right-hand panel is open over the landscape video.
-- `LandscapeVideoPreviewPanel.kt` (297) Video-specific preview used by the horizontal library layout.
+- `LandscapeVideoPreviewPanel.kt` (299) Video-specific preview used by the horizontal library layout.
 - `PortraitVideoChrome.kt` (119) Portrait video controls:
-- `StoneVideoView.kt` (102) Donde el motor pinta el video:
+- `StoneVideoView.kt` (109) Donde el motor pinta el video:
 - `VideoControlPreferences.kt` (77) Secondary actions that can be shown below a video preview or player.
 - `VideoControlRow.kt` (98) Renders the user-configurable secondary video actions in their saved order.
 - `VideoGestures.kt` (221) Handles vertical brightness/volume adjustments and horizontal track changes.
-- `VideoOptionsSheet.kt` (127) Video ⋮ menu.
+- `VideoOptionsSheet.kt` (129) Video ⋮ menu.
 - `VideoPlayers.kt` (82) Controls stay visible;
-- `VideoPreferences.kt` (64) How the video is fitted inside its available bounds.
+- `VideoPreferences.kt` (79) How the video is fitted inside its available bounds.
 - `VideoSidePanels.kt` (146) ⋮ menu of the landscape video:
 - `VideoTimeline.kt` (178) The frame under the thumb while the seek bar is dragged.
 
 ## app/feature/settings
 - `AudioLevelSettings.kt` (115) The «in range» green of the loudness readings.
-- `BackupHost.kt` (114) Which of the two buttons of Ajustes › Copia de seguridad was tapped;
+- `BackupHost.kt` (118) Which of the two buttons of Ajustes › Copia de seguridad was tapped;
 - `LegalScreens.kt` (59) Where "Calificarnos" sends people until Stone is on Google Play.
 - `LibraryScanSettings.kt` (63) Whole-device scanning (MediaStore + permission) and automatic rescans on open.
 - `NotificationSettings.kt` (109) Ajustes › Notificaciones, in one place:
@@ -201,7 +204,7 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `ThemeExtras.kt` (58) Top of "Temas y personalización":
 
 ## app/playback
-- `ExternalOpen.kt` (59) «Abrir con Stone» from another app (Luma, a file manager):
+- `ExternalOpen.kt` (55) «Abrir con Stone» from another app (Luma, a file manager):
 - `ShuffleShortcut.kt` (43) «Mezclar todo» in the launcher's long-press menu on Stone's icon:
 - `StonePlaybackService.kt` (442) Sole owner of playback:
 - `StoneWidgetProvider.kt` (135) Home-screen player (4×2):
@@ -237,7 +240,7 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `StoneMediaSession.kt` (162) La cara de Stone hacia el sistema, sin Media3:
 
 ## app/ui
-- `StoneApp.kt` (512) Mini player button:
+- `StoneApp.kt` (508) Mini player button:
 
 ## app/ui/components
 - `BurstHeart.kt` (133) Un corazoncito del estallido:
@@ -252,7 +255,7 @@ si es grande, busca con grep la función antes de leerlo entero.
 ## app/ui/system
 - `ImmersiveSystemBarsController.kt` (416) The single owner of system-bar visibility for Stone's Activity and Compose dialog windows.
 - `ShakeDetector.kt` (53) Detects a deliberate shake from linear acceleration, not from the constant pull of gravity.
-- `StoneConnectivity.kt` (58) Whether the phone has internet, for «Sin conexión» (copy of familia › Connectivity).
+- `StoneConnectivity.kt` (58) Whether the phone has internet, for «Sin conexión».
 - `VolumeOverlay.kt` (110) Compact volume card.
 
 ## app/ui/theme
@@ -264,16 +267,17 @@ si es grande, busca con grep la función antes de leerlo entero.
 ## core/
 - `AudioTags.kt` (88) «Editar etiquetas» of a song (owner's decision, 1.0.0):
 - `BackupRules.kt` (40) What a local copy (Ajustes › Copia de seguridad) carries:
-- `EqualizerPresets.kt` (55) Stone Lite's own equalizer presets (since 1.0.0), for the 10 bars of the screen:
+- `EqualizerPresets.kt` (56) Stone Lite's own equalizer presets (since 1.0.0), for the 10 bars of the screen:
 - `GenreOrder.kt` (37) The «Géneros» grid:
 - `Hidden.kt` (24) What the library shows.
 - `HomeLayout.kt` (39) Pure window policy:
 - `Language.kt` (25) The language of a song, from its tag:
 - `LyricTimeline.kt` (33) Where playback is inside the lyrics:
 - `Lyrics.kt` (106) One word of an enhanced LRC line (`<mm:ss.xx>word`);
+- `LyricsFile.kt` (31) A loose lyrics file (`.lrc` or `.txt`) the person picks with Android's file picker, read as text for the lyrics editor.
 - `PlaylistMoves.kt` (21) Manual order of a playlist (drag in the list, or `playlist_reorder`).
 - `Recordings.kt` (31) Voice recordings, call recordings and voice notes that Android indexes as audio:
 - `RefreshPolicy.kt` (21) Event-triggered only.
 - `ScanFilter.kt` (23) Ajustes › Escanear › «Ocultar audios cortos o pequeños»:
 - `Song.kt` (32) Optional artwork extracted from a Stone package.
-- `VoicePlay.kt` (82) What to play when an assistant asks:
+- `VoicePlay.kt` (32) What to play for Android's standard «play from search» order (which the «Mezclar todo» shortcut also uses):
