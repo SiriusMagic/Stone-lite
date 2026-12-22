@@ -117,8 +117,15 @@ class AudioTagWriter(context: Context) {
     companion object {
         const val MAX_COVER_BYTES = 2 * 1024 * 1024
 
-        /** Copies left in the cache by a save the app could not finish (the original is safe: see [SafeFileReplace]). */
-        fun clearLeftovers(context: Context) { File(context.cacheDir, "tag-edit").deleteRecursively() }
+        private val leftoversCleared = java.util.concurrent.atomic.AtomicBoolean(false)
+
+        /**
+         * Copies left in the cache by a save the app could not finish (the original is safe: see [SafeFileReplace]).
+         * Only once per process, at the first start, so a recreated screen never deletes the copy of a running save.
+         */
+        fun clearLeftovers(context: Context) {
+            if (leftoversCleared.compareAndSet(false, true)) File(context.cacheDir, "tag-edit").deleteRecursively()
+        }
 
         /** Tag field ↔ jaudiotagger key. The track goes in two keys («3/12» → TRACK 3, TRACK_TOTAL 12). */
         val keys: Map<TagField, FieldKey> = mapOf(

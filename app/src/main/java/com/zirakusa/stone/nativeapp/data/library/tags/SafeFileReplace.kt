@@ -39,9 +39,28 @@ class SafeFileReplace(private val folder: File, private val freeBytes: () -> Lon
 
     data class Pending(val id: String, val key: String, val backup: File, val oldHash: String, val newHash: String)
 
-    /** Puts [replacement] in place of [target]'s bytes, or leaves the original exactly as it was. */
-    fun replace(target: Target, replacement: File) {
+    /** What [recover] did with an interrupted save. */
+    enum class Recovery {
+        /** The backup was put back. */
+        RESTORED,
+        /** The file already held the old or the new bytes; only the leftovers were cleared. */
+        ALREADY_GOOD,
+        /** Nothing to do: the save finished meanwhile (its marker is gone). */
+        GONE,
+        /** The marker is there but its backup is not; nothing was touched. */
+        NO_BACKUP,
+    }
+
+    /**
+     * Puts [replacement] in place of [target]'s bytes, or leaves the original exactly as it was. Holds the
+     * process-wide [LOCK] the whole time, so a recovery (e.g. after the screen is recreated) never runs during a save.
+     * An earlier interrupted save of the same file is finished first; if that fails, this save is refused.
+     */
+    fun replace(target: Target, replacement: File) = synchronized(LOCK) {
         folder.mkdirs()
+        pending().filter { it.key == target.key }.forEach { earlier ->
+            if (recover(earlier, target) == Recovery.NO_BACKUP) throw IOException("An earlier save of this file is unfinished")
+        }
         val id = UUID.randomUUID().toString()
         val backup = File(folder, "$id.bak")
         val expected = replacement.length()
@@ -79,17 +98,18 @@ class SafeFileReplace(private val folder: File, private val freeBytes: () -> Lon
 
     /**
      * Finishes an interrupted save: if the file already holds the new bytes or the old ones, nothing is written;
-     * otherwise the backup goes back. The backup is deleted only once the file is good. Returns true when it was
-     * restored (or found good); false when the backup is missing.
+     * otherwise the backup goes back. The backup is deleted only once the file is good. Runs under [LOCK] and
+     * re-checks the marker there: a save that was still running when [entry] was listed has finished by then.
      */
-    fun recover(entry: Pending, target: Target): Boolean {
+    fun recover(entry: Pending, target: Target): Recovery = synchronized(LOCK) {
         val marker = File(folder, "${entry.id}.pending")
+        if (!marker.exists()) return Recovery.GONE
         val now = runCatching { target.read().use(::sha256) }.getOrNull()
-        if (now == entry.newHash || now == entry.oldHash) { forget(marker, entry.backup); return true }
-        if (!entry.backup.exists()) return false
+        if (now == entry.newHash || now == entry.oldHash) { forget(marker, entry.backup); return Recovery.ALREADY_GOOD }
+        if (!entry.backup.exists()) return Recovery.NO_BACKUP
         restore(target, entry.backup, entry.oldHash)
         forget(marker, entry.backup)
-        return true
+        Recovery.RESTORED
     }
 
     private fun restore(target: Target, backup: File, hash: String) {
@@ -123,6 +143,8 @@ class SafeFileReplace(private val folder: File, private val freeBytes: () -> Lon
     private fun forget(marker: File, backup: File) { marker.delete(); backup.delete() }
 
     companion object {
+        /** One lock for the whole process: every instance on the same folder shares it. */
+        private val LOCK = Any()
         private const val BUFFER = 64 * 1024
         /** Room kept free on top of the backup, so the phone is never filled to the last byte. */
         const val MARGIN = 8L * 1024 * 1024

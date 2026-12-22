@@ -87,7 +87,7 @@ class SafeFileReplaceTest {
         assertTrue("backup and marker survive", leftovers().any { it.endsWith(".pending") } && leftovers().any { it.endsWith(".bak") })
         val restart = safety()                                                          // a new process
         val pending = restart.pending().single()
-        assertTrue(restart.recover(pending, FaultyTarget(Fail.NONE)))
+        assertEquals(SafeFileReplace.Recovery.RESTORED, restart.recover(pending, FaultyTarget(Fail.NONE)))
         assertArrayEquals(original, song.readBytes())
         assertEquals(emptyList<String>(), leftovers())
     }
@@ -101,7 +101,7 @@ class SafeFileReplaceTest {
             })
         }
         assertEquals("nothing is thrown away until the file is good", 2, leftovers().size)
-        assertTrue(restart.recover(restart.pending().single(), FaultyTarget(Fail.NONE)))     // access given again
+        assertEquals(SafeFileReplace.Recovery.RESTORED, restart.recover(restart.pending().single(), FaultyTarget(Fail.NONE)))
         assertArrayEquals(original, song.readBytes())
     }
 
@@ -109,7 +109,7 @@ class SafeFileReplaceTest {
         assertThrows(ProcessDeath::class.java) { safety().replace(FaultyTarget(Fail.DEATH), replacement) }
         song.writeBytes(edited)                                // as if the write completed just before the app died
         val restart = safety()
-        assertTrue(restart.recover(restart.pending().single(), FaultyTarget(Fail.NONE)))
+        assertEquals(SafeFileReplace.Recovery.ALREADY_GOOD, restart.recover(restart.pending().single(), FaultyTarget(Fail.NONE)))
         assertArrayEquals(edited, song.readBytes())
         assertEquals(emptyList<String>(), leftovers())
     }
@@ -118,5 +118,62 @@ class SafeFileReplaceTest {
         assertThrows(SafeFileReplace.NotEnoughSpace::class.java) { safety(free = 1_000).replace(FaultyTarget(Fail.NONE), replacement) }
         assertArrayEquals(original, song.readBytes())
         assertEquals(emptyList<String>(), leftovers())
+    }
+
+    /**
+     * The screen is recreated while a save is still writing: the start-up recovery (another instance, another
+     * thread) waits for the save, then finds its marker gone and touches nothing. The file ends up complete and new.
+     */
+    @Test fun aRecoveryDuringASaveWaitsAndLeavesTheSaveAlone() {
+        val paused = java.util.concurrent.CountDownLatch(1)
+        val resume = java.util.concurrent.CountDownLatch(1)
+        val slow = object : SafeFileReplace.Target by FaultyTarget(Fail.NONE) {
+            override fun open(): SafeFileReplace.Sink {
+                val file = RandomAccessFile(song, "rw")
+                var written = 0L
+                return object : SafeFileReplace.Sink {
+                    override fun write(bytes: ByteArray, length: Int) {
+                        if (written > 100_000 && paused.count > 0) { paused.countDown(); resume.await() }
+                        file.write(bytes, 0, length); written += length
+                    }
+                    override fun truncate(size: Long) = file.setLength(size)
+                    override fun sync() = file.fd.sync()
+                    override fun close() = file.close()
+                }
+            }
+        }
+        var saveError: Throwable? = null
+        val save = Thread { runCatching { safety().replace(slow, replacement) }.onFailure { saveError = it } }.apply { start() }
+        assertTrue(paused.await(10, java.util.concurrent.TimeUnit.SECONDS))
+        val other = safety()
+        val live = other.pending().single()                                     // the running save's marker
+        var result: SafeFileReplace.Recovery? = null
+        val recovery = Thread { result = other.recover(live, FaultyTarget(Fail.NONE)) }.apply { start() }
+        val until = System.currentTimeMillis() + 10_000
+        while (recovery.state != Thread.State.BLOCKED && System.currentTimeMillis() < until) Thread.sleep(5)
+        assertEquals("the recovery waits for the save", Thread.State.BLOCKED, recovery.state)
+        resume.countDown()
+        save.join(10_000); recovery.join(10_000)
+        assertEquals(null, saveError)
+        assertEquals(SafeFileReplace.Recovery.GONE, result)
+        assertArrayEquals(edited, song.readBytes())
+        assertEquals(emptyList<String>(), leftovers())
+    }
+
+    /** A save of a file with an unfinished earlier save finishes that one first, then writes. */
+    @Test fun anEarlierInterruptedSaveIsFinishedBeforeANewOne() {
+        assertThrows(ProcessDeath::class.java) { safety().replace(FaultyTarget(Fail.DEATH), replacement) }
+        safety().replace(FaultyTarget(Fail.NONE), replacement)
+        assertArrayEquals(edited, song.readBytes())
+        assertEquals(emptyList<String>(), leftovers())
+    }
+
+    /** If the earlier save cannot be finished (its backup is gone), the new save is refused and nothing is touched. */
+    @Test fun aSaveIsRefusedWhileAnEarlierOneCannotBeFinished() {
+        assertThrows(ProcessDeath::class.java) { safety().replace(FaultyTarget(Fail.DEATH), replacement) }
+        folder.listFiles()!!.filter { it.name.endsWith(".bak") }.forEach { it.delete() }
+        val broken = song.readBytes()
+        assertThrows(IOException::class.java) { safety().replace(FaultyTarget(Fail.NONE), replacement) }
+        assertArrayEquals(broken, song.readBytes())
     }
 }

@@ -22,8 +22,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * When the app starts: clears copies a tag edit left in the cache and finishes any save the app could not finish
- * (it died while writing). The file goes back to how it was; if Android took the write access away, the person is
+ * When the app starts: clears copies a tag edit left in the cache (once per process) and finishes any save the app
+ * could not finish (it died while writing). It runs again when the screen is recreated; [SafeFileReplace]'s lock
+ * makes it wait for a save in progress, and a marker gone by then is left alone. The file goes back to how it was; if Android took the write access away, the person is
  * asked for it again. A backup is never deleted until its file is good, so «Más tarde» just asks again next time.
  */
 @Composable fun TagSafetyHost() {
@@ -36,7 +37,12 @@ import kotlinx.coroutines.withContext
         var fixed = 0
         val blocked = withContext(Dispatchers.IO) {
             safety.pending().firstNotNullOfOrNull { entry ->
-                runCatching { if (safety.recover(entry, MediaFileIo.target(context, entry.key.toUri()))) fixed++; null }
+                runCatching {
+                    // GONE: a save still running when listed has finished meanwhile; nothing to tell.
+                    if (safety.recover(entry, MediaFileIo.target(context, entry.key.toUri())) ==
+                        SafeFileReplace.Recovery.RESTORED) fixed++
+                    null
+                }
                     .getOrElse { if (it is SecurityException) entry else null }
             }
         }
