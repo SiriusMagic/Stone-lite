@@ -576,4 +576,11 @@
     <string name="tags_error_long">Çox uzundur.</string>
     <string name="tags_error_year">İli dörd rəqəmlə yazın.</string>
     <string name="tags_error_track">1-dən 999-a qədər rəqəm və ya 3/12.</string>
+    <string name="lyrics_import_file">.lrc və ya .txt faylı idxal et</string>
+    <string name="lyrics_import_failed">Bu faylda oxunaqlı söz yoxdur</string>
+    <string name="tags_recovered">Yarımçıq qalan teq redaktəsindən sonra fayl əvvəlki halına qaytarıldı.</string>
+    <string name="tags_recover_title">Teq redaktəsi yarımçıq qaldı</string>
+    <string name="tags_recover_message">Stone Lite faylı əvvəlki halına qaytarmaq üçün icazə istəyir. Mahnı seçilmiş qovluqdandırsa, onu Ayarlarda yenidən seçin.</string>
+    <string name="tags_recover_allow">İcazə ver</string>
+    <string name="tags_recover_later">Sonra</string>
 </resources>

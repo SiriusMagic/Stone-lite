@@ -12,7 +12,7 @@ import org.jaudiotagger.audio.AudioFileIO
 import org.jaudiotagger.tag.FieldKey
 import org.jaudiotagger.tag.Tag
 import org.jaudiotagger.tag.TagOptionSingleton
-import org.jaudiotagger.tag.images.ArtworkFactory
+import org.jaudiotagger.tag.images.AndroidArtwork
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -50,18 +50,22 @@ class AudioTagWriter(context: Context) {
         AudioTagDocument(tag?.let(::tagsOf) ?: AudioTags(), tag?.firstArtwork?.binaryData)
     }
 
-    /** Writes [after], keeping a backup of what it replaces. Returns the backup id (for «Deshacer»). */
+    /**
+     * Writes [after]. The undo entry is recorded only once the file was written and checked; a crash in between is
+     * covered by [SafeFileReplace]. A previous cover over [MAX_COVER_BYTES] is not kept: «Deshacer» then restores the
+     * fields only. Returns the entry id (for «Deshacer»).
+     */
     fun write(songId: String, uri: String, after: AudioTags, cover: CoverChange): String {
         val before = read(uri)
         val fields = AudioTagRules.changed(before.tags, after)
         check(fields.isNotEmpty() || cover != CoverChange.Keep) { "Nothing to save" }
-        val id = UUID.randomUUID().toString()
-        val coverChanged = cover != CoverChange.Keep
-        journal.add(EditBackup(id, System.currentTimeMillis(), id, songId, uri, before.tags[TagField.TITLE], "audio",
-            JSONObject(AudioTagRules.undo(before.tags, after).toMap().filterKeys { key ->
-                TagField.fromKey(key) in fields }), coverChanged,
-            if (coverChanged) before.cover?.let { journal.saveCover(id, it) } else null))
         apply(uri, AudioTags(after.normalized().values.filterKeys { it in fields }), cover)
+        val id = UUID.randomUUID().toString()
+        val oldCover = before.cover?.takeIf { it.size <= MAX_COVER_BYTES }
+        val coverUndoable = cover != CoverChange.Keep && (before.cover == null || oldCover != null)
+        journal.add(EditBackup(id, System.currentTimeMillis(), id, songId, uri, before.tags[TagField.TITLE], "audio",
+            JSONObject(AudioTagRules.undo(before.tags, after).values.mapKeys { it.key.key }), coverUndoable,
+            if (coverUndoable) oldCover?.let { journal.saveCover(id, it) } else null))
         return id
     }
 
@@ -89,9 +93,7 @@ class AudioTagWriter(context: Context) {
             CoverChange.Remove -> tag.deleteArtworkField()
             is CoverChange.Set -> {
                 tag.deleteArtworkField()
-                tag.setField(ArtworkFactory.getNew().apply {
-                    binaryData = cover.bytes; mimeType = cover.mime; pictureType = 3 // front cover
-                })
+                tag.setField(CoverArtwork(cover.bytes, cover.mime))
             }
         }
         audio.commit()
@@ -113,6 +115,11 @@ class AudioTagWriter(context: Context) {
     }
 
     companion object {
+        const val MAX_COVER_BYTES = 2 * 1024 * 1024
+
+        /** Copies left in the cache by a save the app could not finish (the original is safe: see [SafeFileReplace]). */
+        fun clearLeftovers(context: Context) { File(context.cacheDir, "tag-edit").deleteRecursively() }
+
         /** Tag field ↔ jaudiotagger key. The track goes in two keys («3/12» → TRACK 3, TRACK_TOTAL 12). */
         val keys: Map<TagField, FieldKey> = mapOf(
             TagField.TITLE to FieldKey.TITLE, TagField.ARTIST to FieldKey.ARTIST, TagField.ALBUM to FieldKey.ALBUM,
@@ -167,5 +174,20 @@ class AudioTagWriter(context: Context) {
                 (bitmap.height * scale).toInt().coerceAtLeast(1)) else bitmap
             return ByteArrayOutputStream().use { out -> sized.compress(Bitmap.CompressFormat.JPEG, 90, out); out.toByteArray() }
         }
+    }
+}
+
+/**
+ * Front cover for jaudiotagger. FLAC and OGG store the picture size, which the library's Android artwork cannot
+ * measure (it throws); the size is read here with Android's decoder (bounds only, the picture is not decoded).
+ */
+internal class CoverArtwork(bytes: ByteArray, mime: String) : AndroidArtwork() {
+    init { binaryData = bytes; mimeType = mime; pictureType = 3 }
+
+    override fun setImageFromData(): Boolean {
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        android.graphics.BitmapFactory.decodeByteArray(binaryData, 0, binaryData.size, bounds)
+        width = bounds.outWidth.coerceAtLeast(0); height = bounds.outHeight.coerceAtLeast(0)
+        return true
     }
 }

@@ -576,4 +576,11 @@
     <string name="tags_error_long">Πολύ μεγάλο.</string>
     <string name="tags_error_year">Εισαγάγετε το έτος με τέσσερα ψηφία.</string>
     <string name="tags_error_track">Αριθμός από 1 έως 999 ή 3/12.</string>
+    <string name="lyrics_import_file">Εισαγωγή αρχείου .lrc ή .txt</string>
+    <string name="lyrics_import_failed">Αυτό το αρχείο δεν έχει αναγνώσιμους στίχους</string>
+    <string name="tags_recovered">Ένα αρχείο επανήλθε όπως ήταν μετά από διακοπείσα επεξεργασία ετικετών.</string>
+    <string name="tags_recover_title">Η επεξεργασία ετικετών διακόπηκε</string>
+    <string name="tags_recover_message">Το Stone Lite χρειάζεται άδεια για να επαναφέρει το αρχείο όπως ήταν. Αν το τραγούδι είναι από επιλεγμένο φάκελο, επιλέξτε τον ξανά στις Ρυθμίσεις.</string>
+    <string name="tags_recover_allow">Να επιτρέπεται</string>
+    <string name="tags_recover_later">Αργότερα</string>
 </resources>

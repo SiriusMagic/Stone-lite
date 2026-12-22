@@ -576,4 +576,11 @@
     <string name="tags_error_long">Príliš dlhé.</string>
     <string name="tags_error_year">Zadajte rok štyrmi číslicami.</string>
     <string name="tags_error_track">Číslo od 1 do 999 alebo 3/12.</string>
+    <string name="lyrics_import_file">Importovať súbor .lrc alebo .txt</string>
+    <string name="lyrics_import_failed">Tento súbor neobsahuje čitateľný text</string>
+    <string name="tags_recovered">Súbor bol po prerušenej úprave značiek vrátený do pôvodného stavu.</string>
+    <string name="tags_recover_title">Úprava značiek prerušená</string>
+    <string name="tags_recover_message">Stone Lite potrebuje povolenie vrátiť súbor do pôvodného stavu. Ak je skladba z vybraného priečinka, vyberte ho znova v Nastaveniach.</string>
+    <string name="tags_recover_allow">Povoliť</string>
+    <string name="tags_recover_later">Neskôr</string>
 </resources>

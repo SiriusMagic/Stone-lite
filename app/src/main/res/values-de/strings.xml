@@ -579,4 +579,11 @@
     <string name="tags_error_long">Zu lang.</string>
     <string name="tags_error_year">Gib das Jahr mit vier Ziffern ein.</string>
     <string name="tags_error_track">Eine Zahl von 1 bis 999 oder 3/12.</string>
+    <string name="lyrics_import_file">.lrc- oder .txt-Datei importieren</string>
+    <string name="lyrics_import_failed">Diese Datei enthält keinen lesbaren Songtext</string>
+    <string name="tags_recovered">Eine Datei wurde nach einer unterbrochenen Tag-Bearbeitung wiederhergestellt.</string>
+    <string name="tags_recover_title">Tag-Bearbeitung unterbrochen</string>
+    <string name="tags_recover_message">Stone Lite braucht eine Berechtigung, um die Datei wiederherzustellen. Stammt der Titel aus einem gewählten Ordner, wähle ihn in den Einstellungen erneut.</string>
+    <string name="tags_recover_allow">Erlauben</string>
+    <string name="tags_recover_later">Später</string>
 </resources>

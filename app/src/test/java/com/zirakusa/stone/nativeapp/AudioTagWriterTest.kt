@@ -37,6 +37,8 @@ class AudioTagWriterTest {
     }
 
     @Before fun setUp() {
+        // Robolectric reports a full disk unless told otherwise: 1 GB free for the safe copy.
+        org.robolectric.shadows.ShadowStatFs.registerStats(context.filesDir, 262_144, 262_144, 262_144)
         StoneDatabase.get(context).clearAll()
         audio = silentMp3()
         file = File(context.cacheDir, "song.mp3").apply { writeBytes(audio) }
@@ -102,5 +104,66 @@ class AudioTagWriterTest {
         assertEquals(com.zirakusa.stone.nativeapp.data.library.tags.TagWriteConsent.Route.UNAVAILABLE, c.route(fromMediaStore = true, sdk = 29))
         assertEquals(com.zirakusa.stone.nativeapp.data.library.tags.TagWriteConsent.Route.APP_DIALOG, c.route(fromMediaStore = false, sdk = 26))
         assertEquals(com.zirakusa.stone.nativeapp.data.library.tags.TagWriteConsent.Route.APP_DIALOG, c.route(fromMediaStore = false, sdk = 35))
+    }
+
+    /** Lyrics stored inside the file are read in place (no copy), only for formats jaudiotagger handles. */
+    @Test fun embeddedLyricsAreRead() {
+        AudioTagWriter.configure()
+        val audio = org.jaudiotagger.audio.AudioFileIO.read(file)
+        audio.tagOrCreateAndSetDefault.setField(org.jaudiotagger.tag.FieldKey.LYRICS, "Primera línea\r\nSegunda")
+        audio.commit()
+        assertEquals("Primera línea\nSegunda", com.zirakusa.stone.nativeapp.data.library.lyrics.EmbeddedLyrics.readFile(file))
+        val wav = File(context.cacheDir, "x.wav").apply { writeBytes(ByteArray(10)) }
+        assertNull(com.zirakusa.stone.nativeapp.data.library.lyrics.EmbeddedLyrics.readFile(wav))
+    }
+
+    /** The undo journal keeps at most its disk budget of previous covers; the newest entry always stays. */
+    @Test fun theUndoJournalStaysWithinItsDiskBudget() {
+        val journal = com.zirakusa.stone.nativeapp.data.library.tags.EditJournal(context)
+        val cover = ByteArray(AudioTagWriter.MAX_COVER_BYTES)
+        repeat(15) { i ->
+            val id = "e$i"
+            journal.add(com.zirakusa.stone.nativeapp.data.library.tags.EditBackup(id, i.toLong(), id, "s", uri, "t", "audio",
+                org.json.JSONObject(), true, journal.saveCover(id, cover)))
+        }
+        val kept = journal.list()
+        assertEquals("e14", kept.first().id)
+        assertTrue(kept.size < 15)
+        assertTrue(journal.diskBytes() <= com.zirakusa.stone.nativeapp.data.library.tags.EditJournal.MAX_DISK_BYTES + cover.size)
+    }
+
+    /**
+     * M4A, FLAC and OGG (tiny silent files made with ffmpeg, in test resources): every field and the cover round-trip,
+     * the audio keeps its length and rate, and «Deshacer» brings the empty tags back.
+     */
+    @Test fun m4aFlacAndOggRoundTrip() {
+        listOf("m4a", "flac", "ogg").forEach { ext ->
+            val f = File(context.cacheDir, "fixture.$ext")
+            f.outputStream().use { out -> javaClass.getResourceAsStream("/tags/silence.$ext")!!.use { it.copyTo(out) } }
+            val u = "file://${f.absolutePath}"
+            AudioTagWriter.configure()
+            val header = org.jaudiotagger.audio.AudioFileIO.read(f).audioHeader
+            val length = header.preciseTrackLength; val rate = header.sampleRateAsNumber
+            val tail = f.readBytes().takeLast(200)
+            val writer = AudioTagWriter(context)
+            val jpeg = javaClass.getResourceAsStream("/tags/cover.jpg")!!.use { it.readBytes() }
+            writer.write("local:$u", u, tags(TagField.TITLE to "Luz", TagField.ARTIST to "Ana", TagField.ALBUM to "Día",
+                TagField.ALBUM_ARTIST to "Varios", TagField.GENRE to "Folk", TagField.YEAR to "1998",
+                TagField.TRACK to "3/12"), CoverChange.Set(jpeg, "image/jpeg"))
+            val read = writer.read(u)
+            TagField.entries.forEach { field ->
+                assertEquals("$ext $field", mapOf(TagField.TITLE to "Luz", TagField.ARTIST to "Ana", TagField.ALBUM to "Día",
+                    TagField.ALBUM_ARTIST to "Varios", TagField.GENRE to "Folk", TagField.YEAR to "1998",
+                    TagField.TRACK to "3/12")[field], read.tags[field])
+            }
+            assertArrayEquals(ext, jpeg, read.cover)
+            val after = org.jaudiotagger.audio.AudioFileIO.read(f).audioHeader
+            assertEquals(ext, length, after.preciseTrackLength, 0.0)
+            assertEquals(ext, rate, after.sampleRateAsNumber)
+            if (ext == "flac") assertEquals("the FLAC frames are copied as they were", tail, f.readBytes().takeLast(200))
+            writer.undo(writer.lastEdit(u)!!)
+            assertEquals(ext, "", writer.read(u).tags[TagField.TITLE])
+            assertNull(ext, writer.read(u).cover)
+        }
     }
 }

@@ -576,4 +576,11 @@
     <string name="tags_error_long">長すぎます。</string>
     <string name="tags_error_year">年を4桁で入力してください。</string>
     <string name="tags_error_track">1〜999 の数字、または 3/12。</string>
+    <string name="lyrics_import_file">.lrc または .txt ファイルを読み込む</string>
+    <string name="lyrics_import_failed">このファイルには読み取れる歌詞がありません</string>
+    <string name="tags_recovered">中断されたタグ編集のあと、ファイルを元の状態に戻しました。</string>
+    <string name="tags_recover_title">タグ編集が中断されました</string>
+    <string name="tags_recover_message">ファイルを元に戻すには Stone Lite に許可が必要です。選んだフォルダの曲なら、設定でもう一度選んでください。</string>
+    <string name="tags_recover_allow">許可する</string>
+    <string name="tags_recover_later">後で</string>
 </resources>

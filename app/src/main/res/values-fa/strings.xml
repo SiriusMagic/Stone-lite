@@ -576,4 +576,11 @@
     <string name="tags_error_long">خیلی طولانی است.</string>
     <string name="tags_error_year">سال را با چهار رقم وارد کنید.</string>
     <string name="tags_error_track">عددی از ۱ تا ۹۹۹، یا 3/12.</string>
+    <string name="lyrics_import_file">وارد کردن فایل ‎.lrc‎ یا ‎.txt</string>
+    <string name="lyrics_import_failed">این فایل متن ترانه خوانایی ندارد</string>
+    <string name="tags_recovered">پس از ویرایش نیمه‌تمام برچسب‌ها، یک فایل به حالت قبل برگردانده شد.</string>
+    <string name="tags_recover_title">ویرایش برچسب‌ها نیمه‌تمام ماند</string>
+    <string name="tags_recover_message">Stone Lite برای برگرداندن فایل به حالت قبل به اجازه نیاز دارد. اگر آهنگ از پوشه‌ای انتخاب‌شده است، آن را دوباره در تنظیمات انتخاب کنید.</string>
+    <string name="tags_recover_allow">اجازه دادن</string>
+    <string name="tags_recover_later">بعداً</string>
 </resources>

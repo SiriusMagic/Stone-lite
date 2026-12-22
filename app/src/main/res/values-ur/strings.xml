@@ -576,4 +576,11 @@
     <string name="tags_error_long">بہت لمبا۔</string>
     <string name="tags_error_year">سال چار ہندسوں میں درج کریں۔</string>
     <string name="tags_error_track">1 سے 999 تک کوئی نمبر، یا 3/12۔</string>
+    <string name="lyrics_import_file">.lrc یا .txt فائل درآمد کریں</string>
+    <string name="lyrics_import_failed">اس فائل میں پڑھنے کے قابل بول نہیں ہیں</string>
+    <string name="tags_recovered">رکی ہوئی ٹیگ ترمیم کے بعد ایک فائل پہلے جیسی کر دی گئی۔</string>
+    <string name="tags_recover_title">ٹیگ ترمیم رک گئی</string>
+    <string name="tags_recover_message">فائل کو پہلے جیسا کرنے کے لیے Stone Lite کو اجازت درکار ہے۔ اگر گانا منتخب فولڈر کا ہے تو ترتیبات میں اسے دوبارہ منتخب کریں۔</string>
+    <string name="tags_recover_allow">اجازت دیں</string>
+    <string name="tags_recover_later">بعد میں</string>
 </resources>

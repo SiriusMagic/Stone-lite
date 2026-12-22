@@ -576,4 +576,11 @@
     <string name="tags_error_long">Massa llarg.</string>
     <string name="tags_error_year">Escriu l\'any amb quatre xifres.</string>
     <string name="tags_error_track">Un número de l\'1 al 999, o 3/12.</string>
+    <string name="lyrics_import_file">Importa un fitxer .lrc o .txt</string>
+    <string name="lyrics_import_failed">Aquest fitxer no té una lletra llegible</string>
+    <string name="tags_recovered">Un fitxer ha tornat a com era després d\'una edició d\'etiquetes interrompuda.</string>
+    <string name="tags_recover_title">Edició d\'etiquetes interrompuda</string>
+    <string name="tags_recover_message">Stone Lite necessita permís per tornar el fitxer a com era. Si la cançó és d\'una carpeta triada, torna-la a triar a Configuració.</string>
+    <string name="tags_recover_allow">Dona permís</string>
+    <string name="tags_recover_later">Més tard</string>
 </resources>

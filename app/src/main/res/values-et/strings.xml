@@ -576,4 +576,11 @@
     <string name="tags_error_long">Liiga pikk.</string>
     <string name="tags_error_year">Sisesta aasta nelja numbriga.</string>
     <string name="tags_error_track">Arv 1 kuni 999 või 3/12.</string>
+    <string name="lyrics_import_file">Impordi .lrc- või .txt-fail</string>
+    <string name="lyrics_import_failed">Selles failis pole loetavat laulusõnu</string>
+    <string name="tags_recovered">Fail taastati pärast katkenud siltide muutmist endiseks.</string>
+    <string name="tags_recover_title">Siltide muutmine katkes</string>
+    <string name="tags_recover_message">Stone Lite vajab luba, et fail endiseks taastada. Kui lugu on valitud kaustast, vali see seadetes uuesti.</string>
+    <string name="tags_recover_allow">Luba</string>
+    <string name="tags_recover_later">Hiljem</string>
 </resources>

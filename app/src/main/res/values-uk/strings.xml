@@ -576,4 +576,11 @@
     <string name="tags_error_long">Задовго.</string>
     <string name="tags_error_year">Введіть рік чотирма цифрами.</string>
     <string name="tags_error_track">Число від 1 до 999 або 3/12.</string>
+    <string name="lyrics_import_file">Імпортувати файл .lrc або .txt</string>
+    <string name="lyrics_import_failed">У цьому файлі немає читабельного тексту</string>
+    <string name="tags_recovered">Після перерваного редагування тегів файл повернуто до попереднього стану.</string>
+    <string name="tags_recover_title">Редагування тегів перервано</string>
+    <string name="tags_recover_message">Stone Lite потрібен дозвіл, щоб повернути файл до попереднього стану. Якщо пісня з вибраної папки, виберіть її знову в налаштуваннях.</string>
+    <string name="tags_recover_allow">Дозволити</string>
+    <string name="tags_recover_later">Пізніше</string>
 </resources>

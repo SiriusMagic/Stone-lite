@@ -576,4 +576,11 @@
     <string name="tags_error_long">Túl hosszú.</string>
     <string name="tags_error_year">Az évet négy számjeggyel add meg.</string>
     <string name="tags_error_track">Szám 1 és 999 között, vagy 3/12.</string>
+    <string name="lyrics_import_file">.lrc vagy .txt fájl importálása</string>
+    <string name="lyrics_import_failed">Ebben a fájlban nincs olvasható dalszöveg</string>
+    <string name="tags_recovered">Egy fájl visszaállt az eredeti állapotába egy megszakadt címkeszerkesztés után.</string>
+    <string name="tags_recover_title">A címkeszerkesztés megszakadt</string>
+    <string name="tags_recover_message">A Stone Lite-nak engedély kell a fájl visszaállításához. Ha a dal egy kiválasztott mappából való, válaszd ki újra a Beállításokban.</string>
+    <string name="tags_recover_allow">Engedélyezés</string>
+    <string name="tags_recover_later">Később</string>
 </resources>

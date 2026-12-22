@@ -33,8 +33,15 @@ private val NoLyrics = LyricsDocument(emptyList(), emptyList())
         val id = song?.id ?: run { value = null; return@produceState }
         value = withContext(Dispatchers.IO) { overrides.get(id) }
     }
-    return remember(song?.id, song?.lyrics, song?.syncedLyrics, custom) {
-        custom?.let(LyricsParser::parse) ?: song?.lyricsDocument() ?: NoLyrics
+    // Lyrics inside the file, only when there are no others (read in place, cached for the session).
+    val embedded by produceState<String?>(null, song?.id) {
+        val current = song?.takeIf { it.lyrics.isEmpty() && it.syncedLyrics.isEmpty() } ?: run { value = null; return@produceState }
+        value = withContext(Dispatchers.IO) {
+            com.zirakusa.stone.nativeapp.data.library.lyrics.EmbeddedLyrics.read(context, current)
+        }
+    }
+    return remember(song?.id, song?.lyrics, song?.syncedLyrics, custom, embedded) {
+        custom?.let(LyricsParser::parse) ?: embedded?.let(LyricsParser::parse) ?: song?.lyricsDocument() ?: NoLyrics
     }
 }
 

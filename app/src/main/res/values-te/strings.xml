@@ -576,4 +576,11 @@
     <string name="tags_error_long">చాలా పొడవుగా ఉంది.</string>
     <string name="tags_error_year">సంవత్సరాన్ని నాలుగు అంకెలలో నమోదు చేయండి.</string>
     <string name="tags_error_track">1 నుండి 999 వరకు సంఖ్య, లేదా 3/12.</string>
+    <string name="lyrics_import_file">.lrc లేదా .txt ఫైల్‌ను దిగుమతి చేయి</string>
+    <string name="lyrics_import_failed">ఆ ఫైల్‌లో చదవగలిగే సాహిత్యం లేదు</string>
+    <string name="tags_recovered">ఆగిపోయిన ట్యాగ్ ఎడిట్ తర్వాత ఫైల్‌ను మునుపటిలా చేశాము.</string>
+    <string name="tags_recover_title">ట్యాగ్ ఎడిట్ ఆగిపోయింది</string>
+    <string name="tags_recover_message">ఫైల్‌ను మునుపటిలా చేయడానికి Stone Liteకు అనుమతి కావాలి. పాట ఎంచుకున్న ఫోల్డర్‌లోనిది అయితే, సెట్టింగ్‌లలో దాన్ని మళ్లీ ఎంచుకోండి.</string>
+    <string name="tags_recover_allow">అనుమతించు</string>
+    <string name="tags_recover_later">తర్వాత</string>
 </resources>

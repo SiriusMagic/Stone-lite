@@ -576,4 +576,11 @@
     <string name="tags_error_long">Pārāk garš.</string>
     <string name="tags_error_year">Ievadiet gadu ar četriem cipariem.</string>
     <string name="tags_error_track">Skaitlis no 1 līdz 999 vai 3/12.</string>
+    <string name="lyrics_import_file">Importēt .lrc vai .txt failu</string>
+    <string name="lyrics_import_failed">Šajā failā nav lasāmu dziesmas vārdu</string>
+    <string name="tags_recovered">Pēc pārtrauktas tagu rediģēšanas fails tika atjaunots iepriekšējā stāvoklī.</string>
+    <string name="tags_recover_title">Tagu rediģēšana pārtraukta</string>
+    <string name="tags_recover_message">Stone Lite vajag atļauju atjaunot failu iepriekšējā stāvoklī. Ja dziesma ir no izvēlētas mapes, izvēlieties to vēlreiz iestatījumos.</string>
+    <string name="tags_recover_allow">Atļaut</string>
+    <string name="tags_recover_later">Vēlāk</string>
 </resources>

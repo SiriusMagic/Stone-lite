@@ -576,4 +576,11 @@
     <string name="tags_error_long">太长了。</string>
     <string name="tags_error_year">请用四位数字输入年份。</string>
     <string name="tags_error_track">1 到 999 之间的数字，或 3/12。</string>
+    <string name="lyrics_import_file">导入 .lrc 或 .txt 文件</string>
+    <string name="lyrics_import_failed">该文件没有可读的歌词</string>
+    <string name="tags_recovered">标签编辑中断后，已将一个文件恢复原样。</string>
+    <string name="tags_recover_title">标签编辑已中断</string>
+    <string name="tags_recover_message">Stone Lite 需要权限才能将文件恢复原样。如果歌曲来自所选文件夹，请在设置中重新选择该文件夹。</string>
+    <string name="tags_recover_allow">允许</string>
+    <string name="tags_recover_later">稍后</string>
 </resources>

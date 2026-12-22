@@ -576,4 +576,11 @@
     <string name="tags_error_long">மிக நீளம்.</string>
     <string name="tags_error_year">ஆண்டை நான்கு இலக்கங்களில் உள்ளிடவும்.</string>
     <string name="tags_error_track">1 முதல் 999 வரையிலான எண், அல்லது 3/12.</string>
+    <string name="lyrics_import_file">.lrc அல்லது .txt கோப்பை இறக்கு</string>
+    <string name="lyrics_import_failed">அந்தக் கோப்பில் படிக்கக்கூடிய பாடல் வரிகள் இல்லை</string>
+    <string name="tags_recovered">தடைப்பட்ட குறிச்சொல் திருத்தத்திற்குப் பின் கோப்பு முன்பு போல மாற்றப்பட்டது.</string>
+    <string name="tags_recover_title">குறிச்சொல் திருத்தம் தடைப்பட்டது</string>
+    <string name="tags_recover_message">கோப்பை முன்பு போல மாற்ற Stone Lite-க்கு அனுமதி தேவை. பாடல் தேர்ந்தெடுத்த கோப்புறையிலிருந்து என்றால், அமைப்புகளில் அதை மீண்டும் தேர்ந்தெடுக்கவும்.</string>
+    <string name="tags_recover_allow">அனுமதி</string>
+    <string name="tags_recover_later">பிறகு</string>
 </resources>

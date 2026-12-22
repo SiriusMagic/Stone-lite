@@ -576,4 +576,11 @@
     <string name="tags_error_long">Предугачко.</string>
     <string name="tags_error_year">Унесите годину са четири цифре.</string>
     <string name="tags_error_track">Број од 1 до 999 или 3/12.</string>
+    <string name="lyrics_import_file">Увези датотеку .lrc или .txt</string>
+    <string name="lyrics_import_failed">Та датотека нема читљив текст песме</string>
+    <string name="tags_recovered">Датотека је враћена каква је била после прекинутог мењања ознака.</string>
+    <string name="tags_recover_title">Мењање ознака је прекинуто</string>
+    <string name="tags_recover_message">Stone Lite-у треба дозвола да врати датотеку какву је била. Ако је песма из изабране фасцикле, поново је изаберите у Подешавањима.</string>
+    <string name="tags_recover_allow">Дозволи</string>
+    <string name="tags_recover_later">Касније</string>
 </resources>

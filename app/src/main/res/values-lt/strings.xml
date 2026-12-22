@@ -576,4 +576,11 @@
     <string name="tags_error_long">Per ilga.</string>
     <string name="tags_error_year">Įveskite metus keturiais skaitmenimis.</string>
     <string name="tags_error_track">Skaičius nuo 1 iki 999 arba 3/12.</string>
+    <string name="lyrics_import_file">Importuoti .lrc arba .txt failą</string>
+    <string name="lyrics_import_failed">Šiame faile nėra skaitomų dainos žodžių</string>
+    <string name="tags_recovered">Po nutraukto žymų redagavimo failas grąžintas į buvusią būseną.</string>
+    <string name="tags_recover_title">Žymų redagavimas nutrauktas</string>
+    <string name="tags_recover_message">„Stone Lite“ reikia leidimo grąžinti failą į buvusią būseną. Jei daina iš pasirinkto aplanko, pasirinkite jį iš naujo nustatymuose.</string>
+    <string name="tags_recover_allow">Leisti</string>
+    <string name="tags_recover_later">Vėliau</string>
 </resources>

@@ -576,4 +576,11 @@
     <string name="tags_error_long">Terlalu panjang.</string>
     <string name="tags_error_year">Masukkan tahun dengan empat digit.</string>
     <string name="tags_error_track">Angka 1 sampai 999, atau 3/12.</string>
+    <string name="lyrics_import_file">Impor file .lrc atau .txt</string>
+    <string name="lyrics_import_failed">File itu tidak berisi lirik yang terbaca</string>
+    <string name="tags_recovered">Sebuah file dikembalikan seperti semula setelah edit tag terputus.</string>
+    <string name="tags_recover_title">Edit tag terputus</string>
+    <string name="tags_recover_message">Stone Lite memerlukan izin untuk mengembalikan file seperti semula. Jika lagu berasal dari folder yang dipilih, pilih lagi di Setelan.</string>
+    <string name="tags_recover_allow">Izinkan</string>
+    <string name="tags_recover_later">Nanti</string>
 </resources>

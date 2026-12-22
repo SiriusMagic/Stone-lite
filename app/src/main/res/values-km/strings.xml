@@ -576,4 +576,11 @@
     <string name="tags_error_long">វែងពេក។</string>
     <string name="tags_error_year">បញ្ចូលឆ្នាំជាលេខបួនខ្ទង់។</string>
     <string name="tags_error_track">លេខពី 1 ដល់ 999 ឬ 3/12។</string>
+    <string name="lyrics_import_file">នាំចូលឯកសារ .lrc ឬ .txt</string>
+    <string name="lyrics_import_failed">ឯកសារនោះគ្មានទំនុកច្រៀងដែលអាចអានបាន</string>
+    <string name="tags_recovered">ឯកសារមួយត្រូវបានដាក់មកដូចដើមវិញ បន្ទាប់ពីការកែស្លាកត្រូវបានរំខាន។</string>
+    <string name="tags_recover_title">ការកែស្លាកត្រូវបានរំខាន</string>
+    <string name="tags_recover_message">Stone Lite ត្រូវការការអនុញ្ញាត ដើម្បីដាក់ឯកសារមកដូចដើមវិញ។ ប្រសិនបើបទចម្រៀងមកពីថតដែលបានជ្រើស សូមជ្រើសវាម្ដងទៀតក្នុងការកំណត់។</string>
+    <string name="tags_recover_allow">អនុញ្ញាត</string>
+    <string name="tags_recover_later">ពេលក្រោយ</string>
 </resources>

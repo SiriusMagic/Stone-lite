@@ -576,4 +576,11 @@
     <string name="tags_error_long">For langt.</string>
     <string name="tags_error_year">Indtast året med fire cifre.</string>
     <string name="tags_error_track">Et tal fra 1 til 999 eller 3/12.</string>
+    <string name="lyrics_import_file">Importér .lrc- eller .txt-fil</string>
+    <string name="lyrics_import_failed">Filen har ingen læsbar sangtekst</string>
+    <string name="tags_recovered">En fil blev sat tilbage, som den var, efter en afbrudt redigering af tags.</string>
+    <string name="tags_recover_title">Redigering af tags afbrudt</string>
+    <string name="tags_recover_message">Stone Lite skal have tilladelse til at sætte filen tilbage, som den var. Hvis sangen er fra en valgt mappe, så vælg den igen i Indstillinger.</string>
+    <string name="tags_recover_allow">Giv tilladelse</string>
+    <string name="tags_recover_later">Senere</string>
 </resources>

@@ -49,9 +49,18 @@ class EditJournal(context: Context) {
 
     @Synchronized fun add(backup: EditBackup) {
         val all = listOf(backup) + list()
-        all.drop(LIMIT).forEach { old -> old.coverFile?.let { File(it).delete() } }
-        save(all.take(LIMIT))
+        // At most [LIMIT] entries and [MAX_DISK_BYTES] of previous covers: the oldest go first.
+        var disk = 0L
+        val kept = all.take(LIMIT).takeWhile { entry ->
+            disk += entry.coverFile?.let { File(it).length() } ?: 0L
+            entry === backup || disk <= MAX_DISK_BYTES
+        }
+        (all - kept.toSet()).forEach { old -> old.coverFile?.let { File(it).delete() } }
+        save(kept)
     }
+
+    /** Bytes of previous covers kept on disk. */
+    fun diskBytes(): Long = folder.listFiles().orEmpty().sumOf { it.length() }
 
     /** Forgets entries once undone; their cover copies are deleted too. */
     @Synchronized fun remove(ids: Set<String>) {
@@ -65,8 +74,9 @@ class EditJournal(context: Context) {
 
     private fun save(entries: List<EditBackup>) = database.putString(KEY, JSONArray(entries.map { it.json() }).toString())
 
-    private companion object {
+    companion object {
         const val KEY = "tags.journal"
         const val LIMIT = 300
+        const val MAX_DISK_BYTES = 20L * 1024 * 1024
     }
 }

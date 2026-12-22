@@ -54,9 +54,13 @@ object BackupRequests {
     val create = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         uri ?: return@rememberLauncherForActivityResult
         scope.launch {
+            // The whole copy is built in memory first; only a finished copy is written to the chosen file, and the
+            // write counts only when it ends with flush and close. Any failure says so (the file may then be empty).
             val ok = withContext(Dispatchers.IO) { runCatching {
-                val text = StoneBackup(context).export(BuildConfig.VERSION_NAME)
-                context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
+                val bytes = StoneBackup(context).export(BuildConfig.VERSION_NAME).toByteArray()
+                StoneBackup.parseCheck(bytes)
+                val out = context.contentResolver.openOutputStream(uri, "wt") ?: error("no output")
+                out.use { it.write(bytes); it.flush() }
             }.isSuccess }
             Toast.makeText(context, if (ok) saved else saveFailed, Toast.LENGTH_SHORT).show()
         }

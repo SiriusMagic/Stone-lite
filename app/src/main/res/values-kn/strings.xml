@@ -576,4 +576,11 @@
     <string name="tags_error_long">ತುಂಬಾ ಉದ್ದವಾಗಿದೆ.</string>
     <string name="tags_error_year">ವರ್ಷವನ್ನು ನಾಲ್ಕು ಅಂಕಿಗಳಲ್ಲಿ ನಮೂದಿಸಿ.</string>
     <string name="tags_error_track">1 ರಿಂದ 999 ರವರೆಗಿನ ಸಂಖ್ಯೆ, ಅಥವಾ 3/12.</string>
+    <string name="lyrics_import_file">.lrc ಅಥವಾ .txt ಫೈಲ್ ಆಮದು ಮಾಡಿ</string>
+    <string name="lyrics_import_failed">ಆ ಫೈಲ್‌ನಲ್ಲಿ ಓದಬಹುದಾದ ಸಾಹಿತ್ಯವಿಲ್ಲ</string>
+    <string name="tags_recovered">ಅಡಚಣೆಯಾದ ಟ್ಯಾಗ್ ಎಡಿಟ್ ನಂತರ ಫೈಲ್ ಅನ್ನು ಹಿಂದಿನಂತೆ ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="tags_recover_title">ಟ್ಯಾಗ್ ಎಡಿಟ್ ಅಡಚಣೆಯಾಗಿದೆ</string>
+    <string name="tags_recover_message">ಫೈಲ್ ಅನ್ನು ಹಿಂದಿನಂತೆ ಮಾಡಲು Stone Lite ಗೆ ಅನುಮತಿ ಬೇಕು. ಹಾಡು ಆಯ್ಕೆ ಮಾಡಿದ ಫೋಲ್ಡರ್‌ನದ್ದಾದರೆ, ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅದನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="tags_recover_allow">ಅನುಮತಿಸಿ</string>
+    <string name="tags_recover_later">ನಂತರ</string>
 </resources>

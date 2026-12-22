@@ -15,18 +15,17 @@ import kotlin.coroutines.coroutineContext
 
 /**
  * Which songs have lyrics, for the "LETRAS" badge, the "Con letras" list and sorting. Combines
- * lyrics saved in Stone (an empty one means deleted), lyrics read while scanning folders, and the
- * ID3 lyrics of files found by the device scan, read once in the background and cached.
+ * lyrics saved in Stone Lite (an empty one means deleted), lyrics read while scanning folders, and lyrics found
+ * inside a file when it was shown ([EmbeddedLyrics]).
  */
 object LyricsIndex {
     /** Song id → whether the lyrics saved in Stone have text. */
     var saved by mutableStateOf(emptyMap<String, Boolean>())
         private set
-    /** Ids whose file carries lyrics (from the background read). */
+    /** Ids whose file carries lyrics (found by [EmbeddedLyrics]). */
     var embedded by mutableStateOf(emptySet<String>())
         private set
     private var loaded = false
-    private const val CACHE = "lyrics.embedded.v1"
 
     fun has(song: Song): Boolean = !song.isVideo && (saved[song.id] ?: (song.id in embedded ||
         song.lyrics.any(String::isNotBlank) || song.syncedLyrics.any { it.text.isNotBlank() }))
@@ -42,6 +41,8 @@ object LyricsIndex {
             json.keys().asSequence().associateWith { json.optString(it).isNotBlank() }
         }.getOrDefault(emptyMap())
     }
+
+    fun onEmbedded(id: String) { if (id !in embedded) embedded = embedded + id }
 
     /** Called by [LyricsOverrides] whenever Stone saves or deletes lyrics. */
     fun onSaved(id: String, text: String?) {

@@ -576,4 +576,11 @@
     <string name="tags_error_long">ძალიან გრძელია.</string>
     <string name="tags_error_year">შეიყვანეთ წელი ოთხი ციფრით.</string>
     <string name="tags_error_track">რიცხვი 1-დან 999-მდე, ან 3/12.</string>
+    <string name="lyrics_import_file">.lrc ან .txt ფაილის იმპორტი</string>
+    <string name="lyrics_import_failed">ამ ფაილში წასაკითხი ტექსტი არ არის</string>
+    <string name="tags_recovered">შეწყვეტილი ტეგების რედაქტირების შემდეგ ფაილი წინანდელ მდგომარეობას დაუბრუნდა.</string>
+    <string name="tags_recover_title">ტეგების რედაქტირება შეწყდა</string>
+    <string name="tags_recover_message">Stone Lite-ს სჭირდება ნებართვა, რომ ფაილი წინანდელ მდგომარეობას დაუბრუნოს. თუ სიმღერა არჩეული საქაღალდიდანაა, ხელახლა აირჩიეთ ის პარამეტრებში.</string>
+    <string name="tags_recover_allow">ნების დართვა</string>
+    <string name="tags_recover_later">მოგვიანებით</string>
 </resources>

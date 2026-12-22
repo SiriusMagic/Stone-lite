@@ -576,4 +576,11 @@
     <string name="tags_error_long">Juda uzun.</string>
     <string name="tags_error_year">Yilni toʻrt raqam bilan kiriting.</string>
     <string name="tags_error_track">1 dan 999 gacha son yoki 3/12.</string>
+    <string name="lyrics_import_file">.lrc yoki .txt faylni import qilish</string>
+    <string name="lyrics_import_failed">Bu faylda o‘qiladigan qo‘shiq matni yo‘q</string>
+    <string name="tags_recovered">Toʻxtab qolgan teg tahriridan keyin fayl avvalgi holatiga qaytarildi.</string>
+    <string name="tags_recover_title">Teg tahriri toʻxtab qoldi</string>
+    <string name="tags_recover_message">Faylni avvalgi holatiga qaytarish uchun Stone Lite’ga ruxsat kerak. Qoʻshiq tanlangan jilddan boʻlsa, uni Sozlamalarda qayta tanlang.</string>
+    <string name="tags_recover_allow">Ruxsat berish</string>
+    <string name="tags_recover_later">Keyinroq</string>
 </resources>

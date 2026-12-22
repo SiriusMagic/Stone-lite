@@ -485,4 +485,11 @@
     <string name="tags_error_long">Too long.</string>
     <string name="tags_error_year">Enter the year with four digits.</string>
     <string name="tags_error_track">A number from 1 to 999, or 3/12.</string>
+    <string name="lyrics_import_file">Import .lrc or .txt file</string>
+    <string name="lyrics_import_failed">That file has no readable lyrics</string>
+    <string name="tags_recovered">A file was put back as it was after an interrupted tag edit.</string>
+    <string name="tags_recover_title">Tag edit interrupted</string>
+    <string name="tags_recover_message">Stone Lite needs permission to put the file back as it was. If the song is from a chosen folder, choose it again in Settings.</string>
+    <string name="tags_recover_allow">Allow</string>
+    <string name="tags_recover_later">Later</string>
 </resources>

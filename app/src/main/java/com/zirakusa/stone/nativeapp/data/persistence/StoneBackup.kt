@@ -10,6 +10,10 @@ import org.json.JSONObject
  * Local copy of the person's data (Ajustes › Copia de seguridad): settings, playlists, favourites, play counts, lyrics
  * typed in Stone, hidden files and the equalizer, as one JSON file the person saves where they want (SAF). Restoring
  * replaces only the parts the copy carries and only after the person said yes. What goes in: [BackupRules].
+ *
+ * Songs are named by their id, which is the phone's own `content://` address. Restored on the same phone they match
+ * again; restored on another phone, the ids that phone does not have stay stored but are not shown, played or counted
+ * (playlists, favourites and counts only resolve ids present in the library), so nothing fails.
  */
 class StoneBackup(context: Context) {
     private val db = StoneDatabase.get(context)
@@ -70,6 +74,12 @@ class StoneBackup(context: Context) {
 
     companion object {
         const val MAX_CHARS = 20_000_000
+
+        /** A copy about to be saved must read back as a copy (format and entries), or nothing is written. */
+        fun parseCheck(bytes: ByteArray) {
+            val root = JSONObject(bytes.decodeToString())
+            check(root.optString("format") == BackupRules.FORMAT && root.optJSONObject("entries") != null) { "bad copy" }
+        }
 
         fun summarize(entries: Map<String, String>): Summary {
             fun arrayLength(key: String) = entries[key]?.let { runCatching { JSONArray(it).length() }.getOrNull() } ?: 0

@@ -576,4 +576,11 @@
     <string name="tags_error_long">Te lank.</string>
     <string name="tags_error_year">Voer die jaar met vier syfers in.</string>
     <string name="tags_error_track">\'n Getal van 1 tot 999, of 3/12.</string>
+    <string name="lyrics_import_file">Voer .lrc- of .txt-lêer in</string>
+    <string name="lyrics_import_failed">Daardie lêer het geen leesbare lirieke nie</string>
+    <string name="tags_recovered">\'n Lêer is teruggestel soos dit was ná \'n onderbreekte etiketwysiging.</string>
+    <string name="tags_recover_title">Etiketwysiging onderbreek</string>
+    <string name="tags_recover_message">Stone Lite het toestemming nodig om die lêer terug te stel soos dit was. As die liedjie uit \'n gekose gids kom, kies dit weer in Instellings.</string>
+    <string name="tags_recover_allow">Gee toestemming</string>
+    <string name="tags_recover_later">Later</string>
 </resources>

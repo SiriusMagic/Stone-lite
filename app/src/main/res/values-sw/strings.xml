@@ -576,4 +576,11 @@
     <string name="tags_error_long">Ni ndefu mno.</string>
     <string name="tags_error_year">Weka mwaka kwa tarakimu nne.</string>
     <string name="tags_error_track">Nambari kutoka 1 hadi 999, au 3/12.</string>
+    <string name="lyrics_import_file">Ingiza faili la .lrc au .txt</string>
+    <string name="lyrics_import_failed">Faili hilo halina maneno yanayosomeka</string>
+    <string name="tags_recovered">Faili imerejeshwa kama ilivyokuwa baada ya uhariri wa lebo uliokatizwa.</string>
+    <string name="tags_recover_title">Uhariri wa lebo umekatizwa</string>
+    <string name="tags_recover_message">Stone Lite inahitaji ruhusa ili kurejesha faili kama ilivyokuwa. Ikiwa wimbo ni kutoka folda iliyochaguliwa, ichague tena kwenye Mipangilio.</string>
+    <string name="tags_recover_allow">Ruhusu</string>
+    <string name="tags_recover_later">Baadaye</string>
 </resources>

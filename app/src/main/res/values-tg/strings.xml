@@ -576,4 +576,11 @@
     <string name="tags_error_long">Хеле дароз.</string>
     <string name="tags_error_year">Солро бо чор рақам ворид кунед.</string>
     <string name="tags_error_track">Рақам аз 1 то 999 ё 3/12.</string>
+    <string name="lyrics_import_file">Ворид кардани файли .lrc ё .txt</string>
+    <string name="lyrics_import_failed">Дар ин файл матни хондашаванда нест</string>
+    <string name="tags_recovered">Пас аз таҳрири қатъшудаи тегҳо файл ба ҳолати пешина баргардонда шуд.</string>
+    <string name="tags_recover_title">Таҳрири тегҳо қатъ шуд</string>
+    <string name="tags_recover_message">Stone Lite барои ба ҳолати пешина баргардондани файл иҷозат лозим дорад. Агар суруд аз ҷузвдони интихобшуда бошад, онро дар Танзимот аз нав интихоб кунед.</string>
+    <string name="tags_recover_allow">Иҷозат додан</string>
+    <string name="tags_recover_later">Баъдтар</string>
 </resources>

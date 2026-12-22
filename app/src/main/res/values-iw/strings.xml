@@ -576,4 +576,11 @@
     <string name="tags_error_long">ארוך מדי.</string>
     <string name="tags_error_year">יש להזין שנה בארבע ספרות.</string>
     <string name="tags_error_track">מספר בין 1 ל-999, או 3/12.</string>
+    <string name="lyrics_import_file">ייבוא קובץ ‎.lrc‎ או ‎.txt</string>
+    <string name="lyrics_import_failed">בקובץ הזה אין מילים קריאות</string>
+    <string name="tags_recovered">קובץ הוחזר למצבו אחרי עריכת תגיות שנקטעה.</string>
+    <string name="tags_recover_title">עריכת התגיות נקטעה</string>
+    <string name="tags_recover_message">Stone Lite צריך הרשאה כדי להחזיר את הקובץ למצבו. אם השיר מתיקייה שנבחרה, יש לבחור אותה שוב בהגדרות.</string>
+    <string name="tags_recover_allow">לאשר</string>
+    <string name="tags_recover_later">אחר כך</string>
 </resources>

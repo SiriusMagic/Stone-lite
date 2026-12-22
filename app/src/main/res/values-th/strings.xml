@@ -576,4 +576,11 @@
     <string name="tags_error_long">ยาวเกินไป</string>
     <string name="tags_error_year">ป้อนปีเป็นตัวเลขสี่หลัก</string>
     <string name="tags_error_track">ตัวเลข 1 ถึง 999 หรือ 3/12</string>
+    <string name="lyrics_import_file">นำเข้าไฟล์ .lrc หรือ .txt</string>
+    <string name="lyrics_import_failed">ไฟล์นั้นไม่มีเนื้อเพลงที่อ่านได้</string>
+    <string name="tags_recovered">ไฟล์ถูกคืนกลับเหมือนเดิมหลังจากการแก้ไขแท็กถูกขัดจังหวะ</string>
+    <string name="tags_recover_title">การแก้ไขแท็กถูกขัดจังหวะ</string>
+    <string name="tags_recover_message">Stone Lite ต้องได้รับอนุญาตเพื่อคืนไฟล์กลับเหมือนเดิม หากเพลงมาจากโฟลเดอร์ที่เลือก ให้เลือกอีกครั้งในการตั้งค่า</string>
+    <string name="tags_recover_allow">อนุญาต</string>
+    <string name="tags_recover_later">ภายหลัง</string>
 </resources>

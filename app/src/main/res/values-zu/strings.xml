@@ -576,4 +576,11 @@
     <string name="tags_error_long">Kude kakhulu.</string>
     <string name="tags_error_year">Faka unyaka ngezinombolo ezine.</string>
     <string name="tags_error_track">Inombolo esuka ku-1 kuya ku-999, noma 3/12.</string>
+    <string name="lyrics_import_file">Ngenisa ifayela le-.lrc noma le-.txt</string>
+    <string name="lyrics_import_failed">Lelo fayela alinawo amagama afundekayo</string>
+    <string name="tags_recovered">Ifayela libuyiselwe njengoba belinjalo ngemva kokuhlela omaka okuphazanyisiwe.</string>
+    <string name="tags_recover_title">Ukuhlela omaka kuphazanyisiwe</string>
+    <string name="tags_recover_message">I-Stone Lite idinga imvume yokubuyisela ifayela njengoba belinjalo. Uma ingoma ivela kufolda ekhethiwe, yikhethe futhi Kuzilungiselelo.</string>
+    <string name="tags_recover_allow">Vumela</string>
+    <string name="tags_recover_later">Kamuva</string>
 </resources>

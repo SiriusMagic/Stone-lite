@@ -576,4 +576,11 @@
     <string name="tags_error_long">খুব দীর্ঘ।</string>
     <string name="tags_error_year">চার অঙ্কে বছর লিখুন।</string>
     <string name="tags_error_track">1 থেকে 999 পর্যন্ত একটি সংখ্যা, বা 3/12।</string>
+    <string name="lyrics_import_file">.lrc বা .txt ফাইল আমদানি করুন</string>
+    <string name="lyrics_import_failed">ওই ফাইলে পড়ার মতো গানের কথা নেই</string>
+    <string name="tags_recovered">বাধাপ্রাপ্ত ট্যাগ সম্পাদনার পরে একটি ফাইল আগের মতো ফিরিয়ে আনা হয়েছে।</string>
+    <string name="tags_recover_title">ট্যাগ সম্পাদনা বাধাপ্রাপ্ত</string>
+    <string name="tags_recover_message">ফাইলটি আগের মতো ফেরাতে Stone Lite-এর অনুমতি দরকার। গানটি বেছে নেওয়া ফোল্ডারের হলে সেটিংসে আবার বেছে নিন।</string>
+    <string name="tags_recover_allow">অনুমতি দিন</string>
+    <string name="tags_recover_later">পরে</string>
 </resources>
