@@ -49,7 +49,16 @@ Stone-lite es una primera versión. Está comprobado con pruebas unitarias y com
 - ecualizador y refuerzo de volumen sobre la sesión de ExoPlayer;
 - consumo de memoria.
 
-Funciones que Stone tenía y Stone-lite no tiene: editar etiquetas dentro del archivo (Android no escribe etiquetas de MP3 o FLAC), leer letras embebidas, cortar tonos, avisos de música nueva por el catálogo, conversión a formatos propios y todo lo relacionado con MCP o asistentes.
+Desde 1.0.0 edita las etiquetas de MP3, M4A, FLAC y OGG dentro del archivo, sin recodificar el audio y siempre con
+confirmación (jaudiotagger, LGPL 2.1, decisión del dueño). También: copia de seguridad local en un archivo,
+filtro de audios cortos o pequeños, orden manual de listas, cola como lista, widget 4×1, «Mezclar todo» y preajustes
+del ecualizador propios (`ECUALIZADOR.md`). Pendiente de probar en un teléfono real: la edición de etiquetas (diálogo de
+Android y escritura en M4A, FLAC y OGG; las pruebas solo cubren MP3), la copia y su restauración, los widgets y el
+acceso directo.
+
+Funciones que Stone tenía y Stone-lite no tiene: leer letras embebidas, cortar tonos, avisos de música nueva por el
+catálogo, conversión a formatos propios y todo lo relacionado con MCP o asistentes. Lo que queda por hacer está en
+[`ROADMAP.md`](ROADMAP.md).
 
 ## Licencia
 

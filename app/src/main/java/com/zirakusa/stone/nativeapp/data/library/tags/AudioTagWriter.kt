@@ -3,6 +3,7 @@ package com.zirakusa.stone.nativeapp.data.library.tags
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import androidx.core.graphics.scale
 import androidx.core.net.toUri
 import com.zirakusa.stone.core.AudioTagRules
 import com.zirakusa.stone.core.AudioTags
@@ -162,8 +163,8 @@ class AudioTagWriter(context: Context) {
             val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size,
                 BitmapFactory.Options().apply { inSampleSize = sample }) ?: error("Not an image")
             val scale = 1000f / maxOf(bitmap.width, bitmap.height)
-            val sized = if (scale < 1f) Bitmap.createScaledBitmap(bitmap, (bitmap.width * scale).toInt().coerceAtLeast(1),
-                (bitmap.height * scale).toInt().coerceAtLeast(1), true) else bitmap
+            val sized = if (scale < 1f) bitmap.scale((bitmap.width * scale).toInt().coerceAtLeast(1),
+                (bitmap.height * scale).toInt().coerceAtLeast(1)) else bitmap
             return ByteArrayOutputStream().use { out -> sized.compress(Bitmap.CompressFormat.JPEG, 90, out); out.toByteArray() }
         }
     }

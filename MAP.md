@@ -4,7 +4,7 @@ Generado por `tools/update_map.py`. Lee este mapa, abre solo el archivo que nece
 si es grande, busca con grep la función antes de leerlo entero.
 
 ## app/
-- `MainActivity.kt` (120) Volume keys drive Stone's own overlay;
+- `MainActivity.kt` (123) Volume keys drive Stone's own overlay;
 
 ## app/data/library
 - `FieldRules.kt` (44) Pure rules (no Android) of the fields people type in Stone, so the error can show right under the field and the Guardar / Crear button stays off while
@@ -26,24 +26,26 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `NotificationScheduler.kt` (51) Ajustes › Notificaciones:
 
 ## app/data/library/scan
-- `DeviceMediaScanner.kt` (99) Runtime permission needed to read every song and video indexed by Android.
+- `DeviceMediaScanner.kt` (102) Runtime permission needed to read every song and video indexed by Android.
 - `FolderScanner.kt` (80) Uses Stone's selected SAF folder;
 - `LibraryCache.kt` (67) Disposable index only;
 - `LibraryFormats.kt` (29) Formatos que la biblioteca acepta (regla pura, sin Android).
-- `LibraryRepository.kt` (125) [unreadable]:
+- `LibraryRepository.kt` (126) [unreadable]:
 - `MediaInfo.kt` (52) Ficha de un archivo normal (MP3, M4A, FLAC, MP4…) leída con las APIs de Android:
 - `NotMusic.kt` (16) Files other apps leave in Android's media index that are not music, such as their automatic backups ("AutoBackup_20261115_205503821", album "All data
 - `SongJson.kt` (59) Stable representation shared by the library cache and legacy app-private media index.
 
 ## app/data/library/tags
-- `EditJournal.kt` (73) What a tag, lyrics or cover edit replaced, so it can be undone.
+- `AudioTagWriter.kt` (172) What the editor shows of a file:
+- `EditJournal.kt` (73) What a tag edit (fields and cover) replaced, so «Deshacer» can write it back.
 - `MediaFileIo.kt` (138) Acceso a archivos para el editor de etiquetas (`.mmpt2`):
 - `TagSuggestions.kt` (34) A possible set of tags for a song, with how sure Stone is that it is the same song (0-1).
+- `TagWriteConsent.kt` (20) Who confirms a tag edit before the file changes.
 - `TitleCleaner.kt` (43) Leaves only the real song title in names copied from YouTube and similar sites:
 - `VideoMetadata.kt` (229) Contenedor de un video de la biblioteca:
 
 ## app/data/library/user
-- `LibraryUserStore.kt` (70) One database read, with no zero-count entries retained in the UI state.
+- `LibraryUserStore.kt` (78) Manual order (drag in the list):
 - `PlaylistCoverStore.kt` (72) Copies selected playlist artwork into app-private storage so it remains available later.
 - `RenameTemplate.kt` (50) Values a rename template can use for one item.
 - `SongActions.kt` (69) Shares several songs or videos in one chooser.
@@ -57,15 +59,16 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `CrashLog.kt` (43) Keeps the last crash on the phone ("Stone se detuvo"), so it can be read and sent from Ajustes › Diagnóstico.
 - `LookImages.kt` (42) Private copies of images chosen in Personalizado (background, avatar, shortcut icon).
 - `PlaybackDataStore.kt` (52) Optional extracted cover used to rebuild system media artwork after restart.
-- `StoneDatabase.kt` (91) Versioned source of truth for user-created Stone data.
+- `StoneBackup.kt` (86) Local copy of the person's data (Ajustes › Copia de seguridad):
+- `StoneDatabase.kt` (99) Versioned source of truth for user-created Stone data.
 - `StoneLanguages.kt` (83) Languages with a complete translation in res/values-xx (Spanish, res/values, is the default), named in their own language and in the order of Android'
-- `StoneSettings.kt` (136) Last custom duration chosen in the sleep timer (minutes).
+- `StoneSettings.kt` (148) Last custom duration chosen in the sleep timer (minutes).
 
 ## app/feature/library
 - `FolderLabel.kt` (10) Nombre corto de una carpeta elegida con el selector de Android (p.
 - `LibraryOrdering.kt` (60) Ascending:
 - `LibraryScreen.kt` (263) Folds the search bar while the list moves down and brings it back when it moves up (or is pulled at the top).
-- `LibraryViewModel.kt` (216) Leyendo el índice guardado al abrir Stone:
+- `LibraryViewModel.kt` (236) Leyendo el índice guardado al abrir Stone:
 - `LibraryViewState.kt` (17) Library order shared by the sort sheet and automation (MCP mode), so both stay in sync.
 - `QuickActions.kt` (32) "Herramientas rápidas":
 
@@ -88,9 +91,9 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `LibrarySongRow.kt` (104) Songs sit straight on the background;
 - `LibraryTabs.kt` (86) Videos holds every video;
 - `PlaylistCards.kt` (93) Icon and tint in front of a smart playlist title.
-- `PlaylistDetail.kt` (194) How the songs of one playlist are listed (the order they were added in is the default).
-- `PlaylistEditor.kt` (172) What the playlist screens ask of the library (create returns the new id, or null when the name is blank).
-- `PlaylistLibrary.kt` (148) How each automatic list fills up, for its empty state.
+- `PlaylistDetail.kt` (226) How the songs of one playlist are listed (the order they were added in is the default).
+- `PlaylistEditor.kt` (174) What the playlist screens ask of the library (create returns the new id, or null when the name is blank).
+- `PlaylistLibrary.kt` (149) How each automatic list fills up, for its empty state.
 - `QuickToolsSheet.kt` (87) The header's wave button:
 - `RecentlyDeletedSheet.kt` (172) Trash:
 - `SelectionBadge.kt` (120) Medidas de un check de selección:
@@ -115,14 +118,14 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `JetFlightPath.kt` (55) Route of the jet that leaves the previous or next button when it is tapped:
 - `LandscapePlayerPanel.kt` (89)
 - `LandscapeVinylPlayer.kt` (193) One full turn of the record moves the song this far (like scratching a real vinyl).
-- `LibraryPlaybackPane.kt` (79)
+- `LibraryPlaybackPane.kt` (80)
 - `MiniPlayer.kt` (149)
 - `MiniPlayerOptionsPanel.kt` (70) Right-side options panel used only by the horizontal mini player.
 - `PlayerArtwork.kt` (63) Cover in the portrait player, in the shape chosen in Ajustes › Personalizado:
 - `PlayerBackdrop.kt` (65) Two colours of a cover:
 - `PlayerBarIcons.kt` (58) The two icons of the player's bottom bar, drawn to match the reference:
-- `PlayerProgress.kt` (107)
-- `PlayerScreen.kt` (227) Horizontal swipe changes tracks;
+- `PlayerProgress.kt` (110) Where the thumb is while it is dragged (ms), then null:
+- `PlayerScreen.kt` (228) Horizontal swipe changes tracks;
 - `PlayerTransport.kt` (90) Shuffle · previous · PLAY · next · repeat.
 - `SongTint.kt` (32) Colour taken from the current song's artwork, used by the queue and option sheets.
 
@@ -136,14 +139,15 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `PlayerLyricChip.kt` (86) Compact lyric window under the player controls:
 
 ## app/feature/player/sheets
-- `PlayerSheetsHost.kt` (98) Shared by the full player and the home dock;
+- `PlayerSheetsHost.kt` (101) Shared by the full player and the home dock;
 - `PlayerSheetsState.kt` (37) Item whose shared options menu is open;
-- `PlayerToolsSheets.kt` (370) Song currently played as audio only;
-- `QueueSheet.kt` (241) The library's small "LETRAS" badge, in front of the subtitle of songs that have lyrics.
+- `PlayerToolsSheets.kt` (369) Song currently played as audio only;
+- `QueueSheet.kt` (262) «Guardar la cola como lista»:
 - `RecommendationsSheet.kt` (80) Songs to play after [current]:
 - `SleepTimerSheet.kt` (134) Preset durations offered in the sheet (0 = off).
 
 ## app/feature/player/tags
+- `AudioTagEditorSheet.kt` (184) «Editar etiquetas» of a song (MP3, M4A, FLAC, OGG):
 - `MediaWriteGate.kt` (35) Runs a write action on a media file, first asking Android for write consent when the file comes from the device-wide MediaStore index (Android 11+).
 - `TagEditorParts.kt` (101) Full-screen editor frame:
 - `TagSuggestDialog.kt` (91) Results of "Completar etiquetas":
@@ -161,18 +165,20 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `VideoPlayers.kt` (82) Controls stay visible;
 - `VideoPreferences.kt` (64) How the video is fitted inside its available bounds.
 - `VideoSidePanels.kt` (146) ⋮ menu of the landscape video:
-- `VideoTimeline.kt` (140) A bounded, YouTube-like preview strip.
+- `VideoTimeline.kt` (178) The frame under the thumb while the seek bar is dragged.
 
 ## app/feature/settings
 - `AudioLevelSettings.kt` (115) The «in range» green of the loudness readings.
+- `BackupHost.kt` (114) Which of the two buttons of Ajustes › Copia de seguridad was tapped;
 - `LegalScreens.kt` (59) Where "Calificarnos" sends people until Stone is on Google Play.
-- `LibraryScanSettings.kt` (62) Whole-device scanning (MediaStore + permission) and automatic rescans on open.
+- `LibraryScanSettings.kt` (63) Whole-device scanning (MediaStore + permission) and automatic rescans on open.
 - `NotificationSettings.kt` (109) Ajustes › Notificaciones, in one place:
 - `ReorderButton.kt` (72) A tap moves once;
+- `ScanFilterSettings.kt` (49) Ajustes › Escanear › «Ocultar audios cortos o pequeños» ([ScanFilter]):
 - `SettingsMiscDetails.kt` (74)
 - `SettingsParts.kt` (42)
 - `SettingsPlaybackDetails.kt` (191)
-- `SettingsScreens.kt` (262) Languages Stone ships complete translations for (names in their own language).
+- `SettingsScreens.kt` (267) Languages Stone ships complete translations for (names in their own language).
 - `SystemDiagnosticsDetail.kt` (227)
 - `TransitionSettings.kt` (40) Reproducción sin pausas and Crossfade switches;
 - `VideoControlSettings.kt` (80)
@@ -196,19 +202,21 @@ si es grande, busca con grep la función antes de leerlo entero.
 
 ## app/playback
 - `ExternalOpen.kt` (59) «Abrir con Stone» from another app (Luma, a file manager):
+- `ShuffleShortcut.kt` (43) «Mezclar todo» in the launcher's long-press menu on Stone's icon:
 - `StonePlaybackService.kt` (442) Sole owner of playback:
-- `StoneWidgetProvider.kt` (131) Home-screen player (4×2):
+- `StoneWidgetProvider.kt` (135) Home-screen player (4×2):
+- `StoneWidgetStripProvider.kt` (5) Home-screen player as a 4×1 strip (cover, title, previous / play / next / favourite);
 - `WidgetLook.kt` (49) Colours and states of the home-screen widget, kept apart from RemoteViews so they can be tested.
 
 ## app/playback/audio
 - `AndroidVolumeMapper.kt` (33) Conversion between Android's discrete STREAM_MUSIC levels and Stone's native 0..100% display.
 - `AudioGenreAnalyzer.kt` (35) Género y duración de una canción, desde las etiquetas del archivo (sin cargar el audio).
-- `GenreEqualizer.kt` (45) Equalizer by genre:
+- `GenreEqualizer.kt` (48) Equalizer by genre:
 - `PlaybackEqualizer.kt` (89) Read-only state used by the audio investigation;
 - `PlaybackVolumeBoost.kt` (164) A percentage above 100 maps to a logarithmic gain;
 
 ## app/playback/control
-- `PlaybackViewModel.kt` (660) [gain] is a software attenuation applied on top of Android's volume.
+- `PlaybackViewModel.kt` (669) [gain] is a software attenuation applied on top of Android's volume.
 - `RequestedItemGuard.kt` (26) Keeps the song the user just tapped as the current one while the player loads the new list.
 - `StoneEcoEngine.kt` (97) Lightweight playback policy.
 - `SystemArtworkOverlay.kt` (108) Builds the artwork sent to Android's media controls without changing the artwork embedded in, or next to, the user's media file.
@@ -229,7 +237,7 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `StoneMediaSession.kt` (162) La cara de Stone hacia el sistema, sin Media3:
 
 ## app/ui
-- `StoneApp.kt` (508) Mini player button:
+- `StoneApp.kt` (512) Mini player button:
 
 ## app/ui/components
 - `BurstHeart.kt` (133) Un corazoncito del estallido:
@@ -254,13 +262,18 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `StoneTheme.kt` (110) Depth by tone:
 
 ## core/
+- `AudioTags.kt` (88) «Editar etiquetas» of a song (owner's decision, 1.0.0):
+- `BackupRules.kt` (40) What a local copy (Ajustes › Copia de seguridad) carries:
+- `EqualizerPresets.kt` (55) Stone Lite's own equalizer presets (since 1.0.0), for the 10 bars of the screen:
 - `GenreOrder.kt` (37) The «Géneros» grid:
-- `Hidden.kt` (20) What the library shows.
+- `Hidden.kt` (24) What the library shows.
 - `HomeLayout.kt` (39) Pure window policy:
 - `Language.kt` (25) The language of a song, from its tag:
 - `LyricTimeline.kt` (33) Where playback is inside the lyrics:
 - `Lyrics.kt` (106) One word of an enhanced LRC line (`<mm:ss.xx>word`);
+- `PlaylistMoves.kt` (21) Manual order of a playlist (drag in the list, or `playlist_reorder`).
 - `Recordings.kt` (31) Voice recordings, call recordings and voice notes that Android indexes as audio:
 - `RefreshPolicy.kt` (21) Event-triggered only.
+- `ScanFilter.kt` (23) Ajustes › Escanear › «Ocultar audios cortos o pequeños»:
 - `Song.kt` (32) Optional artwork extracted from a Stone package.
 - `VoicePlay.kt` (82) What to play when an assistant asks:
