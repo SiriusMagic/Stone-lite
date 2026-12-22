@@ -20,7 +20,7 @@ This data lives in the app's private storage and is erased when you uninstall th
 In Settings › Backup you can save your playlists, favourites, plays, lyrics, hidden files, equalizer and settings to a file you choose. The file stays wherever you save it (for example, on your phone); Stone does not upload it or send it to anyone. When you restore a backup, Stone asks before replacing what you have.
 
 ## Tag editing
-If you edit a song's tags (name, artist, album, album artist, genre, year, track or cover), Stone writes them inside that file, without touching the audio, and only after Android or you confirm it. The change stays in your file and on your device.
+If you edit a song's tags (name, artist, album, album artist, genre, year, track or cover), Stone writes them inside that file, without touching the audio, and only after Android or you confirm it. The change stays in your file and on your device. While saving, Stone keeps a copy of the original file in its private space on the phone so it can put it back exactly as it was if something fails (no space, the app closes, the permission is lost); it deletes that copy as soon as it has checked the file is fine. For «Undo» it keeps the previous values and, if it is 2 MB or less, the previous cover (at most 300 changes and 20 MB; the oldest go first). None of this leaves the phone.
 
 ## Android permissions
 - Music and videos (media read access): to find and play your files. On Android 12 or older, storage read access serves the same purpose.

@@ -20,7 +20,7 @@ Estos datos se guardan en el almacenamiento privado de la aplicación y se borra
 En Ajustes › Copia de seguridad puedes guardar en un archivo que tú eliges tus listas, favoritas, reproducciones, letras, archivos ocultos, ecualizador y ajustes. El archivo queda donde lo guardes (por ejemplo, en tu teléfono); Stone no lo sube a internet ni lo envía a nadie. Al restaurar una copia, Stone te pregunta antes de reemplazar lo actual.
 
 ## Edición de etiquetas
-Si editas las etiquetas de una canción (nombre, artista, álbum, artista del álbum, género, año, pista o carátula), Stone las escribe dentro de ese archivo, sin tocar el audio, y solo después de que Android o tú lo confirméis. El cambio se queda en tu archivo y en tu dispositivo.
+Si editas las etiquetas de una canción (nombre, artista, álbum, artista del álbum, género, año, pista o carátula), Stone las escribe dentro de ese archivo, sin tocar el audio, y solo después de que Android o tú lo confirméis. El cambio se queda en tu archivo y en tu dispositivo. Mientras se guarda, Stone hace una copia del archivo original en su espacio privado del teléfono para devolverlo tal cual si algo falla (falta de espacio, la app se cierra, se pierde el permiso); la borra en cuanto comprueba que el archivo quedó bien. Para «Deshacer» guarda los valores anteriores y, si no pasa de 2 MB, la carátula anterior (como máximo 300 cambios y 20 MB; los más viejos se borran primero). Nada de esto sale del teléfono.
 
 ## Permisos de Android
 - Música y videos (lectura de medios): para encontrar y reproducir tus archivos. En Android 12 o anterior, lectura de almacenamiento para el mismo fin.

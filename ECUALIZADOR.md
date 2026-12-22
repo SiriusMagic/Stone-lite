@@ -1,8 +1,10 @@
 # Preajustes del ecualizador de Stone Lite (desde 1.0.0)
 
 Valores propios, para las 10 barras de la pantalla: 31, 62, 125, 250 y 500 Hz y 1, 2, 4, 8 y 16 kHz. Los aplica el
-ecualizador de Android sobre la sesión de ExoPlayer: cada paso vale una décima del rango que el teléfono declara para
-sus bandas (unos 1,5 dB con el habitual ±15 dB); si el teléfono solo tiene 5 bandas, toma las barras más cercanas.
+ecualizador de Android sobre la sesión de ExoPlayer: cada paso vale una décima del máximo (al subir) o del mínimo (al
+bajar) que el teléfono declara para sus bandas: 1,5 dB si declara ±15 dB, 1,2 dB si declara ±12 dB. Si el ecualizador
+del teléfono tiene menos bandas, toma barras repartidas a lo ancho (con 5 bandas: 31 Hz, 125 Hz, 1 kHz, 4 kHz y 16 kHz),
+no la frecuencia exacta de cada banda.
 Los valores viven en un solo sitio, `core/.../EqualizerPresets.kt`, y los usan la pantalla y «Según el género».
 **Sustituyen por completo a todos los de 0.2.0 y anteriores**: ninguna curva nueva repite una antigua (lo comprueba
 `EqualizerPresetsTest` sin volver a copiar los números viejos) y cada una se aleja al menos 6 pasos, sumando las 10
@@ -10,7 +12,8 @@ bandas, de cualquier curva antigua.
 
 Reglas (las comprueba `EqualizerPresetsTest`):
 
-- **Suaves**: ninguna banda pasa de +6 (unos +9 dB) ni baja de −3, para que el limitador casi no actúe y las voces
+- **Suaves**: ninguna banda pasa de +6 pasos (el 60 % del máximo del teléfono: +9 dB con ±15 dB, +7,2 dB con ±12 dB)
+  ni baja de −3 pasos, para que el limitador casi no actúe y las voces
   suenen naturales.
 - **Sin saltos**: dos bandas vecinas difieren como mucho 3 pasos.
 - **31 Hz nunca por encima de 62 Hz**: altavoces de teléfono y casi todos los auriculares no mueven aire a 31 Hz;

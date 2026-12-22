@@ -5,18 +5,37 @@
   cambiar nada pregunta Android (canciones del índice del teléfono, Android 11+) o la app (canciones de una carpeta
   elegida). «Deshacer el último cambio» devuelve los valores anteriores con la misma confirmación. En Android 8–10 solo
   se editan las canciones de una carpeta elegida. Se abre con el lápiz del menú de la canción o de la selección.
+  Guardar nunca deja el archivo roto: antes de tocarlo comprueba que hay espacio y hace una copia en el espacio privado
+  de la app; escribe, comprueba tamaño y huella (SHA-256) y solo entonces borra la copia. Si algo falla devuelve el
+  original al momento; si la app se cierra a mitad, al abrirla de nuevo lo devuelve (y pide otra vez el permiso si
+  Android lo quitó). «Deshacer» se apunta solo cuando el guardado salió bien; guarda la carátula anterior si no pasa de
+  2 MB y el historial ocupa como mucho 20 MB.
 - **Copia de seguridad local** (Ajustes › Copia de seguridad): guarda en un archivo que eliges listas, favoritas,
   reproducciones, letras, archivos ocultos, ecualizador y ajustes; restaurar pregunta antes de reemplazar. Nada sale a
-  internet.
-- **Ocultar audios cortos o pequeños** (Ajustes › Escanear): duración mínima y tamaño mínimo; lo oculto se ve y se
-  devuelve en Archivos ocultos.
+  internet. La copia se prepara entera en memoria antes de escribir el archivo, y si no se puede guardar lo dice. Las
+  carpetas elegidas y las imágenes propias no viajan (son de esta instalación). Las canciones se guardan con su
+  dirección en el teléfono (`content://`): en el mismo teléfono vuelven a encontrarse; en otro, las que no estén se
+  saltan sin dar error.
+- **Ocultar audios cortos o pequeños** (Ajustes › Escanear): se ocultan los audios que duran el mínimo o menos, o que
+  pesan menos del tamaño mínimo; lo oculto se ve y se devuelve en Archivos ocultos. Los videos no se filtran.
 - **Listas**: orden manual de las canciones y «Guardar la cola como lista» en la cola.
 - **Ecualizador**: todos los preajustes tienen valores nuevos y propios, explicados en `ECUALIZADOR.md`. Quien ya tenía
-  barras guardadas las conserva hasta que toque otro preajuste.
-- **Video**: fotograma de vista previa al arrastrar la barra de tiempo (el candado táctil ya existía).
+  barras guardadas las conserva hasta que toque otro preajuste; con «Según el género» encendido, cada canción sigue
+  recibiendo el preajuste de su género (ya con los valores nuevos).
+- **Video**: fotograma de vista previa al arrastrar la barra de tiempo, y «Cambiar encuadre» suma 16:9 y 4:3 (el
+  candado táctil ya existía).
+- **Letras**: «Importar archivo .lrc o .txt» en el editor de letras (UTF-8, UTF-16 o Latin-1), y se leen las letras
+  guardadas dentro del archivo (MP3, M4A, FLAC, OGG) cuando la canción no tiene otras.
 - **Escritorio**: widget nuevo de 4×1 (además del 4×2) y acceso directo «Mezclar todo» al mantener pulsado el icono.
 - **Textos legales** (es/en): copia local, edición de etiquetas y licencia de jaudiotagger.
 - **Firma**: la misma que 0.2.0, así que se actualiza encima sin desinstalar.
+- **Limpieza**: fuera restos heredados (conversor, «recomendada del día», contenedor propio de video y textos de MCP).
+  Android puede seguir pidiendo «reproducir desde la búsqueda» (lo usa «Mezclar todo»); se resuelve en el teléfono.
+- **No probado en un teléfono real:** la edición de etiquetas con el diálogo de Android y archivos reales (las pruebas
+  automáticas usan archivos MP3, M4A, FLAC y OGG mínimos y fallos simulados), la recuperación tras un cierre a mitad de
+  guardado, las letras dentro del archivo, el widget 4×1, la vista previa al buscar en video, la escala 16:9/4:3,
+  arrastrar canciones en una lista, los diálogos de guardar y abrir (copia y letras), el filtro en una biblioteca real
+  y cómo suenan los preajustes nuevos. Solo hay pruebas unitarias, Robolectric y lint.
 
 # Stone Lite 0.2.0
 
