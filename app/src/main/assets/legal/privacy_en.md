@@ -1,4 +1,4 @@
-Effective 22 December 2026.
+Effective 23 December 2026.
 
 Stone is a music and video player that runs on your device. This policy explains what data the app handles. "We" means the developer of Stone, based in Ecuador.
 
@@ -17,10 +17,10 @@ Stone is a music and video player that runs on your device. This policy explains
 This data lives in the app's private storage and is erased when you uninstall the app or clear its data in Android settings.
 
 ## Local backup
-In Settings › Backup you can save your playlists, favourites, plays, lyrics, hidden files, equalizer and settings to a file you choose. The file stays wherever you save it (for example, on your phone); Stone does not upload it or send it to anyone. When you restore a backup, Stone asks before replacing what you have.
+In Settings › Backup you can save your playlists, favourites, plays, lyrics, hidden files, equalizer and settings to a file you choose. The file stays wherever you save it (for example, on your phone); Stone does not upload it or send it to anyone. When you restore a backup, Stone asks before replacing what you have. If you save the backup over a file that already held something (for example, an older backup), Stone keeps that content for a moment in its private cache to put it back if the new backup cannot be written, and deletes it when done.
 
 ## Tag editing
-If you edit a song's tags (name, artist, album, album artist, genre, year, track or cover), Stone writes them inside that file, without touching the audio, and only after Android or you confirm it. The change stays in your file and on your device. While saving, Stone keeps a copy of the original file in its private space on the phone so it can put it back exactly as it was if something fails (no space, the app closes, the permission is lost); it deletes that copy as soon as it has checked the file is fine. For «Undo» it keeps the previous values and, if it is 2 MB or less, the previous cover (at most 300 changes and 20 MB; the oldest go first). None of this leaves the phone.
+If you edit a song's tags (name, artist, album, album artist, genre, year, track or cover), Stone writes them inside that file, without touching the audio, and only after Android or you confirm it. The change stays in your file and on your device. To write it, Stone prepares an edited copy of the file in its private cache and deletes it when done (or, if the app closed first, the next time it opens). While saving, Stone also keeps a safety copy of the original file in its private space on the phone so it can put it back exactly as it was if something fails (no space, the app closes, the permission is lost); it deletes that copy as soon as it has checked the file is fine (if the app closed halfway, it keeps it until it puts the file back the next time it opens). For «Undo» it keeps the previous values and, if it is 2 MB or less, the previous cover (at most 300 changes and 20 MB; the oldest go first). None of this leaves the phone.
 
 ## Android permissions
 - Music and videos (media read access): to find and play your files. On Android 12 or older, storage read access serves the same purpose.

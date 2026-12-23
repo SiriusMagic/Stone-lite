@@ -57,6 +57,10 @@ leer las letras guardadas dentro del archivo. Pendiente de probar en un teléfon
 diálogo de Android y archivos reales; hay pruebas automáticas con archivos MP3, M4A, FLAC y OGG mínimos), la
 recuperación tras un cierre a mitad de guardado, la copia y su restauración, los widgets y el acceso directo.
 
+1.0.1 solo corrige errores del guardado seguro: un guardado que no se pudo deshacer lo dice y espera a la próxima
+apertura, un archivo que ya no se puede recuperar se avisa con su nombre, y «Guardar copia» encima de un archivo que
+ya existía devuelve lo que tenía si la nueva copia falla (y no dice que no se perdió nada cuando no pudo leerlo).
+
 Funciones que Stone tenía y Stone-lite no tiene: cortar tonos, avisos de música nueva por el
 catálogo, conversión a formatos propios, radio (no se añade, decisión del dueño) y todo lo relacionado con MCP o
 asistentes. Lo que queda por hacer está en

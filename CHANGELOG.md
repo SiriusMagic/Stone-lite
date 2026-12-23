@@ -1,3 +1,30 @@
+# Stone Lite 1.0.1
+
+Solo correcciones (versionCode 4), traídas del guardado seguro de Stone 1.9.1 sin nada de MCP.
+
+- **Guardar etiquetas, cuando falla todo:** si no se puede guardar y tampoco devolver el archivo a como estaba, ahora
+  lo dice («Stone Lite guarda su copia de seguridad y lo devolverá al volver a abrirse») y conserva la copia y la marca
+  para la próxima apertura, en vez de dar el archivo por devuelto. Si escribir la marca falla, la copia de seguridad se
+  borra y el archivo no se toca.
+- **Archivo que no se puede recuperar:** si una edición se cortó y su copia de seguridad ya no existe, Stone Lite lo
+  dice con el nombre del archivo; tras «Entendido» se puede volver a editar. Hasta entonces, un guardado nuevo de ese
+  archivo se rechaza con un mensaje claro en vez de escribir encima.
+- **Limpieza al abrir:** las copias de seguridad sin marca (la app se cerró entre copiar y marcar; el archivo no se
+  tocó) se borran; una copia cuya marca existe se conserva aunque esa marca no se pueda leer. La limpieza y la
+  recuperación van fuera del hilo principal, la limpieza primero, y nunca borran la copia de un guardado en curso.
+- **Mensajes de error claros** al guardar etiquetas: sin espacio, devuelto como estaba, pendiente de devolver o edición
+  anterior a medias, en los 61 idiomas.
+- **«Guardar copia» encima de un archivo que ya existía:** lo que tenía se guarda un momento en la caché privada y se
+  vuelve a escribir si la copia nueva falla; el mensaje dice si se conservó o se perdió. Si ese archivo no se pudo leer
+  antes, no se da por vacío: el mensaje avisa de que su contenido anterior puede haberse perdido. Un archivo de más de
+  20 MB no se reemplaza. La copia se comprueba entera en memoria (formato, versión y cada dato) antes de escribirla.
+- **Privacidad (es/en):** la copia editada temporal, la copia de seguridad del archivo y lo que se guarda un momento al
+  reemplazar una copia.
+- Todo lo que escribe en un archivo de la persona (etiquetas y su «Deshacer») pasa por el guardado seguro; las letras
+  dentro del archivo solo se leen.
+- **No probado en un teléfono real:** nada de 1.0.1. Las pruebas son unitarias y Robolectric (fallos simulados en cada
+  paso, cierre a mitad, recuperación, marca ilegible, archivo no legible, archivo demasiado grande) y lint.
+
 # Stone Lite 1.0.0
 
 - **Editar etiquetas** (decisión del dueño): nombre, artista, álbum, artista del álbum, género, año, pista y carátula de
