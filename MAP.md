@@ -37,10 +37,10 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `SongJson.kt` (59) Stable representation shared by the library cache and legacy app-private media index.
 
 ## app/data/library/tags
-- `AudioTagWriter.kt` (201) What the editor shows of a file:
+- `AudioTagWriter.kt` (208) What the editor shows of a file:
 - `EditJournal.kt` (83) What a tag edit (fields and cover) replaced, so «Deshacer» can write it back.
-- `MediaFileIo.kt` (149) Acceso a archivos para el editor de etiquetas:
-- `SafeFileReplace.kt` (178) Replaces the bytes of a person's music file without ever leaving it broken (a tag edit or its undo):
+- `MediaFileIo.kt` (188) Acceso a archivos para el editor de etiquetas:
+- `SafeFileReplace.kt` (211) Replaces the bytes of a person's music file without ever leaving it broken (a tag edit or its undo):
 - `TagSuggestions.kt` (34) A possible set of tags for a song, with how sure Stone is that it is the same song (0-1).
 - `TagWriteConsent.kt` (20) Who confirms a tag edit before the file changes.
 - `TitleCleaner.kt` (43) Leaves only the real song title in names copied from YouTube and similar sites:
@@ -61,7 +61,8 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `CrashLog.kt` (43) Keeps the last crash on the phone ("Stone se detuvo"), so it can be read and sent from Ajustes › Diagnóstico.
 - `LookImages.kt` (42) Private copies of images chosen in Personalizado (background, avatar, shortcut icon).
 - `PlaybackDataStore.kt` (52) Optional extracted cover used to rebuild system media artwork after restart.
-- `StoneBackup.kt` (96) Local copy of the person's data (Ajustes › Copia de seguridad):
+- `SafeDocumentWrite.kt` (65) Writes a finished copy into a document the person chose, which may already hold something (an older copy):
+- `StoneBackup.kt` (106) Local copy of the person's data (Ajustes › Copia de seguridad):
 - `StoneDatabase.kt` (99) Versioned source of truth for user-created Stone data.
 - `StoneLanguages.kt` (83) Languages with a complete translation in res/values-xx (Spanish, res/values, is the default), named in their own language and in the order of Android'
 - `StoneSettings.kt` (140) Last custom duration chosen in the sleep timer (minutes).
@@ -152,7 +153,7 @@ si es grande, busca con grep la función antes de leerlo entero.
 - `AudioTagEditorSheet.kt` (184) «Editar etiquetas» of a song (MP3, M4A, FLAC, OGG):
 - `MediaWriteGate.kt` (35) Runs a write action on a media file, first asking Android for write consent when the file comes from the device-wide MediaStore index (Android 11+).
 - `TagEditorParts.kt` (101) Full-screen editor frame:
-- `TagSafetyHost.kt` (74) When the app starts:
+- `TagSafetyHost.kt` (80) When the screen starts, on a background thread:
 - `TagSuggestDialog.kt` (91) Results of "Completar etiquetas":
 - `VideoTagEditorSheet.kt` (163) "Editar información de video":
 
@@ -172,7 +173,7 @@ si es grande, busca con grep la función antes de leerlo entero.
 
 ## app/feature/settings
 - `AudioLevelSettings.kt` (115) The «in range» green of the loudness readings.
-- `BackupHost.kt` (118) Which of the two buttons of Ajustes › Copia de seguridad was tapped;
+- `BackupHost.kt` (133) Which of the two buttons of Ajustes › Copia de seguridad was tapped;
 - `LegalScreens.kt` (59) Where "Calificarnos" sends people until Stone is on Google Play.
 - `LibraryScanSettings.kt` (63) Whole-device scanning (MediaStore + permission) and automatic rescans on open.
 - `NotificationSettings.kt` (109) Ajustes › Notificaciones, in one place:
