@@ -104,7 +104,8 @@ class AudioTagWriter(context: Context) {
     private fun <T> withCopy(uri: String, block: (File) -> T): T {
         val extension = MediaFileIo.extension(app, uri)
         check(AudioTagRules.canEdit(extension)) { "Format not editable: $extension" }
-        val folder = File(app.cacheDir, "tag-edit").apply { mkdirs() }
+        clearLeftovers(app)
+        val folder = File(app.cacheDir, LEFTOVERS).apply { mkdirs() }
         val file = File(folder, "${UUID.randomUUID()}.$extension")
         try {
             MediaFileIo.open(app, uri.toUri()).use { input -> file.outputStream().use { input.copyTo(it) } }
@@ -117,14 +118,20 @@ class AudioTagWriter(context: Context) {
     companion object {
         const val MAX_COVER_BYTES = 2 * 1024 * 1024
 
-        private val leftoversCleared = java.util.concurrent.atomic.AtomicBoolean(false)
+        private const val LEFTOVERS = "tag-edit"
+        private val leftoversLock = Any()
+        @Volatile private var leftoversCleared = false
 
         /**
          * Copies left in the cache by a save the app could not finish (the original is safe: see [SafeFileReplace]).
-         * Only once per process, at the first start, so a recreated screen never deletes the copy of a running save.
+         * Once per process, off the main thread, and always before the first copy of the process: every read or write
+         * calls it before making its copy and waits here while it runs, so it never deletes a live copy.
          */
         fun clearLeftovers(context: Context) {
-            if (leftoversCleared.compareAndSet(false, true)) File(context.cacheDir, "tag-edit").deleteRecursively()
+            if (leftoversCleared) return
+            synchronized(leftoversLock) {
+                if (!leftoversCleared) { File(context.cacheDir, LEFTOVERS).deleteRecursively(); leftoversCleared = true }
+            }
         }
 
         /** Tag field ↔ jaudiotagger key. The track goes in two keys («3/12» → TRACK 3, TRACK_TOTAL 12). */

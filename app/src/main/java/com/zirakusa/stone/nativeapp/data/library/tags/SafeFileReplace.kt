@@ -14,11 +14,14 @@ import java.util.UUID
  * 2. writes a «pending» marker (also synced) naming the file, the backup and both hashes;
  * 3. overwrites the original, syncs it, and reads it back: size and SHA-256 must be the new ones;
  * 4. only then deletes the marker and the backup.
- * If step 3 fails, the backup goes back at once (and is checked). If the app dies in the middle, the marker stays and
+ * If step 3 fails, the backup goes back at once (and is checked): [Restored]. If even that fails, the marker and the
+ * backup stay and [NotRestored] says the file waits for [recover]. If the app dies in the middle, the marker stays and
  * [recover] (run when the app starts) puts the backup back; a backup is never deleted until the original is good.
+ * A marker whose backup is gone cannot be finished ([Recovery.NO_BACKUP]): the file is refused new saves ([Unfinished])
+ * until the person is told and [abandon] clears it. Pure JVM apart from `org.json`.
  * Every save takes this path, also when the new tags would fit without moving the audio.
+ * [freeBytes]: what the phone can still give the app in [folder] (StorageManager, see [MediaFileIo.safety]).
  */
-/** [freeBytes]: what the phone can still give the app in [folder] (StorageManager, see [MediaFileIo.safety]). */
 class SafeFileReplace(private val folder: File, private val freeBytes: () -> Long) {
     /** Where the bytes go: the person's file, opened by the caller (MediaStore, a chosen folder or a plain file). */
     interface Target {
@@ -36,6 +39,10 @@ class SafeFileReplace(private val folder: File, private val freeBytes: () -> Lon
 
     class NotEnoughSpace : IOException("Not enough free space for a safe copy")
     class Restored(cause: Throwable) : IOException("The file was put back as it was", cause)
+    /** The save failed and putting the file back failed too: marker and backup are kept for [recover]. */
+    class NotRestored(cause: Throwable) : IOException("The file could not be put back yet; it waits for recovery", cause)
+    /** An earlier save of this file was cut off and cannot be finished yet: nothing was touched. */
+    class Unfinished : IOException(UNFINISHED)
 
     data class Pending(val id: String, val key: String, val backup: File, val oldHash: String, val newHash: String)
 
@@ -59,7 +66,7 @@ class SafeFileReplace(private val folder: File, private val freeBytes: () -> Lon
     fun replace(target: Target, replacement: File) = synchronized(LOCK) {
         folder.mkdirs()
         pending().filter { it.key == target.key }.forEach { earlier ->
-            if (recover(earlier, target) == Recovery.NO_BACKUP) throw IOException("An earlier save of this file is unfinished")
+            if (recover(earlier, target) == Recovery.NO_BACKUP) throw Unfinished()
         }
         val id = UUID.randomUUID().toString()
         val backup = File(folder, "$id.bak")
@@ -70,13 +77,16 @@ class SafeFileReplace(private val folder: File, private val freeBytes: () -> Lon
             catch (e: Exception) { backup.delete(); throw e }        // the original was not touched yet
         val newHash = replacement.inputStream().use(::sha256)
         val marker = File(folder, "$id.pending")
-        writeDurably(marker, JSONObject().put("key", target.key).put("backup", backup.name).put("old", oldHash)
-            .put("new", newHash).toString().toByteArray())
+        try {
+            writeDurably(marker, JSONObject().put("key", target.key).put("backup", backup.name).put("old", oldHash)
+                .put("new", newHash).toString().toByteArray())
+        } catch (e: Exception) { forget(marker, backup); throw e }   // the original was not touched yet
         try {
             replacement.inputStream().use { overwrite(target, it, expected) }
             verify(target, expected, newHash)
         } catch (e: Exception) {
-            restore(target, backup, oldHash)        // if this also fails, the marker stays for [recover]
+            try { restore(target, backup, oldHash) }
+            catch (notBack: Exception) { e.addSuppressed(notBack); throw NotRestored(e) }   // marker and backup stay
             forget(marker, backup)
             throw Restored(e)
         }
@@ -112,6 +122,27 @@ class SafeFileReplace(private val folder: File, private val freeBytes: () -> Lon
         Recovery.RESTORED
     }
 
+    /**
+     * Deletes backups that no marker names (a save that died between copying and marking: its file was not touched).
+     * Under [LOCK], so never the backup of a save in progress. A backup is kept whenever a marker file with the same
+     * id exists, even one that cannot be read (half written, damaged): its file may still need that backup.
+     */
+    fun clearOrphans(): Int = synchronized(LOCK) {
+        val named = pending().mapTo(HashSet()) { it.backup.name }
+        folder.listFiles { f ->
+            f.name.endsWith(".bak") && f.name !in named && !File(folder, f.name.removeSuffix(".bak") + ".pending").exists()
+        }.orEmpty().count { it.delete() }
+    }
+
+    /**
+     * After the person was told that [entry]'s file could not be recovered (its backup is gone), forgets the marker so
+     * the file can be edited again. Does nothing while the backup exists: then [recover] must run instead.
+     */
+    fun abandon(entry: Pending): Boolean = synchronized(LOCK) {
+        if (entry.backup.exists()) return false
+        File(folder, "${entry.id}.pending").delete()
+    }
+
     private fun restore(target: Target, backup: File, hash: String) {
         backup.inputStream().use { overwrite(target, it, backup.length()) }
         verify(target, backup.length(), hash)
@@ -145,6 +176,8 @@ class SafeFileReplace(private val folder: File, private val freeBytes: () -> Lon
     companion object {
         /** One lock for the whole process: every instance on the same folder shares it. */
         private val LOCK = Any()
+        /** Why a save is refused while an earlier interrupted save of the same file cannot be finished. */
+        const val UNFINISHED = "An earlier save of this file is unfinished"
         private const val BUFFER = 64 * 1024
         /** Room kept free on top of the backup, so the phone is never filled to the last byte. */
         const val MARGIN = 8L * 1024 * 1024

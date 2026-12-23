@@ -173,7 +173,87 @@ class SafeFileReplaceTest {
         assertThrows(ProcessDeath::class.java) { safety().replace(FaultyTarget(Fail.DEATH), replacement) }
         folder.listFiles()!!.filter { it.name.endsWith(".bak") }.forEach { it.delete() }
         val broken = song.readBytes()
-        assertThrows(IOException::class.java) { safety().replace(FaultyTarget(Fail.NONE), replacement) }
+        assertThrows(SafeFileReplace.Unfinished::class.java) { safety().replace(FaultyTarget(Fail.NONE), replacement) }
         assertArrayEquals(broken, song.readBytes())
+        // Once the person was told the file cannot be recovered, the marker goes and the file can be saved again.
+        val lost = safety().pending().single()
+        assertEquals(SafeFileReplace.Recovery.NO_BACKUP, safety().recover(lost, FaultyTarget(Fail.NONE)))
+        assertTrue(safety().abandon(lost))
+        safety().replace(FaultyTarget(Fail.NONE), replacement)
+        assertArrayEquals(edited, song.readBytes())
+        assertEquals(emptyList<String>(), leftovers())
+    }
+
+    /** The write fails and putting the file back fails too: marker and backup stay, and the next start fixes it. */
+    @Test fun whenPuttingTheFileBackFailsTheBackupWaitsForRecovery() {
+        var opens = 0
+        val target = object : SafeFileReplace.Target by FaultyTarget(Fail.MIDDLE) {
+            val faulty = FaultyTarget(Fail.MIDDLE)
+            override fun open(): SafeFileReplace.Sink = if (opens++ == 0) faulty.open() else throw IOException("storage gone")
+        }
+        val failure = assertThrows(SafeFileReplace.NotRestored::class.java) { safety().replace(target, replacement) }
+        assertTrue(failure.cause!!.suppressed.isNotEmpty())
+        assertEquals("marker and backup are kept", 2, leftovers().size)
+        val restart = safety()
+        assertEquals(SafeFileReplace.Recovery.RESTORED, restart.recover(restart.pending().single(), FaultyTarget(Fail.NONE)))
+        assertArrayEquals(original, song.readBytes())
+        assertEquals(emptyList<String>(), leftovers())
+    }
+
+    /** A backup no marker names (the app died between copying and marking; the file was not touched) is deleted. */
+    @Test fun orphanBackupsAreClearedAndNamedOnesKept() {
+        assertThrows(ProcessDeath::class.java) { safety().replace(FaultyTarget(Fail.DEATH), replacement) }
+        File(folder, "orphan.bak").writeBytes(original)
+        assertEquals(1, safety().clearOrphans())
+        assertEquals(2, leftovers().size)
+        assertFalse("the orphan is gone", leftovers().contains("orphan.bak"))
+    }
+
+    /** A backup whose marker exists but cannot be read (half written, damaged) is never treated as an orphan. */
+    @Test fun aBackupWithAnUnreadableMarkerIsKept() {
+        File(folder, "torn.bak").writeBytes(original)
+        File(folder, "torn.pending").writeText("{\"key\": \"file://")
+        assertEquals(0, safety().clearOrphans())
+        assertTrue(leftovers().contains("torn.bak"))
+    }
+
+    /**
+     * The start-up recovery (run off the main thread when the screen starts) finishes a save that was cut off, through
+     * the app's own safety folder; and while it cannot be finished, a new save of that file is refused.
+     */
+    @Test fun recoveryWithoutTheScreenPutsTheFileBackAndBlocksNewSavesUntilThen() {
+        val io = com.zirakusa.stone.nativeapp.data.library.tags.MediaFileIo
+        val real = io.safety(context)
+        val target = io.target(context, android.net.Uri.fromFile(song))
+        // A save the app died in: the marker and the backup are there, the file is half written.
+        File(context.filesDir, "tag-safety").apply { deleteRecursively(); mkdirs() }
+        val backup = File(context.filesDir, "tag-safety/cut.bak")
+        val oldHash = SafeFileReplace.copyDurably(song.inputStream(), backup)
+        File(context.filesDir, "tag-safety/cut.pending").writeText(org.json.JSONObject().put("key", target.key)
+            .put("backup", backup.name).put("old", oldHash).put("new", "0".repeat(64)).toString())
+        song.writeBytes(edited.copyOf(1000))
+        val (restored, blocked) = io.recoverPending(context)
+        assertEquals(1, restored)
+        assertTrue(blocked.isEmpty())
+        assertArrayEquals(original, song.readBytes())
+        assertTrue(real.pending().isEmpty())
+
+        // A marker whose backup is gone cannot be finished: the file is left alone and a new save is refused.
+        File(context.filesDir, "tag-safety/lost.pending").writeText(org.json.JSONObject().put("key", target.key)
+            .put("backup", "lost.bak").put("old", "1".repeat(64)).put("new", "2".repeat(64)).toString())
+        song.writeBytes(edited.copyOf(2000))
+        val refused = assertThrows(IOException::class.java) { real.replace(target, replacement) }
+        assertEquals(SafeFileReplace.UNFINISHED, refused.message)
+        assertArrayEquals(edited.copyOf(2000), song.readBytes())
+        File(context.filesDir, "tag-safety").deleteRecursively()
+    }
+
+    /** The start-up clean-up runs once per process, before any copy: a copy made after it is never deleted by it. */
+    @Test fun theStartUpCleanUpNeverDeletesALiveCopy() {
+        com.zirakusa.stone.nativeapp.data.library.tags.AudioTagWriter.clearLeftovers(context)
+        val live = File(context.cacheDir, "tag-edit/live.mp3").apply { parentFile!!.mkdirs(); writeBytes(edited) }
+        com.zirakusa.stone.nativeapp.data.library.tags.MediaFileIo.recoverPending(context)   // the screen recreated
+        assertTrue(live.exists())
+        live.delete()
     }
 }

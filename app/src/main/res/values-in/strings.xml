@@ -583,4 +583,15 @@
     <string name="tags_recover_message">Stone Lite memerlukan izin untuk mengembalikan file seperti semula. Jika lagu berasal dari folder yang dipilih, pilih lagi di Setelan.</string>
     <string name="tags_recover_allow">Izinkan</string>
     <string name="tags_recover_later">Nanti</string>
+    <string name="tags_safe_no_space">Tidak ada ruang untuk menyimpan salinan pengaman file selama diubah; tidak ada yang diubah.</string>
+    <string name="tags_safe_restored">Gagal disimpan dan file dikembalikan persis seperti semula.</string>
+    <string name="tags_safe_not_restored">File belum bisa disimpan atau dikembalikan; Stone Lite menyimpan salinan pengamannya dan akan mengembalikannya saat dibuka lagi.</string>
+    <string name="tags_safe_pending">Pengeditan sebelumnya pada file ini terputus dan belum selesai; buka Stone Lite lagi untuk menyelesaikannya.</string>
+    <string name="tags_lost_title">Sebuah file tidak bisa dipulihkan</string>
+    <string name="tags_lost_message">Pengeditan tag “%1$s” terputus dan salinan pengamannya sudah tidak ada, jadi Stone Lite tidak bisa mengembalikannya; file mungkin rusak. Setelah Anda setuju, file bisa diedit lagi.</string>
+    <string name="tags_lost_ok">Mengerti</string>
+    <string name="backup_save_failed_kept">Cadangan tidak bisa disimpan; file yang dipilih tetap berisi seperti semula.</string>
+    <string name="backup_save_failed_lost">Cadangan tidak bisa disimpan, dan isi lama file yang dipilih tidak bisa dikembalikan.</string>
+    <string name="backup_target_too_large">File itu terlalu besar untuk diganti; pilih yang lain atau buat yang baru.</string>
+    <string name="backup_save_failed_unknown">Salinan tidak dapat disimpan, dan isi file yang dipilih tidak dapat dibaca lebih dulu: isi sebelumnya mungkin hilang.</string>
 </resources>

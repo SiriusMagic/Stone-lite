@@ -97,6 +97,45 @@ object MediaFileIo {
         }
     }
 
+    /** What [recoverPending] did: files put back, files waiting for the person's permission, files that cannot be recovered. */
+    data class RecoveryReport(val restored: Int, val blocked: List<SafeFileReplace.Pending>, val lost: List<SafeFileReplace.Pending>)
+
+    /**
+     * Finishes saves the app could not finish (it died while writing), without asking anything. Runs off the main
+     * thread when the screen starts, under [SafeFileReplace]'s lock, after the edited copies left in the cache and
+     * backups no marker names are cleared. A file whose access Android took away stays pending, untouched, until the
+     * screen asks the person for it ([RecoveryReport.blocked]); one whose backup is gone is [RecoveryReport.lost] until
+     * the person is told. Meanwhile a new save of that file is refused, because [SafeFileReplace.replace] first finishes
+     * the earlier one.
+     */
+    fun recoverPending(context: Context): RecoveryReport {
+        AudioTagWriter.clearLeftovers(context)
+        val safety = safety(context)
+        safety.clearOrphans()
+        var restored = 0
+        val blocked = mutableListOf<SafeFileReplace.Pending>()
+        val lost = mutableListOf<SafeFileReplace.Pending>()
+        safety.pending().forEach { entry ->
+            runCatching { safety.recover(entry, target(context, entry.key.toUri())) }.fold({
+                when (it) {
+                    SafeFileReplace.Recovery.RESTORED -> restored++
+                    SafeFileReplace.Recovery.NO_BACKUP -> lost += entry
+                    else -> Unit
+                }
+            }, { blocked += entry })
+        }
+        return RecoveryReport(restored, blocked, lost)
+    }
+
+    /** What to tell the person when a save failed: the safety refusals in their language, else null. */
+    fun describe(resources: android.content.res.Resources, error: Throwable): String? = when (error) {
+        is SafeFileReplace.NotEnoughSpace -> resources.getString(com.zirakusa.stone.nativeapp.R.string.tags_safe_no_space)
+        is SafeFileReplace.Restored -> resources.getString(com.zirakusa.stone.nativeapp.R.string.tags_safe_restored)
+        is SafeFileReplace.NotRestored -> resources.getString(com.zirakusa.stone.nativeapp.R.string.tags_safe_not_restored)
+        is SafeFileReplace.Unfinished -> resources.getString(com.zirakusa.stone.nativeapp.R.string.tags_safe_pending)
+        else -> null
+    }
+
     /** Human readable location (/storage/...) for the editor's "Ruta del archivo". */
     fun displayPath(context: Context, value: String): String {
         val uri = value.toUri()

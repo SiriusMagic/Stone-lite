@@ -100,7 +100,7 @@ import kotlinx.coroutines.withContext
         busy = true
         withContext(Dispatchers.IO) { runCatching(work) }
             .onSuccess { Toast.makeText(context, res.getString(message), Toast.LENGTH_SHORT).show(); saved() }
-            .onFailure { error = res.getString(R.string.tags_save_failed, it.message.orEmpty()) }
+            .onFailure { error = MediaFileIo.describe(res, it) ?: res.getString(R.string.tags_save_failed, it.message.orEmpty()) }
         busy = false
     }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
